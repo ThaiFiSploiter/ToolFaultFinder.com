@@ -6701,3 +6701,100 @@ carries over from W48's "2 of 2"; this run resets the week counter), so
 there's no cadence pressure pushing toward padding here either.
 
 **NEEDS HUMAN: none this run.**
+
+**Published entry 2 — Makita DUR190U (cordless grass trimmer, vibrates
+abnormally / nylon line won't feed).** Entry-at-a-time to live: committed
+(`32ec12c`), pushed, confirmed live at
+`https://toolfaultfinder.com/tools/makita/dur190u/` (HTTP 200, correct
+title) within 2 polls (~30s) of push. **First grass-trimmer/strimmer
+entry on the site** — no existing entry in this tool category.
+
+**Route/duplicate check:** no existing Makita DUR190 entry; the site's
+other Makita entries (5704R, DC18RC, DGA408, DLM380, DUC302, HR2470,
+UC4041A) are all different tool types. Clean.
+
+**Research path:** picked up after the Einhell GC-CT trimmer dead-end
+(prior entry) with a different brand's trimmer. Found the manual via a
+Farnell-hosted PDF (`farnell.com/datasheets/3356481.pdf`) — Farnell is a
+UK/global electronics-and-tools distributor already trusted once before
+for a Numatic lead; confirmed genuine via the EC Declaration page naming
+"Makita Europe N.V." (Netherlands) as the EU representative, matching
+the standard UK/EU-market edition pattern rather than a US/JP export.
+
+**Content-overlap check against the existing "cordless protection
+system eating itself" caution (19 Oct):** the table's other two rows
+("Motor does not run" / "Motor stops running after a little use") are
+exactly the oversubscribed generic battery/overheat boilerplate already
+published five times over — correctly not used. The "Abnormal
+vibration" row is different in kind: it names a mechanical cause (broken
+cord end) with a tool-specific fix (bump-and-feed), not a battery cause,
+so it doesn't fall under that caution despite being in the same table.
+
+**PRE-PUBLISH VERIFICATION GATE — quotes** (Makita DUR190U/DUR190L/
+DUR191U/DUR191L Instruction Manual): TROUBLESHOOTING table, "Abnormal
+vibration: stop the machine immediately!" row — "One end of the nylon
+cord has been broken." → "Tap the nylon cutting head against the ground
+while it is rotating to cause the cord to feed." OPERATION section,
+"When using a nylon cutting head (bump & feed type)": "To feed out the
+nylon cord, tap the cutting head against the ground while rotating." /
+"NOTICE: The bump feed will not operate properly if the nylon cutting
+head is not rotating." / "NOTE: If the nylon cord does not feed out
+while tapping the head, rewind/replace the nylon cord by following the
+procedures in the section for the maintenance." MAINTENANCE section,
+"Replacing the nylon cord": "Use only the nylon cord with diameter
+specified in this instruction manual. Never use heavier line, metal
+wire, rope or the like." (spec table: nylon cord diameter 2.0-2.4mm).
+All matched verbatim against a fresh fetch, not the drafting-time copy.
+
+**Real part number used, not invented:** nylon cutting head P/N
+126674-0, taken directly from the manual's own "Applicable cutting tool"
+spec table (alongside the 3-tooth blade P/N 191J34-5 and 4-tooth blade
+P/N 729025-2, neither used here since they're not relevant to this
+fault) — the first Makita entry on the site to carry a sourced part
+number for a repair part, not just a consumable.
+
+**Illustration:** clean on the first attempt (`openai-image`, gpt-image-2,
+1024x1536 portrait for the long trimmer shaft, bike-handle variant) —
+dual cord visible at the cutting head, blade guard, battery and handle
+all correctly in frame, no shading/glow/stippling faults.
+
+**Stopping at 2 for this run.** Three leads chased and two genuinely
+dropped on sourcing/content grounds this run (Einhell GC-CT: US-export
+trap then a German-only manual then thin "send to service" content;
+DeWalt DWE314/315: genuine UK manual but its only troubleshooting
+content is the generic mains cord/fuse/breaker/switch checklist, which
+reads as the corded equivalent of the already-oversubscribed generic
+cordless-protection pattern — dropped on the same content-depth grounds,
+not a sourcing failure; Qualcast GHT600A1/GHT500A1 electric hedge
+trimmer: real troubleshooting content exists per search snippets, but
+every hosting route tried this run (manualmachine.com, manualshive.com,
+manuals.online) returned a block page (403, or an Anubis anti-bot
+challenge) rather than readable content — a genuine access failure, not
+a content judgement, and worth retrying via a different host next time).
+Two solid, verified, illustrated entries published; stopping here rather
+than pushing toward the ceiling on weaker material.
+
+**Dropped candidate detail, not covered above:**
+
+- **DeWalt DWE314/DWe315 oscillating multi-tool** — genuine UK-market
+  manual (`service.blackanddecker.co.uk/i/DEWALT/GLOBALBOM/GB/DWE315/...`,
+  "UK & Ireland 230/115 VAC" spec line, 13A recommended fuse) but its
+  TROUBLESHOOTING table is four rows of pure mains-electrical checklist
+  (cord not plugged in, fuse blown, breaker tripped, cord/switch damaged)
+  with nothing oscillating-tool-specific at all — the corded-tool mirror
+  of the cordless "battery not installed/not charged/overheated" pattern
+  already flagged oversubscribed on 19 Oct. Dropped on content-depth
+  grounds rather than published as padding.
+- **Qualcast GHT600A1/GHT500A1 electric hedge trimmer** — would have been
+  a new Qualcast product category (the existing Qualcast entry, PC40, is
+  a petrol chainsaw) with genuine-looking troubleshooting content per
+  search-result snippets, but no host resolved this run:
+  `manualmachine.com` 403'd outright, `manualshive.com` served an Anubis
+  anti-bot challenge page instead of content, and `manuals.online`
+  redirected to a near-empty page. Consistent with the 24 Nov finding
+  that "Qualcast doesn't appear to run its own manual-hosting site at
+  all" — worth a retry via a different mirror (an Argos-hosted copy was
+  suggested by search but not located this run) rather than treating
+  Qualcast hedge trimmers as closed after one run's access failures.
+
+**NEEDS HUMAN: none this run.**
