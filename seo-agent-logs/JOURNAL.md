@@ -6504,3 +6504,101 @@ above). Two solidly-sourced, verified, illustrated entries, with a
 genuine negative result recorded so the next run doesn't re-tread it.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 2026-11-30 — Weekly run (nineteenth run)
+
+**Clicks up for real this week, not just proportional to impressions.**
+Trailing 7-day windows: Nov14-20 (27 clicks/1805 impr, 1.50% CTR) → Nov21-27
+(39/2119, 1.84% CTR) — clicks +44% against impressions +17%, a genuine CTR
+lift. Spread across the established converters (Triton TPT125 7/44 pos 5.2,
+Bambu A1 Mini 6/547, Bambu P1S 6/410, Kärcher K4 6/315, Bambu X1 Carbon
+4/190, Kärcher K3 3/46, Kärcher K5 3/258, Makita DC18RC 3/64) rather than
+one single page — read as broad, not a fluke on one URL.
+
+**Coverage 117/118 (99%), up from 109/110 on 23 Nov.** `ryobi/one-18v`
+remains the lone "Crawled - currently not indexed" holdout — now 29 days
+past its 1 Nov `date_modified` fix, well past the ~11-day `bosch-pst-700-e`
+precedent and the 15/22-day flags raised the last two weeks. **Not decided
+this run on purpose**: the 1 Nov monthly run itself flagged this for "the
+next monthly run" to actually decide (prune vs rewrite per rail 6), and the
+next monthly run is due ~1 Dec — tomorrow. Leaving the decision there rather
+than pre-empting it from a weekly run. Coverage snapshot saved to
+`seo-agent-logs/coverage/2026-11-30.csv`.
+
+**CTR quick wins: no rewrite shipped.** Checked `einhell/gp-lc-36-40-li-bl`
+(pos 5.3, 43 impr/14d, 0 clicks — the best position+volume 0-click
+combination this week). Title (46 chars, front-loads brand+model+"Won't
+Run") and meta (153 chars) are already well-formed live. Live search for
+"einhell gp-lc 36/40 li bl won't start" found no dominant forum/manufacturer
+authority page — a scattered SERP of retailer/spec pages, unlike the
+confirmed authority-cap pattern (Bambu A1, Kärcher K4/K2, Stihl MS-250,
+Einhell TE-CD, Record Power BS250, Numatic HVR200). But 43 impressions/14
+days is still thin by this site's own established bar — the last two weeks
+passed on 25-31 impression candidates for the same reason. No rewrite:
+acting now would be guessing, not diagnosing, same judgment call as
+`einhell-gc-pc-1335-1-i` (16 Nov) and `dewalt-dcf887` (23 Nov).
+
+**Weekly entry audit: 2 of 3 clean, 1 corrected live.** Picked by
+sourcing-risk, not newest-first: Husqvarna T525 and 525iHF3 (both used a
+new, not-yet-fully-validated UK-market-check method — manuals served from
+the brand's own `/uk/support/` page but carrying no internal UK marking of
+their own) and Gardena PowerMax Duo 46/36V P4A (its content-run journal
+entry recorded the gate catching and fixing an invented connection
+pre-publish — worth confirming the *published* version is actually right,
+not just that an error was caught).
+
+- **Husqvarna T525** — re-fetched fresh via `husqvarna.com/uk/support/
+  chainsaws/t525/` (doc 732-022, 09.12.2025 confirmed in the PDF header).
+  Every claim matched verbatim: the four-cause "The engine does not start"
+  table (starter pawls, fuel tank, ignition/no spark, flooded engine), the
+  exact flooding-clear procedure (6-8 pulls, spark plug hole away from the
+  user), and the Technical data table's 0.75mm electrode gap on the NGK
+  CMR6A plug. Clean.
+- **Husqvarna 525iHF3** — re-fetched fresh via `husqvarna.com/uk/support/
+  hedge-trimmers/525ihf3/` (doc 2129-005, 22.04.2025 confirmed). The User
+  interface table's three flashing-red causes (jam/overload, temperature
+  deviation, trigger+button pressed together) and the separate solid-red
+  "needs servicing, contact your servicing agent" row all matched verbatim.
+  Clean. Both T525 and 525iHF3 passing clean is itself a useful data point
+  for the market-check method flagged as untested on 23 Nov — the UK
+  support-page route held up under cold re-verification on both.
+- **Gardena PowerMax Duo 46/36V P4A — FAILED, corrected live (not
+  reverted).** Re-fetched the manual fresh from `content.tdr.dss.
+  husqvarnagroup.net/pub000104487/doc000257258`. The four causes under
+  "Error LED lights up red" (solid) — temperature, moisture, obstruction
+  with the compound blade-90°-position check, cutting height — all matched
+  verbatim and were correctly not connected to each other, exactly as
+  published. But the entry's closing claim — that once all four are ruled
+  out, "Gardena's own table moves to 'the mower is faulty: contact GARDENA
+  Service' for this LED state" — does not match the document. That
+  explicit "The mower is faulty. -> Contact GARDENA Service." line sits
+  against a different row entirely: "Error LED **flashes** red" (not
+  solid), a separate fault condition. The entry borrowed a different row's
+  fix and presented it as this row's own content — the same "claiming the
+  document connects things it doesn't" failure shape as the T525/Flymo/
+  Hyundai catches, just not caught before publish this time. **Corrected
+  in place** (`a81bdfd`): the four-cause content is untouched (it was
+  right); the escalation claim is reworded to state plainly that the
+  manual gives no fifth cause for a solid-red LED, and that a service
+  referral is the reader's sensible conclusion rather than something the
+  manual states for this row — with an explicit line noting the real
+  "contact GARDENA Service" text belongs to the flashing-red row instead.
+  Built clean, pushed, confirmed live with the corrected wording.
+
+**This is the first weekly-audit catch since the 16 Nov Triton MOF001
+revert** (two clean weeks between). Worth noting the shape is different
+from MOF001: that entry fabricated whole troubleshooting rows that don't
+exist in the manual at all; this one took a real row from a real document
+and attached it to the wrong adjacent row — a misattribution, not an
+invention, but the same underlying lesson (adjacent rows in a
+troubleshooting table are not interchangeable, and the gate has to check
+*which* row a quoted remedy actually sits under, not just that the remedy
+text exists somewhere in the document). The content-run journal's own 24
+Nov entry for this page already names "merged-cell tables implying false
+links" as a risk it was watching for mid-table — this shows the same risk
+exists across adjacent *rows*, not just within one merged cell, and needs
+watching for that too.
+
+**NEEDS HUMAN: none this run.**
