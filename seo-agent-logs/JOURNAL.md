@@ -6602,3 +6602,102 @@ exists across adjacent *rows*, not just within one merged cell, and needs
 watching for that too.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 2026-11-30 — Content run (first of ISO week 2026-49)
+
+**Published entry 1 — Flymo SimpliGlide 360 (electric hover mower,
+"Poor flotation" fault).** Entry-at-a-time to live: committed (`df0ee10`),
+pushed, confirmed live at
+`https://toolfaultfinder.com/tools/flymo/simpliglide-360/` (HTTP 200,
+correct title) within 2 polls (~30s) of push.
+
+**Route/duplicate check:** no existing Flymo SimpliGlide entry — the two
+existing Flymo entries are Chevron 32 (push mower, grass collection) and
+EasiLife GO (robotic mower, cutting-system blockage). Different mechanism
+entirely (mains-powered hover mower, no collection box, no battery/robot
+platform) — no content overlap with either.
+
+**GSC top queries** (`gsc-report.mjs --days 30`) again all mapped to
+existing routes — no new-topic gap from GSC this run, consistent with the
+run of prior weeks. Fell back to brand-sibling sourcing (cadence order #2).
+
+**Research path:** tried Einhell GC-CT 18/24 Li cordless grass trimmer
+first (einhell-service.com is the site's most productive source) and
+dropped it — see durable finding below. Moved to Flymo next and found the
+SimpliGlide 300/330/360 electric hover mower manual via
+`content.tdr.dss.husqvarnagroup.net` (the same Husqvarna Group host
+already confirmed 17/23/24 Nov for Qualcast/Gardena/Flymo robotic-mower
+content), this time for a genuinely different Flymo product line —
+mains-powered hover mowers, not robotic ones.
+
+**PRE-PUBLISH VERIFICATION GATE — quotes** (Flymo SimpliGlide 300/330/360
+Operator's Manual, OM/FLYMO/en, 2021-03, Section 6 Troubleshooting, "Poor
+flotation" row): "Underside of the mower is dirty. → Clean the underside
+of the mower." / "Cutting height is too low. → Raise the cutting height."
+/ "Fan is damaged. → Check and replace the fan." / "If poor flotation
+persists, contact the local approved Service Centre." All four matched
+verbatim against a fresh fetch. Maintenance-section safety quotes used in
+the body ("Do not clean the product with water or with a water jet... Do
+not clean with chemicals including petrol or solvents. Some can destroy
+critical plastic parts") and the four-position cutting-height spec (from
+Section 7 Technical Data) also matched verbatim.
+
+**UK-market check:** the manual's own text names "Husqvarna UK Ltd" and
+"husqvarna.co.uk" directly (not just a generic EN section), plus a 230V
+mains-voltage spec table — no NA/export-edition trap this time, unlike
+the Einhell US-export manual dropped the same run (below).
+
+**No part number invented.** The fan is the one genuine repair-part cause
+in the table, but the manual gives no part number for it (only the blade
+has named part numbers, for a different fault). Listed without one, and
+the note steers readers to rule out the two free fixes first — consistent
+with the standing "don't sell before the verdict calls for it" rule.
+
+**Illustration:** clean on the first attempt (`openai-image`, gpt-image-2,
+1024x1024, tilted underside view showing the blade, fan housing,
+air-cushion skirt and cutting-height dial — the parts this fault turns
+on) — no shading/glow/stippling faults.
+
+**Dropped candidate — Einhell GC-CT cordless grass trimmer, two separate
+source traps in one lead.** First PDF found via web search
+(`assets.einhell.com`, article 3411111 "GC-CT 18/24 Li P f.Kit; EX; US")
+turned out to be the US export edition on opening it — "Einhell USA LLC
+· 305 Veterans Blvd · Carlstadt · NJ 07072 · USA" and imperial-unit
+(°F) battery-storage figures in the body, the same shape as the
+DCS359/Kärcher-K3-NA trap already in this playbook, just a new brand.
+Pivoted to the UK `einhell-service.com/en_GB/` product page for a sibling
+article (3411158, GC-CT 18 Li) and got a second, different failure: that
+manual is German-only end to end (`D Originalbetriebsanleitung`, no EN
+section at all), extending the 2 Nov finding ("Einhell's older corded saw
+lines may lack English manuals") to this older Classic-line trimmer too.
+A third attempt (article 3411125, GC-CT 18/24 Li 1x2,0Ah) did have a
+genuine EN-and-UK-relevant 189-page manual, but its own Section 10
+"Faults" is two sentences — check the battery and charger, else send to
+the manufacturer's customer service address — too thin to support a
+dedicated entry under the existing thin-content standard. (Its Section 11
+charger-LED table is more detailed, but that's generic Power X-Change
+charger content shared across the whole cordless range, not something
+tied to this specific trimmer — a real lead for a possible future
+*charger*-specific entry if a model number for the charger itself can be
+pinned down, not a trimmer entry.) Dropped rather than publish thin
+content or the wrong-market manual.
+
+**`assets.einhell.com` (distinct from `einhell-service.com`) is blocked
+outright** — a plain `curl` fetch got a 403 with Cloudflare headers
+(`cf-cache-status: BYPASS`, `server: cloudflare`) even with a full
+browser User-Agent. The CloudFront-hosted document links surfaced from
+`einhell-service.com/en_GB/<article>.html` pages (`d2c5rvsfjg2eub.
+cloudfront.net/asset/...`) remain the reliable route, consistent with
+every prior successful Einhell fetch since 13 Oct — don't try
+`assets.einhell.com` URLs directly even when a search result surfaces one.
+
+**Stopped at 1 deliberately.** This run's research time went into the
+Einhell trimmer dead-end (two source traps caught and correctly not
+published) and the Flymo lead that worked — a genuine stopping point, not
+an effort shortfall. ISO week 2026-49 just started (content-week stamp
+carries over from W48's "2 of 2"; this run resets the week counter), so
+there's no cadence pressure pushing toward padding here either.
+
+**NEEDS HUMAN: none this run.**
