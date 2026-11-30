@@ -5,6 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import { slugify, faultUrl } from '../../../lib/slug';
 import { groupByBrand, hasHub, brandUrl } from '../../../lib/brands';
 import { groupByCategory, hasHub as hasCategoryHub, categoryUrl } from '../../../lib/categories';
+import { siblingBrands } from '../../../lib/oemGroups';
 import PartsNeeded from '../../../components/PartsNeeded.astro';
 
 export async function getStaticPaths() {
@@ -32,6 +33,8 @@ export async function getStaticPaths() {
     };
 
     push(others.filter((e) => e.data.brand === entry.data.brand));
+    const siblings = siblingBrands(entry.data.brand);
+    if (siblings.length > 0) push(others.filter((e) => siblings.includes(e.data.brand)));
     push(others.filter((e) => e.data.category === entry.data.category));
     push(rotated);
     return picked;
