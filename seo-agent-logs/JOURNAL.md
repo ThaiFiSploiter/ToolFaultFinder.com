@@ -6798,3 +6798,149 @@ than pushing toward the ceiling on weaker material.
   Qualcast hedge trimmers as closed after one run's access failures.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 1 Dec 2026 — twentieth run, monthly deep-dive
+
+**Month-over-month: clicks roughly 2.4x, no sign of a plateau.** Computed by
+splitting a `gsc-report.mjs --days 60` pull (2026-10-01 to 2026-11-28) into its
+two calendar months from the by-day table, since the script has no native MoM
+flag:
+
+- **October (31 days):** 51 clicks / 3,543 impressions, CTR 1.44%.
+- **November (28 of 30 days — GSC lags ~2-3 days):** 122 clicks / 7,230
+  impressions, CTR 1.69%. Daily average 4.36 clicks/day vs October's 1.65 —
+  the growth is in rate, not just in having two extra days to collect.
+
+This is the fourth straight month of MoM click growth (Aug→Sep, Sep→Oct,
+Oct→Nov all up) and the first time the jump has been this large proportionally.
+No single page explains it — the spread across established converters (TPT125,
+Bambu A1 Mini/P1S/X1 Carbon, K3/K4/K5, Makita DC18RC) that the 30 Nov weekly run
+already noted continues into the fuller month-end picture.
+
+**Coverage: 119/120 (99.2%), up from 89/94 (94.7%) a month ago.** Fresh sweep
+run this morning (`seo-agent-logs/coverage/2026-12-01.csv`), compared against
+`2026-11-01.csv`. The library grew from 94 to 120 sitemap URLs over the month
+(net +22 fault entries after accounting for the 16 Nov MOF001 revert) while the
+indexed rate *improved* rather than diluted — index allowance is confirmed not a
+live constraint, a trend that's held since the 21 Sep "scarcity appears to have
+eased" note. **Every one of the 22 November-published entries is "Submitted and
+indexed," including two published yesterday** — same-day-to-next-day crawl
+turnaround is now the norm, not the exception that the 9/10 Nov batches first
+showed.
+
+**`ryobi/one-18v` decided: leave live, no further action — closing a loop
+flagged by three straight prior runs (9/16/23 Nov).** It is the sole "Crawled –
+currently not indexed" URL on the site, `lastCrawl` frozen at 2026-08-18T17:58Z
+across every sweep since, including today's — over 100 days with zero recrawl
+activity despite the 1 Nov `date_modified` fix (now 30 days old, ~3x the
+`bosch-pst-700-e` recovery precedent with no movement at all, not even a fresh
+crawl timestamp). That pattern — a sourced, honest, previously-rewritten entry
+that Google crawled once and has never looked at again — reads as an active
+"not worth indexing" decision, not a queue backlog. Checked why with a live
+search for its core query ("ryobi one+ charger flashing defective"): the SERP
+is dominated by `support.ryobi.com.au` and `support.ryobi.co.nz` — **the exact
+two documents this entry itself cites as sources** — plus SlashGear,
+FridayParts and ManualsLib. This is the same authority-cap pattern already
+confirmed on 8 other pages (Bambu A1/X1C, Kärcher K2/K4/K5/K7, Stihl MS-250,
+TE-CD, BS250, HVR200), just manifesting as a full indexing decline instead of a
+CTR ceiling. **Decision: leave it live.** The content is honestly sourced and
+was already corrected once (1 Nov); deleting it would discard a legitimately
+good entry for a competitive-SERP reason that a rewrite can't fix, and
+indexing is no longer a scarce resource this needs to be pruned to protect.
+Rail 6's "crawled and rejected" prune criterion is technically met, but
+pruning only helps when something else needs the crawl budget freed — nothing
+does right now. Not flagging this for a fourth re-decision; treat it as
+resolved unless new evidence (a recrawl, a ranking change) appears.
+
+**Legacy sourcing-debt audit: fixed the top-priority item, found it was worse
+than "weak sourcing" — a fabricated repair procedure, live for over 5
+months.** The 1 Oct and 1 Nov runs both named `triton-tpt125-burnt-commutator`
+("the site's best historical CTR") as the next debt item to fix and both
+deferred it to signal-chasing elsewhere. This run actually opened it. Fetched
+Triton's own TPT125 Operating & Safety Instructions
+(`583534_Z1MANPRO1`, GB section, confirmed via a 118-page multi-market PDF)
+and grepped the full extracted text for every term the published entry's
+diagnostic steps depended on: **"commutator," "armature," "resistance" and
+"ozone" appear zero times anywhere in the document.** The entry's core
+diagnostic procedure — inspecting commutator segments, measuring
+segment-to-segment resistance, diagnosing a "shorted armature winding," and a
+specific sandpaper-on-a-lollipop-stick commutator-skim technique — was
+entirely invented. The manual has no commutator or armature content at all;
+its only relevant section is brush maintenance, which is genuinely richer than
+what was published: Triton's own words state worn brushes "may cause loss of
+power, intermittent failure, or visible sparking" (the exact symptom this
+page targets), with a 9.5mm (3/8in) wear limit, a separate spring-wear
+trigger, a 100-hour inspection interval, and a plain two-cap removal
+procedure needing no teardown. Rewrote the entry entirely around this, and
+added an explicit section stating that Triton's manual doesn't address the
+motor beyond the brushes, rather than reconstructing a test the manufacturer
+doesn't publish (rail 5) — the same discipline as the 1 Oct Bambu A1 and
+Kärcher K4 fixes, just a worse starting point (this one wasn't merely
+vague-sourced, it was fabricated, the same class of failure as the 14 Sep
+DWS780 catch, just undiscovered for 2.5 months longer because it predates
+the weekly cold-audit process entirely). Verified build, pushed
+(`6941172`), confirmed live within 2 polls.
+
+**This is now the second confirmed fabrication found in a legacy (pre-14-Sep)
+entry, not the first** — distinct from DWS780 (caught same-day in the original
+13-entry queue clearance) and from the Bambu A1/Prusa MINI model-mismatch
+catches (1 Oct). Worth stating plainly: the weekly cold-audit has run clean on
+every entry drafted *under* the full-authority process since 21 Sep, but this
+confirms the pre-14-Sep back catalogue still needs the same scrutiny — it
+just doesn't get picked up by a process that audits *this week's* content.
+**Remaining debt list, unchanged priority order, carried forward:**
+`dewalt-dws774-out-of-square`, `record-power-bs250-blade-drift`,
+`einhell-te-cd-18-li-wont-turn-on`, `stihl-ms250-wont-start`,
+`bosch-gws7-115-brush-failure`, `dewalt-dcf887-bit-retention` (checked this
+run — same vague "parts diagram"/"forum reports"/"general references" pattern,
+real GSC traffic at 76 impr/60d — next run's default target),
+`creality-ender-3-layer-shifts`, `axminster-planer-winding-failure`.
+
+**Structural improvement shipped: related-entries picker now links across
+Husqvarna Group brands, not just same brand/category.** Gardena, Flymo,
+Qualcast and Husqvarna-branded entries share OEM engineering — the 24 Nov
+content run already found Gardena smart SILENO free and Flymo EasiLife GO's
+robotic-mower loop-signal faults mechanically identical, and 17/23/24 Nov all
+found their manuals on the same document host — but none of that shows up in
+the `brand` field, and the `category` often differs too (confirmed this run:
+Gardena smart SILENO free files under "Electronics & Firmware", Flymo EasiLife
+GO under "Mechanical & Motion"), so the existing same-brand → same-category →
+rotation picker never connected them. Added `src/lib/oemGroups.ts` (a small
+sibling-brand lookup, one group so far: Husqvarna/Gardena/Flymo/
+Qualcast/McCulloch) and inserted it as a priority bucket in
+`src/pages/tools/[brand]/[model].astro` between same-brand and same-category.
+Verified in the build output and live: `gardena/smart-sileno-free` now links
+to `flymo/chevron-32`, `qualcast/pc40` and `husqvarna/t525` in its Related
+Faults block, none of which it linked before (commit `4e0b371`, confirmed live
+via curl within 2 polls). This directly helps the site's four single-entry
+brands too — Qualcast's only page (PC40) now gets a topically-relevant inbound
+link instead of falling straight to the generic rotation.
+
+**Entry library review: 87 live entries, 22 published in November (net of the
+16 Nov MOF001 revert).** Thinnest entries by word count: `axminster-planer-
+winding-failure` (329), `milwaukee-2606-20-onekey-lockout` (342),
+`triton-tjs001-worn-brushes` (342), `dewalt-dcf887-bit-retention` (363),
+`einhell-te-cd-18-li-wont-turn-on` (365) — four of these five are already on
+the sourcing-debt list above, so thinness and weak sourcing are substantially
+the same backlog, not two separate problems. Picked `triton-tpt125-burnt-
+commutator` for this run's deepening/fix (see above) over a thin-but-
+correctly-sourced entry, since a fabrication outranks thinness as a reason to
+act. **Brand gap worth flagging for the next content run's candidate list,
+not acted on today:** Stihl, Ryobi, Qualcast and Milwaukee are the site's only
+single-entry brands (no `/tools/<brand>/` hub exists for any of them,
+`HUB_MIN_ENTRIES = 2`) — a genuine sibling-model lead for any of these four
+would both fill real gaps and mint a new hub page.
+
+**Cadence verdict: producing both URLs and clicks, by a wider margin than any
+prior month.** 22 entries published in November, 22 of 22 already "Submitted
+and indexed" (100%, and fast — same-day to next-day turnaround on the two
+newest), clicks up ~2.4x MoM on a daily-rate basis. No sign the cadence is
+front-running its own traffic — if anything November's click growth outpaced
+its entry-count growth (entries +23% vs Oct's count, clicks +164% on a
+daily-rate basis), meaning the compounding effect the playbook's mission
+statement describes is actually visible in the numbers now, not just hoped
+for.
+
+**NEEDS HUMAN: none this run.**
