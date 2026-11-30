@@ -2,22 +2,21 @@
 brand: "Triton"
 model: "TPT125"
 seo_title: "Triton TPT125 Sparking and Losing Power — Brush Fix"
-meta_description: "Triton TPT125 thicknesser sparks at the brushes, bogs down under load and smells of ozone. How to read the commutator, and whether it is economic to repair."
+meta_description: "Triton TPT125 thicknesser sparks at the brushes and loses power under load. What Triton's own manual says the wear limit is, and what to do if new brushes don't fix it."
 image: "./img/triton-tpt125.png"
 image_alt: "Technical line-art illustration of the Triton TPT125 thicknesser with its infeed table folded down"
 category: "Motor & Drive"
-symptom: "Thicknesser motor sparks heavily at the brushes, loses power under load, and smells of ozone"
-likely_cause: "Burnt or scored commutator segments causing arcing at the brush contact faces"
+symptom: "Thicknesser motor sparks visibly at the brushes and loses power under load"
+likely_cause: "Worn carbon brushes — Triton's own manual names sparking and power loss directly as the result of brush wear, against a stated wear limit"
 diagnostic_steps:
-  - "Unplug the machine and remove both brush caps; inspect brush length and contact face condition"
-  - "Rotate the armature by hand and inspect the commutator surface through the brush holder — look for blackened, pitted, or ridged segments"
-  - "Check for a single discoloured segment pair, which suggests a shorted armature winding rather than general wear"
-  - "Measure resistance between adjacent commutator segments — readings should be low and consistent all the way around"
-  - "Inspect brush springs for heat discolouration and loss of tension"
-fix_or_verdict: "Even segment damage: clean or skim the commutator and fit new brushes — an economical repair. Anomalous segment readings: the armature is faulty, so price a replacement before committing."
+  - "Unplug the machine, then unscrew the Brush Access Caps on either side of the motor housing"
+  - "Remove each brush and measure the remaining carbon — Triton's manual sets the replacement limit at 9.5mm (3/8in)"
+  - "Check the brush springs for wear or weak tension — the manual lists this as a separate replacement trigger even if the carbon itself is still within spec"
+  - "If both brushes measure within spec and the springs are sound but the sparking or power loss continues, that is past what Triton's own manual diagnoses — see Verdict"
+fix_or_verdict: "Triton's manual treats this as a brush-wear fault: worn carbon or springs produce exactly the sparking and power-loss pattern reported here, and replacing them is a routine two-cap job, not a teardown. Fit a new pair — never just one — if either brush is under the 9.5mm limit or the springs are tired. If new genuine brushes don't stop it, the manual has nothing further to diagnose inside the motor; that's a case for someone who can test it properly, weighed against replacement cost."
 parts:
   - name: "Carbon brush set (pair)"
-    note: "For even segment damage only. If the meter gave anomalous readings across segments, the armature is the fault and brushes will not fix it — price a replacement armature first."
+    note: "Replace as a pair, genuine Triton parts only, if either brush measures under Triton's 9.5mm (3/8in) limit or the springs are worn — both figures are the manual's own, not a generic rule of thumb."
     search: "carbon brushes Triton TPT125 thicknesser"
   - name: "Replacement thicknesser blades"
     kind: "consumable"
@@ -25,65 +24,57 @@ parts:
     search: "Triton TPT125 thicknesser blades 317mm"
 source_type: "researched"
 sources:
-  - "Triton TPT125 operating manual (motor and brush service sections)"
-  - "General universal-motor commutator and brush service references"
-  - "Owner reports of TPT125 brush arcing on woodworking forums"
+  - "Triton TPT125 Operating & Safety Instructions (Triton Precision Power Tools, doc 583534_Z1MANPRO1, GB section) — \"Checking and replacing the brushes\" and \"Troubleshooting\""
 date_published: 2026-06-28
+date_modified: 2026-12-01
 ---
 
 ## The symptom pattern
 
-The TPT125 uses a universal (brushed) motor, and the reported failure pattern is
-consistent: visible sparking through the motor vents during cuts, the motor
-bogging down on passes it previously handled comfortably, and a sharp ozone or
-burnt-varnish smell after running. Heavy, continuous sparking at both brush
-positions — even with no cutting load — points at the commutator/brush interface
-rather than at the switch, lead, or drive train.
+Visible sparking at the motor, paired with the machine losing power or bogging
+down on cuts it used to handle comfortably — Triton's own manual for the TPT125
+addresses this pattern directly, and names it as a brush-wear symptom rather
+than something that needs a separate diagnosis. In its brush-maintenance
+section, the manual states plainly that excessively worn carbon brushes "may
+cause loss of power, intermittent failure, or visible sparking." That is this
+exact fault, in the manufacturer's own words.
 
-## Working through the diagnosis
+## What Triton's manual actually says
 
-Some brush sparking is normal for a universal motor; showering sparks are not.
-With the machine unplugged and the brushes removed, the commutator surface tells
-most of the story:
+The manual recommends inspecting the brushes after every 100 hours of use, and
+gives a specific replacement limit: once the remaining carbon has worn to less
+than 9.5mm (3/8in), the brush is due for replacement. It adds a second,
+independent trigger — worn springs — and a third, more general one: any
+noticed loss of motor performance. Whichever trigger applies, the instruction
+is the same: replace with genuine parts, and always replace both brushes
+together, never just the worn one.
 
-- **Even blackening or ridging across all segments** indicates a surface and
-  brush problem — glazed or pitted brush faces arcing against a dirty or worn
-  commutator. This is the recoverable case.
-- **One or two burnt segments with the rest clean** suggests a shorted armature
-  winding dumping current through that segment pair. Confirm with a
-  segment-to-segment resistance check: readings should be low and consistent all
-  the way around the commutator. An anomalous pair means the armature itself has
-  failed.
+## Working through it
 
-Brushes that are within length spec can still be the problem if their contact
-faces are glazed or pitted — prolonged arcing damages the face long before the
-brush wears short. Weak or heat-discoloured brush springs produce the same
-arcing by failing to hold the brush firmly against the commutator.
+With the machine unplugged, unscrew the Brush Access Caps on either side of the
+motor housing, pull each brush and check its remaining length against the
+9.5mm limit, and look at the springs for visible wear or weak tension. If
+either brush is short or either spring is tired, fit a new genuine pair and
+refit the caps — Triton rates this as routine maintenance, not a repair, and
+it needs no further disassembly of the motor.
 
-## The fix
+## If new brushes don't fix it
 
-For light glazing and blackening, the commutator can be cleaned in place
-without tearing the motor down. With the machine unplugged and the brushes
-removed, wrap a thin strip of 400-grit sandpaper over the tip of a lollipop
-stick, press it gently against the commutator through the brush holder opening,
-and spin the wheel by hand to rotate the armature against the abrasive. Work in
-complete revolutions until the copper brightens evenly, then vacuum the dust
-out of the housing before refitting the brushes. Use plain sandpaper or glass
-paper — not emery cloth, whose conductive grit can embed in the copper and
-cause the arcing you're trying to cure.
-
-For heavier ridging the commutator needs a proper skim in a lathe. Either way,
-fit a new pair of brushes and bed them in by running the machine unloaded
-before returning it to full cuts. Brush sets for the TPT125 are inexpensive and
-widely available.
-
-For a shorted armature, the repair is a replacement armature — check current
-pricing against the machine's value before committing, as availability and cost
-vary.
+This is the point where Triton's own documentation runs out. The manual gives
+no commutator inspection procedure, no resistance test, and no armature
+diagnosis — it doesn't address the motor's interior beyond the brushes at all.
+That is a real gap in what Triton publishes, not a reason to improvise a test
+that sounds plausible: a resistance check or a commutator skim might be
+exactly what a motor-repair specialist would do next, but neither is something
+this manual instructs an owner to do, so it isn't published here as a DIY
+step. If genuine new brushes don't stop the sparking or restore power, the
+honest next move is getting the motor assessed by someone who can test it
+properly, weighed against the cost of a replacement machine.
 
 ## Verdict
 
-Worth diagnosing properly before condemning anything. The common case — dirty
-commutator plus tired brushes — is one of the cheapest repairs in the workshop.
-The uncommon case, a failed armature, is the point where replacement machine
-pricing enters the conversation.
+Check the brushes first — Triton's own figures make this a five-minute,
+two-cap job, and it's the documented cause of exactly this symptom. If a
+genuine new pair doesn't resolve it, this stops being a cheap DIY diagnosis;
+treat it as a case for a proper assessment rather than guessing further at
+what's happening inside the motor.
