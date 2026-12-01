@@ -7072,3 +7072,60 @@ cleanly on the first attempt, 1536x1024.
   name not yet searched).
 
 Continuing to the next candidate this run.
+
+**Published 2: Kärcher VC 7 Cordless yourMax — LED indicator flashes red**
+(commit `0daef6e`), entry-at-a-time to live. Another genuinely new product
+line for the site (Kärcher's cordless stick vacuum range — distinct from
+the existing K-series pressure washers and the pumps-&-pressure category).
+
+**Sourcing — a stronger market check than usual:** fetched the exact PDF
+linked directly from the live `kaercher.com/uk` VC 7 Cordless product page
+(`kaercher.com/uk/home-garden/vacuum-cleaners/vc-7-cordless-11987110.html`
+→ `dp6jru56judg7.cloudfront.net/BTA/000/BTA-5838899-000-04.pdf`), not a
+guessed URL or an unverified third-party mirror — the strongest possible
+confirmation that this is the document UK customers actually get, stronger
+even than the usual voltage-table/filename checks. Cross-checked its
+troubleshooting table's wording against a separate EU multi-language
+edition of the same document found via search (`s1.kaercher-media.com`,
+BTA-5746030-000-00) and found it verbatim identical in every English
+sentence, including one oddly-translated line ("Wear the device to
+separate the floor nozzle from the carpet") appearing identically in both
+— treated as a genuine if awkward Kärcher translation rather than an
+extraction error, and paraphrased conservatively in the entry rather than
+asserting a specific technique the manual doesn't actually spell out.
+
+**Verification gate — quote checked against the fetched PDF** (`pdftotext
+-raw`, not `-layout`, was needed here: the UK-linked document bundles
+English with Arabic, and `-layout` mode interleaved the two scripts;
+`-raw` extracted the English cleanly):
+"The LED indicator lamp for the suction duct and/or floor nozzle and/or
+dust sensor flashes red ... Blockage in the suction duct due to bulky
+objects/particles. Remove the clog with a suitable aid. The dust container
+is full. Empty the dust container. The filters are soiled. Clean the
+filters, see chapter Care and service. Dust sensor fault. Switch the
+device off and on again. Blockage in the floor nozzle due to bulky
+objects/particles. Remove the clog with a suitable aid. Brush roll has got
+caught in long carpet fringes. Wear the device to separate the floor
+nozzle from the carpet."
+
+**New technical finding worth keeping: `pdftotext -raw` succeeds where
+`-layout` garbles bilingual EN/Arabic (or other RTL-script) PDFs.** The
+`-layout` extraction of this exact document interleaved English and Arabic
+line-by-line mid-sentence, making the English half of the troubleshooting
+table unreadable past its first few rows — switching to `-raw` mode
+produced clean, complete English with no RTL interference. Worth trying as
+a fallback any time a fetched manual covers a non-Latin-script market
+alongside English and `-layout` output looks corrupted or truncated,
+rather than concluding the document lacks the content.
+
+**Illustration:** right first time — gpt-image-2 rendered the stick
+vacuum with the LED indicator on the handle and the roller-brush bristle
+lines on the nozzle both clearly visible, 1024x1024.
+
+**No parts added beyond one consumable** (HEPA filter, no part number
+given in the manual, search terms only) — every one of the six causes in
+this fault's own table is a user-performed clear/empty/clean/reset, not a
+part replacement, so the verdict says so plainly and the parts list stays
+minimal rather than padded.
+
+Continuing to the next candidate.
