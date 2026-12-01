@@ -6944,3 +6944,131 @@ statement describes is actually visible in the numbers now, not just hoped
 for.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 1 Dec 2026 — content run, second of ISO week 2026-W49
+
+**Published 1 so far: Makita UV001G cordless lawn scarifier — blades won't
+rotate / abnormal vibration** (commit `3618f66`), entry-at-a-time to live.
+A genuinely new tool category for the site (no scarifier/dethatcher entry
+existed before). Full research trail below; more candidates to follow this
+run.
+
+**Sourcing:** Makita's own UV001G Instruction Manual (EN section, doc code
+885A42-996, EN/FR/DE/IT/NL/ES/PT/DA/EL/TR), fetched via a German retailer
+mirror (`media.contorion.de/content/pdf/makita/de/om_UV001G.pdf` — the
+official Makita manual.plus/rs-online direct links either 404'd or returned
+HTML error pages, so this mirror was used instead, verified genuine via its
+own EC-representative block, not just its filename).
+
+**Market check:** confirmed EU/UK-relevant via "Makita Europe N.V., Jan-
+Baptist Vinkstraat 2, 3070 Kortenberg, Belgium" printed in the document
+itself (the same discipline as the 30 Nov Farnell/Makita finding) — not a
+US/export edition. Independently cross-checked against live UK retail:
+Makita UV001G/UV001GZ is stocked by ITS, Tooled-Up, Tools4Trade and RS
+Components UK, and the manual's own replacement blade part number
+(1913J5-0) is sold under that exact code by a UK retailer (ITS) — two
+separate confirmations the document matches what's actually sold here, not
+just a plausible-looking export copy.
+
+**Verification gate — quotes checked against the fetched PDF:**
+- "Scarifier blades do not rotate: stop the machine immediately! ... Foreign
+  object such as branch is stuck in the scarifier blades. ... Remove the
+  foreign object. ... The drive system does not work correctly. ... Ask your
+  local authorized service center for repair." (TROUBLESHOOTING table)
+- "Abnormal vibration: stop the machine immediately! ... Scarifier blades are
+  imbalanced, excessively or unevenly worn. ... Replace the scarifier
+  blades." (same table)
+- "If the tips of the vertical cutter blades have reached the wear lines,
+  replace the vertical cutter with a new one." (Guideline for replacing the
+  vertical cutter)
+- "1. Place the machine on its side so that the adjusting dial comes to the
+  upper side. 2. Loosen the bolts, and then remove the bolt and the
+  bracket. 3. Lift the scarifier blades upward slightly, and then remove the
+  scarifier blades from the machine." / "If it is difficult to remove the
+  scarifier blades from the machine, use the tool such as slotted
+  screwdriver to lift the scarifier blades upward slightly." (Removing the
+  scarifier blades)
+- "1. Place the one end of the scarifier blades into the hole on the
+  machine, and then place the other end of the blades into the groove on
+  the machine... 2. Attach the bracket, and then tighten the bolts." plus
+  WARNING "Tighten the bolts clockwise firmly to secure the scarifier
+  blades." (Installing the scarifier blades)
+- "If the machine strikes a foreign object, follow these steps: - Stop the
+  machine, release the switch lever and wait until the scarifier blades
+  come to a complete stop. - Remove the battery cartridge. - Thoroughly
+  inspect the machine for any damage. - Replace the scarifier blades if
+  they are damaged in any way." (Safety warnings, point 23)
+- "Keep hands and feet away from rotating scarifier blades. Caution - Blades
+  coast after the machine is switched off." (Safety warnings, point 19)
+- Part numbers: "Part number of replacement scarifier blades | Vertical
+  cutter | 1913J5-0 | Thatching blades | 1913J7-6" (Specifications table)
+
+Deliberately left out the table's other three rows (machine won't start,
+motor stops after a little use, motor doesn't reach max RPM) — all three are
+generic battery-charge/seating causes, the same "generic cause table"
+pattern flagged repeatedly since 19 Oct and most recently on 30 Nov's
+DUR190U entry. Followed the same discipline here: picked the genuinely
+tool-specific mechanical rows (blade roller / vibration) rather than padding
+the entry with boilerplate already published elsewhere on the site.
+
+**Illustration:** right first time — gpt-image-2 handled the tilted-up
+three-quarter view showing the blade roller, bracket and bolts underneath
+cleanly on the first attempt, 1536x1024.
+
+**Dropped before drafting this run:**
+- **Stihl MSA battery chainsaw (MSA 60.0 C/70.0 C, MSA 220.0 T/220.0 TC)** —
+  found two genuinely new official documents on `ssc.stihl.com` (distinct
+  from the long-blocked `cdnassets.stihlusa.com`), but both are the
+  Canadian edition (references `www.stihl.ca`, CSA Standard, French
+  "Notice d'emploi") — the same North-America-market trap already taught by
+  DeWalt DCS359 and Kärcher K3. No UK-market equivalent surfaced despite
+  checking the UK shop/product pages directly; their manual download links
+  are JS-gated and didn't resolve via curl. Stihl remains blocked for a
+  fifth consecutive run (16/22/28/29 Sep, now 1 Dec).
+- **Ryobi ONE+ (general) and Qualcast hedge trimmer (GHT500A1/GHT600A1)** —
+  no new official UK-hosted source found beyond the same blocked third-party
+  mirrors (manualmachine, manualshive, manuals.online) already flagged
+  30 Nov. Not re-chased further this run; still deprioritised.
+- **Milwaukee M18 (general cordless range)** — Milwaukee's own
+  `documents.milwaukeetool.com` hosts real PDFs, but the ones found are
+  chargers and a technical bulletin, not a model with an actual
+  troubleshooting table; Milwaukee's manuals page itself directs
+  troubleshooting queries to phone support rather than a published table.
+  Not pursued further this run.
+- **DeWalt DCD791/DCD796 drill/driver** — official manual found and fetched
+  (`service.blackanddecker.com.au/.../NA553459_DCD791_DCD796_T2_GB_XE.pdf`,
+  `_GB_XE` filename confirms UK/EU edition), but it's a 12-page short-form
+  manual with only a one-line overload-stall warning, no troubleshooting
+  table — the same "official domain, no fault content" pattern seen
+  repeatedly on Bosch and Makita router/planer manuals.
+- **McCulloch CS410 Elite / CS450 Elite chainsaw** — genuine official
+  Husqvarna-Group-hosted manual
+  (`content.tdr.dss.husqvarnagroup.net/pub000082468/doc000181302`) with a
+  real troubleshooting table, but checked against the already-published
+  Husqvarna T525 entry (23 Nov) before drafting and found it's the same
+  starter-pawls/fuel-tank/spark-plug/flooded-engine boilerplate verbatim —
+  McCulloch is Husqvarna Group's own brand, so this is the cross-brand
+  OEM-platform duplicate already generalised on 24 Nov (Gardena/Flymo),
+  just one brand further. **Extends that finding: deprioritise further
+  Husqvarna-Group-branded petrol tool leads across ALL four brands now
+  (Husqvarna, Gardena, Flymo, McCulloch), not just Husqvarna-branded ones as
+  stated 24 Nov**, unless a specific model's table is confirmed to differ.
+- **Kärcher WV 5 Plus window vacuum** — found a real official LED-code
+  troubleshooting table (motor blocked / battery discharged / battery too
+  hot or cold) in a Kärcher safety booklet explicitly marked for the UK
+  market (`s1.kaercher-media.com/documents/manuals/raw/000/
+  BTA-5943699-000-00.pdf`, titled "...Fensterreiniger WV ab 2026 *EU *GB *AU
+  *MX"), but the currently-sold WV 5 Plus product page on kaercher.com/uk
+  links an older 04/23 safety booklet with no troubleshooting table at all,
+  not this one — the "ab 2026" booklet's exact product/generation match to
+  the unit actually sold isn't confirmed. Dropped rather than publish on an
+  unconfirmed document-to-product match; this is the same discipline as the
+  DCS359/Kärcher-K3-NA market trap, just a generation/edition trap instead
+  of a geography one. **Worth retrying next run** if a product page for the
+  "ab 2026" generation surfaces directly (the newer WV5/WV8 units this
+  booklet is actually for may not yet be listed, or may be listed under a
+  name not yet searched).
+
+Continuing to the next candidate this run.
