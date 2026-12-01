@@ -7129,3 +7129,84 @@ part replacement, so the verdict says so plainly and the parts list stays
 minimal rather than padded.
 
 Continuing to the next candidate.
+
+**Published 3: Kärcher SC 3 EasyFix steam cleaner — no steam / shuts off
+automatically** (commit `991bedb`), entry-at-a-time to live. A third new
+Kärcher product line this run (steam cleaners, alongside the K-series
+pressure washers already covered and this run's new VC-series vacuum and
+WV-series window vac research).
+
+**Sourcing:** same gold-standard method as the VC 7 entry — fetched the
+exact manual PDF linked directly from the live `kaercher.com/uk` SC 3
+EasyFix product page (`kaercher.com/uk/home-garden/steam-cleaners/
+sc-3-easyfix-15136520.html` → `dp6jru56judg7.cloudfront.net/BTA/000/
+BTA-5544676-000-10.pdf`), not a search result or third-party mirror.
+
+**Verification gate — quotes checked against the fetched PDF:**
+- "The indicator light flashes 2 hours before the run time expires. The
+  indicator light flashes more quickly 1 hour before the run time expires.
+  Once the run time for the decalcification cartridge has expired, the
+  indicator light lights up constantly and the device switches off
+  automatically in order to prevent device damage." (Care and service,
+  Replacing the decalcification cartridge)
+- "No / little steam although there is water in the reservoir. The
+  decalcification cartridge has not been inserted or has been inserted
+  incorrectly. ... The decalcification cartridge has been removed while
+  topping up the water. ... New decalcification cartridge has been
+  inserted. Press and hold the steam lever constantly. The full steam
+  output is reached after approximately 30 seconds." (Troubleshooting
+  guide)
+- "1. Press the Off switch... 2. Remove the decalcification cartridge. 3.
+  Insert the new decalcification cartridge. 4. Press the On switch... 5.
+  Press and hold the RESET key for 4 seconds. The 'replace decalcification
+  cartridge' indicator light goes out and the run time for the
+  decalcification cartridge starts again. 6. Allow the device to heat up.
+  7. Press and hold the steam lever for approximately 30 seconds to vent
+  the decalcification cartridge." (Inserting the decalcification cartridge)
+
+**Part number confirmed two ways**, same discipline as DeWalt's `_GB_XE`
+filename checks and Makita's EU-rep checks: Kärcher's own datasheet
+(`2.863-018.0_PI_en_INT.pdf`, EAN 4054278026213, names SC 3 EasyFix as
+compatible) plus independent UK retail sale under the identical code at
+Tooled-Up (an authorised Kärcher stockist). No invented part numbers.
+
+**Dropped a table I found in the same document rather than risk
+misreading it**: a water-hardness/flash-pulse-interval table (I/II/III/IV
+hardness bands, 1x-4x flash pulses) appears in the extracted text
+immediately after the troubleshooting section, but its actual context —
+based on the surrounding "Setting the water hardness" heading — is a
+configuration procedure (telling the machine the local water hardness so
+it can calculate the correct replacement interval), not a diagnostic
+reading of a fault. Left it out entirely rather than guess which it was;
+this is the same discipline as the 9 Nov/24 Nov merged-cell-table catches,
+applied pre-emptively this time rather than caught after a wrong first
+draft.
+
+**Illustration:** right first time — gpt-image-2 rendered the upright
+sledge-style steam cleaner with the indicator-light row and RESET button
+clearly visible on the body, plus the coiled hose, 1024x1024.
+
+That's 3 of the 7-entry ceiling. Stopping here deliberately: the Kärcher
+BTA-document-linked-from-live-UK-product-page method proved itself
+strongly this run (three for three), but continuing to mine it for a
+fourth and fifth Kärcher entry in a row risks exactly the "same OEM
+platform, same brand, thinning content" pattern already flagged for other
+brands (Husqvarna-Group petrol tools, Makita cordless protection systems)
+— better to stop with three well-differentiated product lines (scarifier,
+cordless vacuum, steam cleaner) than push toward a fourth that starts
+reading as padding. Sourcing hasn't run out — effort/good judgement about
+diminishing returns has, which the playbook treats as a legitimate reason
+to stop (publishing fewer than the ceiling is never a failure).
+
+**Cadence note for next run:** the Kärcher BTA-cloudfront method (find the
+live `kaercher.com/uk` product page for a specific model, read its linked
+BTA PDF directly rather than searching for one) is now proven across
+three product lines this run and should be the first thing tried for any
+future Kärcher candidate — it beats searching by a wide margin and gives
+the strongest possible market confirmation available (the literal document
+UK customers are served). Untried Kärcher lines for next time: the SC 2
+Deluxe steam cleaner (manual found, not yet read in full), other VC
+Cordless models (VC 4, VC 6), and the WV window-vac generation gap flagged
+earlier in this run's journal entry.
+
+**NEEDS HUMAN: none this run.**
