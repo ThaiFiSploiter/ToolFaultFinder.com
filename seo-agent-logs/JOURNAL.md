@@ -7210,3 +7210,91 @@ Cordless models (VC 4, VC 6), and the WV window-vac generation gap flagged
 earlier in this run's journal entry.
 
 **NEEDS HUMAN: none this run.**
+
+## 2026-12-07 — Weekly run (twenty-first run)
+
+**Headline: clicks flat, impressions up — a page-level swing is hiding behind the total.**
+Trailing 7-day windows: Nov21-27 (39 clicks / 2119 impr, 1.84% CTR) vs Nov28-Dec4
+(39 clicks / 2621 impr, 1.49% CTR). Clicks exactly flat, impressions +24%, CTR
+diluted. Not a flat week underneath, though — page-level diff shows real
+movement in both directions that nets to zero:
+
+- **`triton-tpt125-burnt-commutator` lost all 5 of its clicks and most of its
+  impressions** (29→10 impr, pos 5.0→11.5) — the single biggest mover either
+  way. This is the page rewritten on 1 Dec (commit `6941172`) to cut the
+  fabricated commutator-testing procedure and rewrite from Triton's real
+  manual. Checked whether the rewrite caused this: Google's recrawl of the
+  page landed 2026-12-01T10:43:45Z (`gsc-coverage.csv`), about 11 hours after
+  the commit's push (2026-11-30 23:56:44 UTC) — so the ranking data for this
+  window likely reflects the *new* content, not a stale cache of the old
+  page. Checked the live page anyway: HTTP 200, canonical correct, title
+  unchanged ("Triton TPT125 Sparking and Losing Power — Brush Fix" — literally
+  the same string before and after the rewrite), meta description still
+  covers "sparks... loses power" (dropped "ozone"/"commutator" language that
+  the fabrication removal made untrue to keep). No technical fault, nothing
+  to revert, and the fabrication had to come out regardless of SEO cost —
+  rail 3 isn't negotiable against CTR. **Treating this as one week of
+  post-rewrite data, not a settled regression** — the site's own 5 Oct
+  precedent (Stihl MS-250 lost 91% of impressions while *improving* position)
+  already established that single-week swings on this site can be pure noise.
+  Watch next week before concluding anything either way; don't rewrite the
+  title/meta again without a second data point.
+- **The slack was picked up elsewhere, not from one page**: `bambu-lab/a1-mini`
+  +3 clicks (impr 309→452), `numatic/hvr200` +2 (impr 35→63, its first real
+  volume in weeks), `record-power/ss16v` and `husqvarna/t525` +1 each. Small
+  declines spread thinly across `karcher/k4` (-3), `karcher/k3` (-2),
+  `dewalt/dcf887`, `dewalt/dws774`, `dewalt/dws780`, `makita/dc18rc` (-1 each)
+  — each individually within this site's established noise range at its
+  volume, no single one worth chasing on its own.
+
+**Coverage: 122/123 (99.2%), up from 119/120 on 1 Dec.** The three URLs the
+1 Dec second content run added (Makita UV001G, Kärcher VC 7, Kärcher SC 3
+EasyFix) are already "Submitted and indexed." Only `ryobi/one-18v` remains
+not indexed — closed as of the 1 Dec monthly run's decision to leave it live;
+not re-flagging. Snapshot saved to `seo-agent-logs/coverage/2026-12-07.csv`.
+
+**CTR quick-win candidate checked, no change shipped.** `dewalt/dw733`
+(pos 5.4→6.4 across the two windows, 31→33 impr/week, 0 clicks both weeks) is
+the highest-volume stable zero-click page not already explained by the
+authority-cap pattern. Checked live: title ("DeWalt DW733 Thicknesser Cuts
+Out / Trips — Fix") and meta are already front-loaded brand+model+symptom per
+house method — no defect to fix. Live search for the core query shows a
+**scattered SERP** (ukworkshop.co.uk and sawmillcreek.org forum threads,
+ifixit, DeWalt's own product/service pages, manualslib) rather than one
+dominant authority page — genuinely distinct from the K2/K4/Stihl-MS250/
+Bambu-A1 authority-cap pattern, but with no identifiable title/meta lever to
+pull either. Same call as the 23/30 Nov thin-volume candidates: flagged to
+recheck if volume grows, not acted on this week — rewriting an
+already-well-formed title on a hunch would be motion without evidence (rail 8).
+
+**Weekly entry audit: 3 of 3 clean** — Makita UV001G (scarifier), Kärcher
+VC 7 Cordless, Kärcher SC 3 EasyFix (all three from the 1 Dec second content
+run). All re-verified cold against freshly re-fetched primary sources, not
+drafting-time quotes:
+
+- **Makita UV001G**: the Makita Canada and hirepool.co.nz mirrors 404/403'd
+  on a fresh fetch; found and used a Contorion (German/EU retailer) mirror
+  instead (`media.contorion.de/content/pdf/makita/de/om_UV001G.pdf`),
+  confirmed as the genuine Makita Europe N.V. edition by its own doc number
+  (885A42-996, matching the entry's `sources:` field exactly) appearing in
+  the extracted text. Troubleshooting table, the wear-line maintenance
+  guideline, the blade-removal procedure, and safety point 23's foreign-object
+  procedure all matched the entry verbatim.
+- **Kärcher VC 7 Cordless**: re-fetched the same BTA PDF directly
+  (`dp6jru56judg7.cloudfront.net/BTA/000/BTA-5838899-000-04.pdf`) and
+  confirmed the six-cause red-LED table word-for-word, including the part
+  number (9.769-587.0) in the technical data table.
+- **Kärcher SC 3 EasyFix**: re-fetched the BTA PDF
+  (`dp6jru56judg7.cloudfront.net/BTA/000/BTA-5544676-000-10.pdf`) and
+  confirmed the three-stage warning-light description, the three no-steam
+  causes, and the RESET procedure verbatim. The part number
+  (2.863-018.0) couldn't be re-checked against the exact datasheet URL cited
+  (WAF-blocked on a plain fetch this run), so cross-checked via `WebSearch`
+  instead — Kärcher's own UK and US product pages and datasheet independently
+  confirm 2.863-018.0 / EAN 4054278026213 as the SC 3 EasyFix's descaling
+  cartridge. Not invented.
+
+No corrections needed this week — first fully clean audit since 30 Nov's
+Gardena PowerMax cross-row-misattribution catch.
+
+**NEEDS HUMAN: none this run.**
