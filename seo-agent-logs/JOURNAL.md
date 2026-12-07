@@ -7388,3 +7388,27 @@ the same cross-brand generic-cause-table trap flagged for Axminster
 AP2920B on 29 Sep. Used a different row from the same manual instead (below).
 
 Continuing to the next candidate.
+
+**Published 2: Record Power SABRE-250 bandsaw — buzzes but won't run /
+motor capacitor fault** (commit `02ce3e3`), entry-at-a-time to live.
+
+**Sourcing:** found via the Record Power/Axminster research pass — a
+genuine official SABRE-250 manual (Version 3.2, May 2021) hosted on a UK
+retailer's CDN (greenvill.co.uk), confirmed as a real UK-market document by
+its own Section 13 electrical-connection text ("Machines supplied for use
+in the UK are fitted with a 3 pin plug conforming to BS1363") and Section
+15's "Voltage: 230 v" spec line, not just the hosting domain.
+
+**Verification gate — quote checked against the fetched PDF:**
+- "Machine buzzes but will not run. / Motor capacitor is faulty. / Replace
+  motor capacitor." (Section 12, Troubleshooting table)
+
+**No part number given in the manual for the capacitor** — listed the part
+with search terms only, per rail 3; the entry tells the reader to match the
+rating printed on the failed part rather than inventing a code.
+
+**Illustration:** right first time — gpt-image-2 rendered a recognisable
+10" bandsaw with the motor housing and on/off switch clearly visible in the
+cabinet base, 1024x1024.
+
+Continuing to the next candidate.
