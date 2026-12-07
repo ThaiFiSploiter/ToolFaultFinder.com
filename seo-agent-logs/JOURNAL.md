@@ -7298,3 +7298,93 @@ No corrections needed this week — first fully clean audit since 30 Nov's
 Gardena PowerMax cross-row-misattribution catch.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 2026-12-07 — Content run, first of ISO week 2026-W50
+
+GSC check first: `gsc-report.mjs --days 30` top queries scanned against the
+current entry list — no genuine new-topic gap found, every query with
+impressions already maps to an existing page. Fell back to cadence order
+#2/#4 (sibling faults on covered brands, adjacent models).
+
+**Published 1: Kärcher VC 4 Cordless — won't start / battery not charging**
+(commit `f108ac2`), entry-at-a-time to live.
+
+**Sourcing:** gold-standard method per 1 Dec finding — fetched the PDF
+linked directly from the live Kärcher UK VC 4 Cordless myHome product page
+(karcher.com/gb/en, product 11986310; note the domain migrated from
+kaercher.com to karcher.com at some point before this run — old
+`kaercher.com/uk/...` URLs now 308-redirect to `karcher.com/gb/en/...`,
+same content, worth remembering next run rather than re-discovering).
+
+**Verification gate — quotes checked against the fetched PDF** (doc 59793640,
+ed. 01/26, title page confirms "VC 4 Cordless myHome"):
+- "The device does not start up / Battery is empty. Charge the rechargeable
+  battery. / Battery is not inserted correctly. Push the battery into the
+  mount until it locks into place. / Battery is defective. Replace the
+  battery."
+- "The battery is not charging / The charging plug/mains plug is not
+  connected correctly. Connect the charging plug/mains plug correctly. / The
+  socket is defective. Check that the socket is working. / The wrong charger
+  is being used. Check that the correct charger is being used." (this last
+  block was truncated by a page break under `pdftotext -layout`; recovered
+  complete and verbatim with `-raw`, which also incidentally matched the VC 6
+  manual's identical wording for the same two fault blocks — the two models
+  share this troubleshooting content, which is why only one of them got this
+  entry; see note below.)
+
+**Part number verified two ways**: Kärcher's own UK accessory page
+(karcher.com/gb/en/home-and-garden/products/replacement-battery-p28633620,
+"Battery VC 4 Cordless MH") gives 2.863-362.0, independently confirmed by
+WebSearch surfacing the same number via a third-party retailer (Galaxus,
+MT Shop) citing it as the OEM number. Not invented.
+
+**Deliberately did NOT also write a VC 6 entry**, despite fetching its
+manual too and finding the "device does not start up" / "battery not
+charging" sections verbatim identical in wording to VC 4's. Publishing both
+would be exactly the generic-cause-table-across-siblings trap the playbook
+warns about — one model gets the entry, not both, when the content doesn't
+differ.
+
+**Dropped before drafting: Kärcher SC 2 Deluxe.** Fetched the manual linked
+directly from the live UK product page (BTA-5631427-000-17.pdf) — it turned
+out to be a multi-model, multi-language (29 languages) safety/warranty
+booklet (doc 59687490) with no troubleshooting chapter at all, only a line
+referring the reader to "the Troubleshooting chapter of the operating
+instructions" without including one. A second document found by search
+(an HTML manual, doc 97795740) does have a 5-row troubleshooting table, but
+its own technical data states 110V/60Hz — the wrong market — so it was not
+used, consistent with the WV 5 Plus edition-trap finding from 1 Dec. Same
+"right-looking document, no usable content for this market" shape as the
+Bosch GBH/Makita router manuals flagged in earlier runs, just the first time
+seen on Kärcher.
+
+**Dropped: Milwaukee (second model).** A fifth attempt (after 1 Dec's
+"no troubleshooting table found yet" note) across three more product
+categories (M18 FUEL impact driver, M18 brushless grinder, M12 sub-compact
+impact driver) found no manual link on any UK product page at all —
+`documents.milwaukeetool.com` 404s at the root and no per-model URL pattern
+was found by search either. The only genuine Milwaukee fault content
+findable this run was charger LED fault codes (flashing red/green =
+battery/charger fault), which would read as near-identical to the existing
+Makita DC18RC charger entry already on the site — not pursued as a
+duplicate-shape fault. Milwaukee remains a one-entry brand.
+
+**Dropped: DeWalt DCG405 grinder and DCS391 circular saw.** DCG405's
+UK product-page manual link 404'd on direct fetch (the `assets.dewalt.co.uk`
+URL pattern guessed by a research pass was wrong, continuing the 29 Sep
+finding that guessing this URL pattern isn't reliable). DCS391 turned out to
+be a US "20V Max" model with no confirmed UK/EU equivalent manual found —
+dropped on the same North-America-market-trap discipline used for Kärcher
+K3 and DeWalt DCS359 previously, rather than risk publishing a US-spec page
+under a UK-relevant model number.
+
+**Dropped: Record Power/Axminster bandsaw "won't cut straight" row** (found
+in the genuinely official SABRE-250 manual, see below) — its five causes
+(blunt blade, guides too high, wrong tension, fence/table misaligned) would
+restate the existing Record Power BS250 blade-drift entry almost exactly,
+the same cross-brand generic-cause-table trap flagged for Axminster
+AP2920B on 29 Sep. Used a different row from the same manual instead (below).
+
+Continuing to the next candidate.
