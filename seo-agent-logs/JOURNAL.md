@@ -7412,3 +7412,87 @@ rating printed on the failed part rather than inventing a code.
 cabinet base, 1024x1024.
 
 Continuing to the next candidate.
+
+**Published 3: Triton TWX7 Workcentre — table module not level / play
+between module and chassis** (commit `23a5004`), entry-at-a-time to live.
+
+**Sourcing:** the base TWX7 Workcentre chassis manual (265253_Z1MANPRO1,
+all-regions edition, 08/11/24), fetched directly from tritontools.com's own
+CDN — found via a websearch for Triton Workcentre module manuals generally,
+after confirming the already-published TWX7RT001 and TWX7CS002 module
+manuals exist on the same domain/path pattern
+(`tritontools.com/cdn/shop/files/<product-id>_Z1MANPRO1.pdf`). This is a
+different model/route from both existing TWX7 entries — TWX7 is the
+chassis itself, not a module — so no collision, and the content (chassis
+levelling) genuinely isn't covered by either existing entry.
+
+**Verification gate — quote checked against the fetched PDF:**
+- "Troubleshooting for Clamping Table / Table module is not level /
+  Levelling screws are not correctly adjusted — Using a spirit level,
+  adjust the Module Levelling Screws (25) till the surface module is flat
+  / Rough surface — Ensure the Workcentre is situated on a secure flat
+  surface. Relocate the table if the ground is found to be rough / Legs
+  not correctly seated — Follow instructions provided under 'Initial
+  set-up', and ensure the legs are correctly seated and locked into place
+  / 'Play' between table module and chassis / Module levelling bobbins,
+  not correctly adjusted — Adjust Module Levelling Bobbin Screw (27) to
+  remove 'play' in Workcentre module."
+
+**No parts section** — every named cause in this fault is an adjustment,
+not a replacement, consistent with the PARTS rule against padding a page
+whose own verdict doesn't call for a part.
+
+**Illustration:** right first time — gpt-image-2 rendered the chassis legs,
+corner levelling screws and a spirit level on the table surface clearly,
+1024x1024.
+
+**Stopped at 3 deliberately — sourcing ran out, not the ceiling.** Five
+other candidates were researched and dropped this run (Kärcher SC 2 Deluxe,
+a second Milwaukee model, DeWalt DCG405/DCS391, Record Power/Axminster's
+"won't cut straight" row) — full detail against each is above, under the
+first entry's write-up and in the per-entry notes. A sixth, Axminster AP20BD
+pillar drill, was flagged as a lead by an earlier research pass but no PDF
+was ever actually located for it, so it was never drafted, not dropped
+after sourcing — worth trying again with a direct search for the PDF
+(the product-page approach that worked for Record Power/SABRE-250 is
+usually faster than crawling Axminster's own site, per the 22 Sep finding).
+
+**Durable findings worth keeping in memory:**
+
+- **Kärcher's product domain migrated from `kaercher.com` to `karcher.com`
+  at some point before this run.** Old `kaercher.com/uk/...` URLs still
+  work via a 308 redirect to `karcher.com/gb/en/...` (same content, new
+  path shape: `/gb/en/<category>/products/<slug>-p<id>` rather than the old
+  `/uk/<category>/<slug>-<id>.html`), so the gold-standard method from
+  1 Dec (grep the live product page's own HTML for the PDF href) still
+  works, but a hardcoded `kaercher.com/uk/...` URL guess will now redirect
+  rather than hit directly — worth searching for the current URL rather
+  than guessing the old pattern.
+- **A right-document, no-troubleshooting-content failure mode is now
+  confirmed on Kärcher, not just Bosch/Makita/DeWalt.** The SC 2 Deluxe's
+  own UK-linked manual is a genuine 29-language safety/warranty booklet
+  that explicitly refers the reader to "the Troubleshooting chapter of the
+  operating instructions" without including one — check a fetched
+  document's actual chapter list for troubleshooting content before
+  drafting, regardless of brand or how official the source looks.
+- **Triton's `tritontools.com/cdn/shop/files/<product-id>_Z1MANPRO1.pdf`
+  URL pattern is now confirmed reliable for direct curl fetches** (three
+  for three this run: the existing TWX7RT001/TWX7CS002 manuals plus the
+  new TWX7 base chassis manual) — the 21 Sep/16 Sep rate-limiting problems
+  were hitting tritontools.com's HTML category pages, not this CDN path.
+  Worth going straight to a websearch for this URL pattern on future Triton
+  candidates rather than crawling the site.
+- **Milwaukee remains unresourceable as a second-entry brand after five
+  separate attempts (1 Dec, now this run across three more models)** — no
+  UK product page found yet links a manual at all, let alone one with
+  troubleshooting content beyond charger LED codes (which would duplicate
+  the existing Makita DC18RC entry's shape). Deprioritise further Milwaukee
+  attempts until a genuinely different access route appears (a UK-specific
+  support/documents subdomain, perhaps), rather than retrying product
+  categories against the same dead product-page pattern.
+
+**Coverage/CTR not checked this run** — this is a content run, not the
+weekly sweep, per the playbook's explicit instruction not to duplicate that
+work here.
+
+**NEEDS HUMAN: none this run.**
