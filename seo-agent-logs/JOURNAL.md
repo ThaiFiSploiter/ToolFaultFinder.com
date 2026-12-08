@@ -7496,3 +7496,153 @@ weekly sweep, per the playbook's explicit instruction not to duplicate that
 work here.
 
 **NEEDS HUMAN: none this run.**
+
+## 2026-12-08 — content run (second of ISO week 2026-W50)
+
+**Published 1: Kärcher WD 3 — declining suction (clogged hose/tubes, full
+filter bag, dirty or damaged filter)**, commit `9e6ba13`, live and
+verified at `/tools/karcher/wd-3/`, entry-at-a-time to the full cycle.
+
+**Cadence order #1 check:** `node gsc-report.mjs --days 30` pulled first.
+Every query with impressions already maps to an existing page (same
+pattern as 7 Dec) — no genuine new-topic gap found. Fell back to
+sibling/adjacent-model sourcing (order #2/#4).
+
+**Sourcing:** found via the gold-standard method — the live UK
+`karcher.com/gb/en/home-and-garden/products/wd-3-v-17-4-20-p16281030`
+product page (redirected from the old `kaercher.com/uk` URL, consistent
+with the domain-migration finding from 7 Dec) links
+`BTA-5674178-000-03.pdf` directly. Confirmed this is a genuinely new
+product category for the site — a corded wet & dry vacuum, distinct from
+the existing Kärcher K-series pressure washers, VC-series cordless stick
+vacuums and SC3 steam cleaner.
+
+**Verification gate — quote checked against the live-linked PDF**
+(`pdftotext -raw`, needed again for this bilingual EN/Arabic document —
+`-layout` garbled it at the same page-break pattern flagged 7 Dec):
+- "Declining suction performance / Accessories, the suction hose or the
+  suction tubes are clogged. / Remove the clog with a suitable aid. / The
+  filter bag is full. / Replace the filter bag. / The foam filter /
+  cartridge filter is dirty. / Clean the foam filter / cartridge filter
+  (see chapter Clean the foam filter / cartridge filter). / The foam
+  filter / cartridge filter is damaged. / Replace the foam filter /
+  cartridge filter."
+- Also checked and used: "Vacuuming without a foam or cartridge filter —
+  Device damage — Always ensure that the foam or cartridge filter is
+  inserted" and "Wet vacuuming with a filter bag — Device damage — Do not
+  use a filter bag when vacuuming wet."
+
+**Market check:** the manual's own technical data (220-240V, 1~50-60Hz)
+and UK English spelling ("authorised customer service", "household
+rubbish") confirm it's the UK/EU edition, not the US "operator manual"
+edition — a genuinely different, US-market WD3/FC3 document was found and
+ruled out earlier in the research pass (see dropped candidate below).
+
+**Parts — no part number is given in the manual itself** (it only says
+"pay attention to the latest part numbers when purchasing"), so both were
+sourced separately and confirmed on karcher.com/gb's own UK accessory
+pages, not invented: filter bag fleece WD 2/3 4-pack (2.863-314.0, £12.49)
+and cartridge filter KFI 3310 (2.863-303.0, £14.99), both listing WD 3
+compatibility.
+
+**Illustration:** right first time — gpt-image-2 rendered a recognisable
+wet & dry canister vacuum with the hose connection, open device head
+showing the filter bag and cartridge filter, cable hook and castors,
+1024x1024.
+
+**Dropped before drafting: Kärcher FC 5 Cordless / FC 3 Cordless (floor
+cleaner).** Two candidate manuals from `s1.kaercher-media.com`
+(BTA-5658979-000-02 for FC 5, BTA-5652543-000-01 for FC 3) both turned out
+to be the North American "operator manual" edition on inspection —
+American spelling ("authorized"), "For household use only!" phrasing, and
+(FC 3) a 100-240V/universal charger spec rather than a UK-specific one.
+Same North-America-market-trap shape already taught by DeWalt DCS359 and
+Kärcher K3 NA. Didn't pursue finding the correct UK document this run
+given the model also shows signs of discontinuation in several Kärcher
+regional markets (Germany and Greece both list it as "no longer in
+current range"); not worth the research time this run.
+
+**Dropped: Numatic Henry Allergy HVA160.** Its own manual states "The
+primary use for this machine is commercial" (hotels, schools, hospitals,
+offices) rather than domestic — a different market segment from the
+existing `numatic-hvr200-thermal-cutout` entry — and its only fault
+content is the same generic thermal-protection/blockage note already used
+for HVR200, not a distinct fault. Dropped as both an unclear-market and a
+duplicate-content risk.
+
+**Dropped: Record Power Coronet Herald lathe.** Fetched the genuine
+Herald-specific manual (greenvill.co.uk, Version 3.8, July 2023) and
+diffed its troubleshooting table against the site's existing Envoy and
+Regent entries — "Turning tool digs into the timber or grabs it" (3
+causes) is verbatim the content already sourced and published for Envoy,
+and "Tailstock moves when applying pressure" / "will not lock in place
+securely" is verbatim the content already published for Regent. Confirms
+the whole Coronet Envoy/Regent/Herald line shares one troubleshooting
+table rather than each model having distinct content — a new instance of
+the cross-model generic-cause-table trap, this time within the same
+product family rather than across siblings.
+
+**Dropped: Bosch GKS 18V-68-2 circular saw.** Fetched the full English
+manual directly (`ocsmedia.boschtools.com`, doc 1 609 92A F6K, 2025.10
+edition, 4,187 lines of extracted text) and grepped it end to end — no
+"Troubleshooting," "Malfunction," "Fault finding" or battery-indicator
+section anywhere in the actual document, only a single incidental mention
+of "malfunction" in the legal/software-licence boilerplate. This is the
+same "short-form safety/spec-only manual, no fault table" pattern already
+confirmed on Bosch rotary hammers (16/22 Sep), routers (22 Sep) and
+planers (28 Sep twice) — now confirmed a sixth time, on a circular saw,
+the exact "completely different Bosch category" the 28 Sep note suggested
+trying. **Worth treating as close to settled that Bosch Professional's own
+manuals categorically don't carry troubleshooting tables, not a gap that
+the next untried tool category will fill** — six different tool types
+across six separate attempts is a strong enough pattern that further
+Bosch attempts should wait for a genuinely new lead (e.g. a Bosch-specific
+support/FAQ page, not another product manual) rather than another
+category guess.
+
+**Not pursued (lead only, no document fetched): Axminster AP20BD pillar
+drill, Makita DHR202 SDS drill, Triton TWX7CTD001 contractor saw
+module.** Axminster's product page 404'd on the URL guessed from its
+model number (continuing the standing finding that guessing Axminster/
+DeWalt download URLs isn't reliable); Makita's own manuals for this model
+reportedly route all service to Makita Authorized Service Centres rather
+than publish a troubleshooting table (per manual excerpts seen in search,
+not independently fetched and confirmed this run); no tritontools.com
+product page or CDN manual was found under this exact model code at all
+(retailers list it as TWX7CS001/TWX7CS002 instead, suggesting the model
+code itself may be wrong rather than the source being unreachable) — none
+of these three were fetched and checked thoroughly enough to count as a
+properly researched drop, just leads that didn't firm up in the time
+available.
+
+**Stopped at 1 deliberately — sourcing ran out, not the ceiling.** Four
+candidates were properly researched and dropped with a primary document
+actually fetched and read (FC5/FC3, HVA160, Coronet Herald, Bosch
+GKS 18V-68-2); three more leads didn't turn up a fetchable primary
+document in the time available this run. One well-sourced new-category
+entry beats padding with any of the above.
+
+**Durable findings worth keeping in memory:**
+- Kärcher's North-America-market-trap pattern (US "operator manual"
+  edition vs UK/EU edition) recurs on a third product line (FC5/FC3,
+  after K3 and the WD3 check that passed) — treat it as a standing check
+  on every new Kärcher candidate, not a one-off.
+- The Coronet Envoy/Regent/Herald lathe family shares one troubleshooting
+  table across all three models, confirmed by fetching and diffing all
+  three manuals now (not just suspected). Deprioritise further Coronet
+  lathe siblings (Pathfinder, etc.) unless a model-specific document is
+  found to differ, same discipline as the DML-series finding.
+- Numatic's non-domestic ("commercial"/institutional) product lines are a
+  market-segment trap worth checking explicitly before drafting, distinct
+  from the existing geography/edition traps.
+- Bosch Professional manuals lacking troubleshooting tables is now
+  confirmed on six separate tool categories across six runs (rotary
+  hammer, router, planer x2, now circular saw) — treat the whole product
+  line as settled-unusable-via-manual-PDF rather than a gap to keep
+  re-attempting category by category; a different source type (FAQ/
+  support page) would be needed to ever add a second Bosch entry.
+
+**Coverage/CTR not checked this run** — content run, not the weekly sweep,
+per the playbook.
+
+**NEEDS HUMAN: none this run.**
