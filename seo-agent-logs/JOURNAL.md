@@ -7733,3 +7733,59 @@ watch for; this one involved re-fetching three different PDFs/pages fresh
 and grepping for exact phrasing, not a topic-plausibility skim.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 2026-12-14 — content run (first of ISO week 2026-W51)
+
+**Published 1 so far — Record Power SABRE-350 bandsaw, "blade won't cut"
+(fitted upside down or back to front), commit `1d0b731`, verified live.**
+Working entry-at-a-time per the playbook; this entry is logged immediately
+and the run continues to the next candidate.
+
+**Candidate selection:** `node gsc-report.mjs --days 30` checked first per
+cadence order #1 — no genuine new-topic gap (consistent with the last
+three content runs: every query with impressions already maps to an
+existing page). Fell back to sibling/adjacent-model sourcing (order #2/#4),
+deliberately avoiding further Kärcher mining (heavily worked the last two
+runs) in favour of brand diversity.
+
+**Verification gate — quote pasted from the actual fetched PDF:**
+Record Power SABRE-350 14" Bandsaw Original Instruction Manual, Version 3.3
+(March 2022), fetched directly from `greenvill.co.uk` (a UK retailer CDN
+mirror, title page and content matched against the model), Section 14
+Troubleshooting table:
+> "Blade will not cut. / 1. Blade is upside down. / 1. Ensure the teeth of
+> the blade point downwards towards the bandsaw table. / 2. Blade is back
+> to front. / 2. Ensure the teeth of the blade point towards the front of
+> the machine."
+UK market confirmed two ways: Section 15's own electrical connection text
+("Machines supplied for use in the UK are fitted with a 3 pin plug
+conforming to BS1363...230V (Single Phase)") and Section 4's guarantee
+terms ("This Guarantee applies to all Products purchased from an
+Authorised Dealer of Record Power within the United Kingdom of Great
+Britain and Northern Ireland"). No parts listed — this is a blade-fitting
+orientation error, not a part failure, and the verdict says nothing needs
+replacing.
+
+**Checked against duplicate-content risk before drafting, not after:** the
+same troubleshooting table also contains "Will not cut in a straight
+line" (blunt blade/guides/tension/fence/table alignment — overlaps the
+already-published `record-power-bs250-blade-drift` entry's causes) and
+"Machine buzzes but will not run" (motor capacitor — verbatim identical to
+the already-published `record-power-sabre-250-buzzes-wont-run` entry).
+Picked "blade will not cut" specifically because it's the one row that
+doesn't restate either existing entry — a genuinely distinct fitting
+error, not a mechanical cause.
+
+**Illustration:** right first time, gpt-image-2, 1024x1024 — recognisable
+cabinet bandsaw with open wheel-cabinet doors, blade visible on both
+wheels, and a callout detail of the teeth direction at the table matching
+the fault being described.
+
+**Content-week stamp bumped to `2026-51 1`** — first content run of the
+new ISO week (today, 14 Dec, falls in 2026-W51; last week's stamp read
+`2026-50 2`, the full two-run ceiling from the 7/8 Dec runs).
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope
+per the playbook (content runs don't duplicate the weekly sweep).
