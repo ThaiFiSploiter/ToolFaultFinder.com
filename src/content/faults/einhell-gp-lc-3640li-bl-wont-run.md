@@ -1,7 +1,7 @@
 ---
 brand: "Einhell"
 model: "GP-LC 36/40 Li BL"
-seo_title: "Einhell GP-LC 36/40 Li BL Chainsaw Won't Run"
+seo_title: "Einhell GP-LC 36/40 Li BL Chainsaw Won't Start"
 meta_description: "Einhell GP-LC 36/40 Li BL chainsaw won't start or cuts out. Einhell's own fault table: chain brake tripped, no power — or a workshop-only switch fault."
 image: "./img/einhell-gp-lc-3640li-bl.png"
 image_alt: "Line-art illustration of the Einhell GP-LC 36/40 Li BL cordless chainsaw showing the front hand guard chain brake, the rear handle with ON/OFF switch and safety lock-off button, and the twin battery slot"
