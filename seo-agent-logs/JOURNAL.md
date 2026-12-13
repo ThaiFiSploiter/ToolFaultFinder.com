@@ -7646,3 +7646,90 @@ entry beats padding with any of the above.
 per the playbook.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 2026-12-14 — weekly run (twenty-second)
+
+**Clicks up WoW on trailing 7-day windows:** Nov28–Dec4 39 clicks/2621 impr
+(1.49% CTR) → Dec5–11 45 clicks/3124 impr (1.44% CTR). Clicks +15%,
+impressions +19%, CTR essentially flat — growth is impression-volume-led,
+same shape as the last two weeks. The page mix driving it has shifted:
+`bambu-lab/a1-mini` is now the single largest page (14 clk/830 impr, 14-day
+pos 9.1), ahead of `bambu-lab/p1s` (11 clk/613 impr) and `karcher/k5` (8
+clk/441 impr) — `bambu-lab/a1` itself is still flat at 0 clicks on 541
+impressions, the long-standing authority-cap outlier, unchanged.
+
+**Coverage: 126/127 "Submitted and indexed."** Only
+`/tools/ryobi/one-18v/` is "Crawled - currently not indexed" — the same
+page flagged in prior runs, already resolved as authority-cap and left
+live per rail 6. No new stuck pages, nothing regressed.
+
+**Corrected a premature read from the 7 Dec entry, not acted on further.**
+That entry flagged `triton-tpt125-burnt-commutator`'s aggregate position
+sliding 5.0→11.5→13.8 across three weekly checks as "worsening, watched not
+acted on," implicitly reading it as a possible side-effect of the 1 Dec
+fabrication-fix rewrite. Pulling the page's actual day-by-day GSC data this
+run (not just the weekly aggregate) shows why that reading was wrong: at
+0–4 impressions a day, daily position swings from 0 to 41 and back inside a
+single week, both before and after the rewrite date. The weekly aggregate
+is an average over a handful of noisy single-digit-impression days, not a
+stable ranking signal — the same noise-vs-signal shape already documented
+for Stihl MS-250 on 5 Oct (position improving while impressions collapsed).
+**Don't keep treating this page's week-to-week aggregate position as a
+trend without checking the daily breakdown first** — the rewrite itself
+was correct and necessary (it cut a fabricated repair procedure) and
+nothing here suggests it hurt rankings; the "declining" framing was an
+artifact of low volume, not a real regression to chase.
+
+**CTR fix shipped (Bucket A): `einhell-gp-lc-3640li-bl-wont-run.md`,
+commit `955cead`.** Candidate found by the 14-day page sweep: pos 5.9 (30d:
+79 impr, 0 clicks). Checked for the usual authority-cap explanation first
+(the pattern that's ruled out several other zero-CTR candidates this
+autumn) — a live search for the model turns up only Einhell's own
+product/spares pages, retailer listings, and a generic AI-written
+troubleshooting-farm article (hjalp.ai), no entrenched forum thread the way
+Stihl/Bambu/Kärcher chainsaw-and-pressure-washer queries do. So the
+authority-cap read doesn't fit, and a title mismatch does: this entry's
+`seo_title` was the only one in its whole fault category reading "Won't
+Run" — every sibling entry (Makita DLM380, Record Power PT260, Stihl
+MS-250, Einhell's own GE-CM 36 Li and GE-BC 43 AS) uses "Won't Start," and
+this entry's own `meta_description` already says "won't start or cuts
+out." The title was the one place on the page still using the
+off-convention phrase. Changed `seo_title` to "...Chainsaw Won't Start" to
+match. Build passed, pushed to `main`, verified live (title tag confirms
+"Won't Start" at the URL). Effect to check next weekly run.
+
+**Weekly entry audit: 3 of 4 clean.** Sampled 3 of the 4 entries published
+since the 7 Dec weekly run (Kärcher VC 4, Record Power SABRE-250, Triton
+TWX7 Workcentre — not `karcher-wd-3`, time budget) and re-ran the
+verification gate cold, fetching each primary source fresh rather than
+trusting the drafting-time quotes:
+- **Kärcher VC 4** — re-fetched the live `karcher.com/gb/en` VC 4 Cordless
+  myHome product page, pulled the same `eBTA/000/xx_59793640.html` link it
+  cites, confirmed doc 59793640 edition 01/26 and the exact troubleshooting
+  text: "Battery is empty... Charge the rechargeable battery," "Battery is
+  not inserted correctly... Push the battery into the mount until it locks
+  into place," "Battery is defective... Replace the battery," "The
+  charging plug/mains plug is not connected correctly," "The socket is
+  defective," "The wrong charger is being used" — matches the entry's six
+  diagnostic steps verbatim. Battery part number 2.863-362.0 confirmed
+  present on Kärcher's own UK accessory page for the VC 4.
+- **Record Power SABRE-250** — re-fetched the manual PDF from
+  greenvill.co.uk (Version 3.2, matches the entry's citation), `pdftotext
+  -layout`, found the exact cited row: "Machine buzzes but will not run. /
+  1. Motor capacitor is faulty. / 1. Replace motor capacitor." UK market
+  reconfirmed via the manual's own Section 13 (BS1363 plug, BS1362 fuse).
+- **Triton TWX7 Workcentre** — re-fetched the manual PDF directly from
+  `tritontools.com` (265253_Z1MANPRO1, version date 08.11.24, matches the
+  entry's citation), confirmed all four causes verbatim: levelling screws
+  not adjusted, rough surface, legs not seated, levelling bobbins not
+  adjusted — in the same order the entry presents them.
+
+No corrections needed this week — third clean weekly audit running since
+the last real catch (14 Sep DWS780 fabrication). Continuing to flag that a
+run that never finds anything wrong is the shape the playbook warns to
+watch for; this one involved re-fetching three different PDFs/pages fresh
+and grepping for exact phrasing, not a topic-plausibility skim.
+
+**NEEDS HUMAN: none this run.**
