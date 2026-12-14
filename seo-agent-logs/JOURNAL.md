@@ -7789,3 +7789,56 @@ new ISO week (today, 14 Dec, falls in 2026-W51; last week's stamp read
 
 **Coverage/CTR sweep not run this content run** — correctly out of scope
 per the playbook (content runs don't duplicate the weekly sweep).
+
+**Published 2 — Triton MOF001 plunge router, "Micro Winder clicks / not
+adjusting depth," commit `6b0c6c1`, verified live.**
+
+**How this candidate was found — a genuine cadence-order-#1 hit, first in
+several runs:** `node gsc-report.mjs --days 30`'s by-page output showed
+`/tools/triton/mof001/` with 29 impressions over 30 days — but the URL
+404s live and no `triton-mof001*.md` file exists in `src/content/faults/`.
+Google has impressions recorded for a page the site has never published.
+Confirmed with a live `curl` (404) before treating it as a real gap rather
+than a GSC artefact.
+
+**Market trap, found and corrected before drafting:** the first manual
+found by search (`tritontools.com/cdn/shop/files/475790_Z1MANPRO1.pdf`,
+version 11.12.24, "13A / 2¼hp") lists `Voltage: 120V~ 60Hz` in its own
+technical data — a North American edition, same shape as the DCS359/
+Kärcher-K3 trap. Found the correct UK/EU edition on the same CDN
+(`813291_Z1MANPRO1.pdf`, file 330085, version 26.07.23, "1400W",
+`Voltage: 220-240V~ 50/60Hz`, Dutch/French/German/Italian/Spanish/
+Portuguese/Polish/Russian/Czech languages) and confirmed its
+troubleshooting table carries the identical fault rows — used this one.
+
+**Duplicate-content check done before drafting, not after:** the same
+table's "Inaccurate cutting profile" row (depth stop vs turret stops;
+loose collet) is verbatim the two causes already published for the Triton
+TMNRTR entry (9 Nov) — Triton evidently reuses this exact troubleshooting
+table structure across router models, extending the cross-model
+generic-cause-table caution to a brand/table already seen once before
+(TRA001/TWX7 family) but not yet confirmed on the MOF001/TMNRTR pairing
+specifically. Picked "Micro Winder clicks or not adjusting" instead — a
+row that doesn't appear in the TMNRTR entry at all (the TMNRTR manual's
+plunge mechanism doesn't have a Micro Winder) — as the genuinely distinct
+fault.
+
+**Verification gate — quote pasted from the actual fetched PDF:**
+> "Micro Winder (11) 'clicks' or not adjusting. / Plunge Lock Lever (18)
+> engaged. / Release Plunge Lock Lever (18). / Reached end of adjustment
+> range. / Reset Micro Winder (11) and set depth with the Depth Stop (4)."
+(Triton MOF001 1400W Dual Mode Precision Plunge Router Operating & Safety
+Instructions, file 330085, UK/EU edition, Version date 26.07.23.) No parts
+listed — both named causes are a lever release and a reset, nothing to
+buy.
+
+**`tritontools.com`'s HTML product/category pages rate-limited (429) on
+every attempt this run** (both the `en-GB`/`fr-FR` ProductModelName pages
+and the numeric `/products/982168` page) — consistent with the
+7/8 Dec finding that this is an HTML-page-specific problem, not a CDN
+problem; the direct `cdn/shop/files/<id>_Z1MANPRO1.pdf` path kept working
+throughout and is what both MOF001 manuals were fetched from.
+
+**Illustration:** right first time, gpt-image-2, 1024x1024 — recognisable
+D-handle plunge router with the depth-stop rod, micro-adjust winder dial
+and plunge lock lever all visible, the parts the fault turns on.
