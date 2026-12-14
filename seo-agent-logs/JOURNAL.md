@@ -7842,3 +7842,74 @@ throughout and is what both MOF001 manuals were fetched from.
 **Illustration:** right first time, gpt-image-2, 1024x1024 — recognisable
 D-handle plunge router with the depth-stop rod, micro-adjust winder dial
 and plunge lock lever all visible, the parts the fault turns on.
+
+**Published 3 — Flymo 36V EasiStore 380R Cordless, "won't start / what
+the status LED means," commit `1466a79`, verified live.**
+
+**Sourcing route:** tried the official Husqvarna Group document host
+(`content.tdr.dss.husqvarnagroup.net`) directly for a currently-sold
+Flymo model not yet on the site (EasiStore range, confirmed current via
+Currys/Screwfix/Homebase listings) rather than third-party manual
+mirrors — this domain is Flymo's actual manufacturer-hosted document
+delivery system (Flymo is a Husqvarna Group brand), the same type of
+source already used for Husqvarna/Gardena entries.
+
+**Cross-brand duplicate-content check, done before drafting:** the
+already-published `gardena-powermax-duo-wont-start-red-led` entry
+(24 Nov) shares the same Husqvarna Group manual template and its "solid
+red LED" causes overlap partially with this entry's (battery
+temperature, contact moisture — both tables name these). Read the
+Gardena entry in full before drafting this one specifically to check for
+this. **What makes this entry distinct rather than a restatement:** the
+Flymo manual gives a *three-way* LED read (flashing green = empty
+battery; solid red = 3 owner-fixable causes; flashing red = "product is
+defective," no home fix at all) that the Gardena entry's single-LED-state
+table doesn't have — the flashing-red "manual gives nothing to try" state
+is the genuinely new content, with the overlapping solid-red causes kept
+as supporting detail rather than the core angle.
+
+**Verification gate — quote pasted from the actual fetched PDF** (Flymo
+36V EasiStore 340R/380R Battery Lawnmower Operator's Manual, Art.
+9705382-xx–9705385-xx, doc 22341-85.960.01, Section 6 Troubleshooting):
+> "Mower does not start or stops. / Battery is empty. / Charge the
+> battery. / LED (L1) is flashing green." / "...Battery temperature is
+> outside the permissible temperature range. / Wait until the battery
+> temperature is between 0°C – +45°C again. / ...There are drops of
+> water or moisture between the battery contacts on the mower. / Remove
+> the water drops/moisture with a dry cloth. / ...Motor is blocked. /
+> Remove the obstacle. Start again. / Error-LED (Wp) is illuminated
+> red." / "...Product is defective. / Contact the FLYMO Service. /
+> Error-LED (Wp) is flashing red."
+UK/EU market confirmed via the manual's own Battery Charger technical
+data (Mains voltage 220–240V AC, 50–60Hz) plus current UK retail
+listings for this exact model (Currys, Screwfix, Homebase). One
+consumable part listed (FLY099 replacement blade, PNC 536119290 — a real
+part number taken directly from the manual's own spares section, not
+invented), noted explicitly as unrelated to the LED faults and only
+relevant if a blockage check finds a damaged blade.
+
+**Illustration:** right first time, gpt-image-2, 1024x1024 — recognisable
+cordless rotary mower with the folding handlebar, battery pack seated in
+its compartment, safety key slot and status LED all visible.
+
+**Stopped at 3 deliberately.** Two candidates were properly researched
+and dropped with a real document fetch attempted this run: Record Power
+PT310 planer-thicknesser (only fetchable copy sat behind a Cloudflare
+bot-check wall, 403/challenge-page on every attempt) and Axminster AP25BM
+bench morticer (524 timeout then 403 on retry from `cdn.axminstertools.com`,
+the same domain that worked cleanly for Axminster models on 22/28 Sep —
+worth another attempt another day rather than concluding the domain has
+gone bad generally). Triton TWX7PS001 project saw module was fetched and
+read in full but has no troubleshooting section at all (an
+11-language operating/safety-only manual), confirming the "right domain,
+no fault table" pattern on a fourth Triton module. Three genuinely
+well-sourced, verified entries this run; stopping here rather than
+reaching for a weaker fourth.
+
+**Content-week count: 1 of this ISO week's 2-run ceiling used.** Second
+content run of 2026-W51, if one runs, can still happen.
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope
+per the playbook.
+
+**NEEDS HUMAN: none this run.**
