@@ -152,7 +152,7 @@ symptom         string        one sentence, the searcher's words
 likely_cause    string
 diagnostic_steps string[]     ordered, each a complete actionable check
 fix_or_verdict  string        includes whether it's economic to repair
-parts?          array         replaceable parts this fault needs — see PARTS below
+parts           array         REQUIRED, at least one item — see PARTS below
 source_type     'firsthand'|'researched'   — you always write 'researched'
 sources?        string[]      real, named, checkable
 date_published  date
@@ -166,11 +166,14 @@ model collides on the same route and breaks the build. Check before writing.
 
 ## PARTS (`parts:` — added 14 Sep 2026)
 
-Optional. A list of the replaceable parts or consumables a fault actually needs, rendered
-under "Parts You May Need" after the article body. Each item takes `name`, and optionally
-`part_number`, `note` and `search`.
+**Required on every fault entry since 15 Dec 2026 (Nick's decision): at least one relevant
+item, so every fault page carries an Amazon link.** The schema still marks `parts` optional,
+so the build won't catch a missing list; check it yourself. Each item takes `name`, and
+optionally `kind`, `part_number`, `note` and `search`. Usually the required item is a
+consumable: if the fix is free, do not invent a `repair` part to satisfy this rule. Check
+sizes and fit against a manual or product page, and say in `note` where fit varies.
 
-Two kinds, set by `kind:` and rendered under separate headings.
+Three kinds, set by `kind:` and rendered under separate headings.
 
 ```yaml
 parts:
@@ -186,12 +189,12 @@ parts:
 the verdict, per the rules below.
 
 **`kind: "replacement"` — a replacement machine.** Only where the entry's own verdict
-concludes the tool is uneconomic or unsafe to repair, or explicitly weighs repair against
-buying new. On those pages this is the *honest* link, not a cynical one: the page has just
+concludes the tool is uneconomic to repair or unsafe to keep using, or explicitly weighs
+repair against buying new. On those pages this is the *honest* link, not a cynical one: the page has just
 told the reader their machine is finished, and leaving them without the thing it concluded
 they need helps nobody. Three entries have it as of 14 Sep 2026 — `karcher-k2`,
 `makita-uc4041a`, `karcher-k5` — and in each case the verdict says so in its own words.
-Never add this to a page whose verdict is that the fault is fixable.
+Never add this to a page whose verdict is simply that the fault is fixable.
 
 **`kind: "consumable"` — what the tool gets through in normal use.** Bar oil, saw chains,
 blades, discs, vacuum bags, nozzles, filament. These render under "Consumables &
@@ -211,8 +214,10 @@ these rules are what stop it bending the content, so apply them harder, not less
 - **Only list a `repair` part the entry's own verdict already says needs replacing.** You
   are naming what you already concluded, not introducing a new recommendation. If
   `fix_or_verdict` says the fix is free or an adjustment, there is no repair part to list.
-- **If the verdict is "not worth fixing" or "take it to a service centre", the entry gets
-  NO repair parts and NO consumables** — but it may get a `replacement`, see above. A page
+- **If the verdict is "not worth fixing" or "stop using it, it's unsafe", the entry gets
+  NO repair parts and NO consumables** — its required item is a `replacement`, see above.
+  A service-centre referral on its own is different: if the tool is otherwise sound and
+  worth repairing, list a consumable, with no repair part. A page
   telling someone to stop using a tool must not sell them oil for it, and a page calling a
   machine scrap must not sell consumables for it; both would be selling for a machine that
   is out of service. `karcher-k2` and `makita-uc4041a` are the worked examples: each has a
@@ -435,9 +440,9 @@ Then, for each entry in turn:
 5. **Draft** to the house voice, with `seo_title` and `meta_description` set.
 6. **Run the PRE-PUBLISH VERIFICATION GATE.** Quote the supporting line for every claim into
    the run report. Cut what doesn't survive; if the entry can't survive, drop it and move on.
-7. **Add `parts:` if — and only if — the verdict calls for a part** (see PARTS), then
+7. **Add `parts:` with at least one relevant item, on every entry** (see PARTS), then
    **illustrate** per the ILLUSTRATION section; look at the image before wiring it in.
-8. `npm run build`. Fix or revert on failure — never push a broken build (rail 1).
+8. Confirm the entry has a `parts:` list, then `npm run build`. Fix or revert on failure — never push a broken build (rail 1).
 9. Stage by name (rail 10), commit with a message saying what the entry claims and which
    document backs it, and push to `main`.
 10. **Verify live** (rail 2): poll the new URL until it returns 200 with the content on it.
