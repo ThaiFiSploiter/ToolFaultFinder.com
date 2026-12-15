@@ -7913,3 +7913,112 @@ content run of 2026-W51, if one runs, can still happen.
 per the playbook.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 15 Dec 2026 — content run, second of ISO week 2026-W51
+
+`gsc-report.mjs --days 30` checked first per cadence order #1, both top
+queries and by-page URLs (the by-page check caught the MOF001 phantom page
+on 14 Dec, so now routine). No genuine new-topic gap this time: every
+GSC-listed `/tools/` URL matches an existing published entry, including
+`/tools/axminster/aw106pt2/` (2 impr) which is the already-published
+`axminster-planer-winding-failure` entry, not a gap. Fell back to
+sibling/adjacent-model sourcing (cadence order #2/#4).
+
+**Published 1 — Prusa MK3.5S, "filament grinding / extruder clicking during
+printing," commit `fcfde5e`, verified live.**
+
+**Candidate found and a dead end avoided before drafting:** Kärcher WD 4
+(`kaercher.com/gb/en/home-and-garden/products/wd-4-v-20-5-22-p16282110`,
+confirmed via the 1/7 Dec gold-standard method — grepped the live product
+page's own HTML for its PDF links, which resolved to
+`dp6jru56judg7.cloudfront.net/BTA/000/BTA-5875834-000-02.pdf`, a genuine
+UK-bundled operating manual). Fetched and read its full "Troubleshooting
+guide" section — "Declining suction performance" with the same three causes
+(clogged hose/tubes, full filter bag, dirty/damaged flat pleated filter) —
+and it is verbatim identical to the already-published `karcher-wd-3`
+entry's content (8 Dec). Dropped before drafting: this is the
+generic-cause-table-across-siblings trap already documented for Record
+Power lathes and Husqvarna Group tools, now confirmed on Kärcher's own
+WD-series vacuums too.
+
+**Sourcing route for the published entry:** Prusa's own Knowledge Base,
+fetched directly (not via search snippet) — `help.prusa3d.com/en/article/
+extruder-noises_2013/` ("Extruder noises") and `help.prusa3d.com/article/
+checking-re-aligning-the-bondtech-gear-mk3-5-s-mk3s-mk2-5s_133176`
+("Checking/re-aligning the Bondtech gear"). Both pages' own "Relevant for"
+badges (read from the raw HTML's `aria-label` attributes, not inferred)
+explicitly list "MK3.5S, MK3.5" as a covered model group, and the Bondtech
+article's own body groups "Original Prusa MK3S & MK3S+ / MK3.5" together
+for the idler-door procedure — confirms model coverage independently of
+the badge.
+
+**A genuinely new model, not a duplicate route:** the site already has
+`prusa-mk3s-thermal-runaway` (model "MK3S"). "MK3.5S" is Prusa's current
+official upgrade-kit product name (launched as a kit for MK3S/+ owners,
+249 USD/279 EUR per prusa3d.com's own current product page) and slugifies
+to a distinct route (`mk3-5s` vs `mk3s`) — checked `src/lib/slug.ts`'s
+actual stripping behaviour before relying on this, since a plain "MK3.5"
+would also slugify to "mk3-5", still distinct from "mk3s", but "MK3.5S" is
+the more accurate current name per Prusa's own site. The fault itself
+(mechanical extruder-feed skipping) is also a different category
+(Mechanical & Motion) from the existing MK3S entry's firmware thermal-cutoff
+fault, so this isn't a restatement even setting the route question aside.
+
+**Verification gate — quotes pasted from the actual fetched pages:**
+
+> "Filament grinding, which is accompanied by a 'clicking' or 'squeaking'
+> sound coming from the extruder, usually happens when the extruder gears
+> are unable to push the filament further towards the nozzle."
+> "Make sure that your extruder idler is properly tightened. If the
+> extruder idler screws are overtightened, the gears will not push the
+> filament properly... Their tension must be accurate (neither too tight
+> nor too loose)."
+> "Make sure that your extruder gears are clear of any leftover plastic...
+> take a look at the PTFE tube as well and make sure there is no debris in
+> it."
+> "See if the heater block and the nozzle are not crooked... Try to
+> increase the hotend temperature... by 5 - 15 °C."
+(Prusa Knowledge Base, "Extruder noises",
+help.prusa3d.com/en/article/extruder-noises_2013/)
+
+> "The Bondtech gears have a lot of pulling force. They might seem secure,
+> but unless properly tightened, on the flat side of the motor's shaft,
+> they can come loose and remain stationary around the spinning shaft...
+> This might appear as a clog at first, but you can see the motor axle
+> rotating fully, and there is no clicking sound... hence the name 'false
+> or ghost clog'."
+> "Preheat the nozzle from the LCD-menu -> Setting -> Temperatures ->
+> Nozzle -> 180 °C. The firmware will not let you manually move the
+> extruder motor unless heated to at least 175 °C. The nozzle is now hot!
+> Be careful so you do not burn yourself."
+> "It is recommended to use a Prusa Lubricant or a PTFE-based grease...
+> Apply it only to the toothed part... This procedure should be done
+> roughly every 3-6 months."
+(Prusa Knowledge Base, "Checking/re-aligning the Bondtech gear (MK3.5/S,
+MK3S+, MK2.5S)")
+
+Every diagnostic step, the likely_cause, and the fix_or_verdict trace to
+one of these two quotes. No service-centre referral in either article —
+every step is user-doable, so none was invented or omitted. One consumable
+part listed (PTFE-based grease/Prusa Lubricant), taken directly from the
+source's own maintenance recommendation, with a note steering readers to
+clean and test alignment before buying it.
+
+**Illustration:** right first time, gpt-image-2, 1024x1024 — recognisable
+Prusa i3-style open-frame printer with the idler door open, Bondtech gears
+and PTFE tube visible, filament spool and blank LCD panel in frame.
+
+**Stopped at 1.** This run prioritised following through the Kärcher WD 4
+lead properly (fetch, read, compare) over reaching for a weaker, unchecked
+fifth or sixth candidate once it turned out to be a dead end — one
+genuinely new, cleanly-sourced entry this run, no padding.
+
+**Content-week count: 2 of this ISO week's 2-run ceiling used (2026-W51
+now complete).**
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope
+per the playbook.
+
+**NEEDS HUMAN: none this run.**
