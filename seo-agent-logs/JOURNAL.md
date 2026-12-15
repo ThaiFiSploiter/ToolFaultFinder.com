@@ -8126,3 +8126,88 @@ within the same run, not a third run.**
 per the playbook.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 15 Dec 2026 — content run continued again (still second run of ISO week 2026-W51)
+
+Followed up on the SILENO lead flagged in the previous entry rather than
+deferring it — the documents were already fetched this run, so checking
+them cost nothing extra. They turned out to be mostly PowerMax push-mower
+siblings, not robot mowers as first assumed from the filenames; one of the
+eight documents was a genuinely distinct product.
+
+**Published 3 — Gardena HandyMower 22/18V P4A, "won't start, no LED at
+all," commit `6a5b282`, verified live.**
+
+**What the other seven Husqvarna-Group documents from this run's batch
+actually were, corrected from the earlier note:** two more PowerMax
+siblings (32/36V P4A Art. 14621, 37/36V P4A Art. 14638) and one duplicate
+of the already-sourced PowerMax Duo document (same doc number,
+14646-56.960.01) — not SILENO robot mowers as the filenames suggested at a
+glance. Not pursued further: a fourth and fifth PowerMax model this run
+would be exactly the cross-model generic-cause-table padding the gate
+exists to catch, on top of the 30/18V entry already published earlier this
+run. **Robot mowers remain genuinely unexplored** — none of this batch
+was actually one — worth a dedicated search next time rather than assuming
+the lead is closed.
+
+**What made the HandyMower a genuinely distinct candidate, not an eighth
+PowerMax:** it's a different product design entirely — a tilting-tube
+stick mower, not a push mower with a fixed handlebar — and its
+troubleshooting table's "no LED at all" row has causes (tube not in its
+22°–70° working-position angle band, clamping sleeve loose) that don't
+exist on any push-mower model because the fault mechanism itself (a
+tilting-tube safety interlock) doesn't exist on those machines.
+
+**A figure caught and cut at the verification gate, not before publish by
+luck:** the first draft's parts note stated specific Ah/Wh capacities
+(1.5Ah/36Wh, 2.5Ah/45Wh, 4.0Ah/72Wh) for the three compatible battery
+codes (Art. 14902/14903/14905) — these came from general recollection of
+Gardena's naming convention, not from the fetched document, which only
+gives the three article numbers with no capacity figures attached. Grepped
+the actual extracted text for "1.5 Ah", "36 Wh" etc. specifically before
+publishing and confirmed none of it is there. Cut the invented figures and
+rewrote the note to list only the three real, document-confirmed article
+numbers with no capacity claim. Worth flagging as its own failure shape:
+not a wrong fact copied from a bad source, and not a generic-cause-table
+mismatch, but a plausible, correctly-formatted-looking figure supplied
+from the model's own background knowledge rather than the document in
+front of it — exactly the kind of claim that "felt sourced while writing"
+the playbook's gate section warns about. Caught this time because the gate
+was run as a literal re-grep of the extracted text, not a recall check.
+
+**Verification gate — quotes pasted from the actual fetched PDF** (GARDENA
+HandyMower 22/18V P4A Operator's Manual, Art. 14620):
+> "Working position (W) approx. 22° – 70° [Fig. O5]: In order for the
+> mower to be started, the tube (1) must be in the working position (W)
+> (approx. 22° – 70°). For safety reasons, the mower stops automatically
+> when the tube (1) is moved out of the working position (W)."
+> "Mower does not start or stops. Error-LED (Wp) is not illuminated
+> [Fig. O4] / Battery is not put completely into the battery holder. Put
+> the battery completely into the battery holder until it audibly
+> engages. / Safety key is not in position. Turn the safety key to
+> position. / Tube is not in the working position (W)[Fig. O5]. Make sure
+> that the tube is in the working position... / Clamping sleeve is not
+> tightened or has come loose [Fig. A1/A2]. Tighten the clamping sleeve
+> (see To assemble the tube). / Battery is defective. Replace the
+> battery. / Product is defective. Contact the GARDENA Service."
+UK market confirmed via "Products sold in GB only: Your product is
+fitted with an BS 1363/A approved..." and the UK-specific accessory codes
+"Art. 14900-28 (UK)" / "Art. 14901-28 (UK)".
+
+**Illustration:** right first time, gpt-image-2, 1024x1536 (portrait, for
+the tall tilting-tube shape) — recognisable stick-style mower with the
+tube at its working angle, clamping sleeve and battery pack all visible.
+
+**Stopped at 3 for this run (2026-W51's overall total: 1 on 14 Dec + 3
+today = 4 this week across the two permitted runs).** Sourcing on the
+PowerMax/HandyMower batch is now genuinely exhausted for this run — three
+siblings checked and correctly left unused, one genuinely distinct model
+written up. Robot mowers (SILENO) remain a real, unstarted lead for a
+future run.
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope
+per the playbook.
+
+**NEEDS HUMAN: none this run.**
