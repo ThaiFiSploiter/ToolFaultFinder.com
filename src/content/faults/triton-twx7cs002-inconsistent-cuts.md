@@ -16,6 +16,11 @@ diagnostic_steps:
   - "Loosen and reset the 0° Trimming Screw (76) and 45° Trimming Screw (75) so the pointer on the Bevel Angle Gauge (6) actually lines up with the blade's real position once it's square — skip this step and the gauge keeps reading wrong by the same amount even after the blade itself is corrected"
   - "Before the next cut, check the Bevel Angle Locking Lever (4) is fully engaged — the manual separately lists a disengaged lever as a cause of the angle setting slipping mid-cut, which looks identical to a calibration fault but isn't one"
 fix_or_verdict: "This is an adjustment, not a repair. Triton builds the full recalibration sequence into the module's own manual because contractor-saw tables work loose from transport, vibration and normal clamping over time — it isn't a sign anything has failed. A set square and about fifteen minutes clears it in the great majority of cases, at no cost."
+parts:
+  - name: "254mm saw blade, 30mm bore"
+    kind: "consumable"
+    note: "30mm is the bore on Triton's UK product sheet. Check it against the blade you're replacing."
+    search: "254mm x 30mm 60 tooth TCT saw blade"
 source_type: "researched"
 sources:
   - "Triton TWX7 1800W Contractor Saw Module (TWX7CS002) Operating & Safety Instructions, version date 29.04.24 (386907_OwnerManual.pdf) — 'Troubleshooting' and 'Blade calibration' sections"

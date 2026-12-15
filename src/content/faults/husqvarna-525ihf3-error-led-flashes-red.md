@@ -15,6 +15,11 @@ diagnostic_steps:
   - "Check whether you were pressing the power trigger and the activate button at the same time. Husqvarna's manual names this as a direct cause on its own — releasing both is the fix, and the product becomes active again as soon as you do"
   - "If the Error LED is lit with a solid red light rather than flashing, the manual doesn't give a user fix for this at all — it states the product needs servicing, and the step is to contact your servicing agent"
 fix_or_verdict: "Two of the three causes behind a flashing red Error LED cost nothing to rule out — clearing a jam and letting the product cool are both things you do yourself in a couple of minutes, and the button-clash cause isn't a fault at all, just releasing a control. A solid red Error LED is a different story: Husqvarna's own manual gives no further home step for that state, so that one goes to a servicing agent rather than being worked around."
+parts:
+  - name: "Hedge trimmer blade cleaner and lubricant"
+    kind: "consumable"
+    note: "Husqvarna's general hedge trimmer advice is to clean and oil the blades after each use."
+    search: "hedge trimmer blade cleaner lubricant spray"
 source_type: "researched"
 sources:
   - "Husqvarna 525iHF3 Operator's Manual (doc 2129-005, edition 22.04.2025), fetched via the Husqvarna UK support page (husqvarna.com/uk/support/525ihf3/) — Troubleshooting: User interface table, 'Error LED flashes red' and 'Error LED is lit with red light' rows"

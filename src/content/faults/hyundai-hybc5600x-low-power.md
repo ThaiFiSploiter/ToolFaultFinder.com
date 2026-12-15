@@ -15,6 +15,15 @@ diagnostic_steps:
   - "Clean it by tapping or blowing it out, then re-soak it in oil before refitting — the manual is specific that the filter must go back in oiled, not dry, and that running the machine without the filter fitted at all risks engine damage the warranty won't cover"
   - "Refit the cover, restart, and check whether full power has returned. If neither check changes anything, the fault sits outside what this troubleshooting table covers for this symptom — the table's separate row for rough/uneven running (spark plug condition, carburettor adjustment) is a different complaint, and carburettor adjustment itself routes to a service dealer rather than a home fix"
 fix_or_verdict: "Both named causes here are a five-minute check each and cost nothing — confirming the choke lever's position and pulling the air filter to look at it. The manual flags the air filter specifically as something to inspect every 25 hours of use, more often in dusty conditions, so a filter that's overdue for a clean is a genuinely likely explanation before anything else gets blamed. Worth doing both checks before assuming the engine itself needs attention."
+parts:
+  - name: "Nylon trimmer line, 2.4mm"
+    kind: "consumable"
+    note: "2.4mm is the size Hyundai's manual specifies for this machine."
+    search: "2.4mm nylon strimmer line"
+  - name: "2-stroke oil"
+    kind: "consumable"
+    note: "Hyundai's manual gives a 40:1 petrol to oil mix."
+    search: "2 stroke oil garden machinery"
 source_type: "researched"
 sources:
   - "Hyundai Power Products HYBC5600X Petrol Brush Cutter Instruction Manual (Iss: Dec/25) — Troubleshooting: Engine Unit Troubleshooting (p.43), Maintenance: Air Filter (p.40-41), and Starting/Stopping Procedure: Cold Start (p.33-34)"

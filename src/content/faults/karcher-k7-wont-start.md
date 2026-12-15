@@ -15,6 +15,13 @@ diagnostic_steps:
   - "If it doesn't start and the motor just hums instead, the supply voltage is sagging — commonly from an extension lead or a weak circuit. Plug straight into the wall with no extension, squeeze the trigger gun lever first, then switch the power switch to 'I/ON' — the manual's specific start order for this symptom"
   - "If the fault keeps recurring after a full cool-down and a direct mains connection, that's the point the manual itself says to stop resetting it and have it checked by an authorised Kärcher service centre"
 fix_or_verdict: "Nearly all of these are free: a mismatched socket, a tired extension lead, or a motor that genuinely needed an hour to cool after a long job. None of that costs anything but time. A cut or damaged mains cable, or a trip that keeps recurring once you've ruled out supply and cooling, is the one version worth paying for — and that's a service-centre job, since Kärcher's manual routes it there rather than giving a cable-replacement procedure. It isn't a reason to write the machine off."
+parts:
+  - name: "Pressure washer detergent"
+    kind: "consumable"
+    search: "Karcher pressure washer detergent"
+  - name: "Nozzle cleaning needles"
+    kind: "consumable"
+    search: "pressure washer nozzle cleaning needle set"
 source_type: "researched"
 sources:
   - "Kärcher K 7 Premium Full Control Plus Operating Instructions (doc. 59673970, 01/17), Troubleshooting section — 'Appliance is not running' and 'Appliance does not start, motor hums'"

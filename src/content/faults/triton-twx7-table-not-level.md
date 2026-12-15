@@ -14,6 +14,11 @@ diagnostic_steps:
   - "Confirm the four legs are fully seated and locked into place per the manual's 'Initial set-up' section — legs that aren't locked home is the third named cause of an unlevel table"
   - "If instead the table module itself has noticeable play or movement against the chassis — separate from the surface simply being unlevel — Triton's manual names the Module Levelling Bobbin Screws as the specific adjustment, and the fix is to adjust them until the play is removed"
 fix_or_verdict: "Nothing in Triton's own troubleshooting table for this fault calls for a replacement part — every named cause has an adjustment as its fix: levelling screws, relocating the Workcentre, seating the legs, or the levelling bobbin screws. Work through the causes in the order above, since an unlevel table is far more often the ground or an unadjusted screw than a damaged chassis."
+parts:
+  - name: "254mm saw blade, 30mm bore"
+    kind: "consumable"
+    note: "Only relevant if you use the contractor saw module. Check the bore against your existing blade."
+    search: "254mm x 30mm 60 tooth TCT saw blade"
 source_type: "researched"
 sources:
   - "Triton TWX7 Workcentre Operating & Safety Instructions (265253_Z1MANPRO1, all-regions edition, dated 08/11/24), fetched directly from tritontools.com — 'Troubleshooting for Clamping Table': 'Table module is not level' and ''Play' between table module and chassis'"

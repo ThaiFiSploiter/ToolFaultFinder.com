@@ -16,6 +16,15 @@ diagnostic_steps:
   - "If the inlet and outlet are both clear and the head is within spec, lift the pump most of the way out of the water and reinsert it at an angle rather than dropping it straight down — this lets trapped air inside the housing escape instead of forming an airlock that stops the impeller moving water even though it's spinning"
   - "If none of that restores flow, the manual's own next step is to suspect a damaged impeller, which it routes to a dealer rather than giving a home repair for"
 fix_or_verdict: "Three of the manual's five listed causes here cost nothing: clearing a blocked inlet or outlet, and re-angling the pump to burp trapped air. Work through those before assuming anything is broken — a pump that runs but doesn't pump is very often just air-locked or blocked, not faulty. Exceeding the rated head isn't a fault at all, just the wrong pump for the job. Only a damaged impeller, which the manual itself can't fix in place, is a real repair, and at this pump's price point that's a replacement call rather than a parts order."
+parts:
+  - name: "Discharge hose, 25mm or 32mm"
+    kind: "consumable"
+    note: "Hyundai lists the outlet as taking 25mm to 32mm hose."
+    search: "submersible pump discharge hose 32mm"
+  - name: "Replacement submersible pump"
+    kind: "replacement"
+    note: "Only if the impeller is damaged, or you need more lift than this pump's 5.8m. Clear blockages and trapped air first."
+    search: "submersible dirty water pump 400W"
 source_type: "researched"
 sources:
   - "Hyundai Power Products HYSP400CD Electric Submersible Pump instruction manual — Troubleshooting (Section 5, p.11), Specification (Section 6, p.12), and General Machine Safety (Section 1.85, p.7)"

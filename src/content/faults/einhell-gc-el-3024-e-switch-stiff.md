@@ -15,6 +15,11 @@ diagnostic_steps:
   - "If the cord and fuse are sound and the motor still won't start, Einhell's table narrows it to a defective power cord or disconnected motor terminals — both are listed with the same remedy: 'have the unit checked by a customer service workshop', not a step the manual gives the owner"
   - "Don't open the motor housing to inspect the terminals yourself: the manual states a damaged power cable 'must be replaced by the manufacturer or its after-sales service or similarly trained personnel to avoid danger' — this is mains-voltage wiring, not a casing you're meant to be inside"
 fix_or_verdict: "If it's the selector switch feeling stiff, this is a genuine five-second free fix — Einhell's manual says flicking it back and forth clears the grit that's binding it, and that's the whole procedure. A motor that won't start at all is a different matter: check the cord and fuse first, since that costs nothing, but if that doesn't bring it back, Einhell's own documentation sends the fault straight to a workshop rather than publishing a continuity-test procedure for the motor terminals. This is a sub-£100 domestic leaf vac, and a paid workshop diagnosis can easily cost more than the machine — worth getting a repair quote before committing to one rather than assuming it's worth fixing on principle."
+parts:
+  - name: "Replacement leaf blower vac"
+    kind: "replacement"
+    note: "Only if the motor is dead and a workshop quote comes close to the price of a new one. A stiff selector switch is a free fix."
+    search: "electric leaf blower vacuum garden"
 source_type: "researched"
 sources:
   - "Einhell GC-EL 3024 E Original Operating Instructions (Anl_GC_EL_3024_E_SPK13, Art.-Nr. 34.333.70) — Section 8.1 (Cleaning, selector switch stiffness), Section 11 (Troubleshooting guide)"

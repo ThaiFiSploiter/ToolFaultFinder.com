@@ -15,6 +15,11 @@ diagnostic_steps:
   - "If the tines look clear but still don't turn freely by hand, check for grass, vines or other debris wound around the tine shaft itself rather than just sitting between the tines — the table lists this as a separate cause from surface clogging, and the fix is cleaning the shaft directly, not just the tines"
   - "Refit the battery packs first, then reinstall the safety key — the manual's own installation sequence does batteries before the key, not the other way round — and test the scarifier on a clear patch before going back over the lawn"
 fix_or_verdict: "Both causes the manual gives for this fault are a few minutes' work with no tools and no part needed — clear the tines, or free the shaft of wrapped debris. The only thing worth taking seriously is the manual's own sequence for doing it safely: safety key out, then battery packs out, before your hands go anywhere near the tine shaft. Do the checks in that order and this is a free fix, not a repair."
+parts:
+  - name: "Hyundai 20V battery"
+    kind: "consumable"
+    note: "The scarifier runs on two 20V packs. Compare the listing with the packs you have before ordering."
+    search: "Hyundai 20V 4Ah battery garden tools"
 source_type: "researched"
 sources:
   - "Hyundai Power Products HY40CSC38 2x20V Cordless 2-In-1 Scarifier Instruction Manual (Iss: Oct/25) — Maintenance & Care: Troubleshooting (p.37-38) and Operation: Battery Charging and Installation / Safety Key (p.29)"

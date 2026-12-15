@@ -15,6 +15,11 @@ diagnostic_steps:
   - "If the cable is correctly adjusted and engagement feels right but the hoes still lack power under load, check for a loose or slipping V-belt — the gear unit that drives the hoes runs off this belt, and Einhell's manual doesn't give a user tensioning or replacement procedure for it"
   - "If it comes down to the V-belt, that's the point Einhell's own table sends to a service centre rather than giving a DIY step — the manual states the gear unit 'can be repaired if this should become necessary' but adds 'if repairs are necessary, please contact our customer service center'"
 fix_or_verdict: "Start with the clutch cable, because it's the one cause on Einhell's list with a real owner-level fix: Section 7.2.4 gives an exact adjustment procedure — extend the screw connector if it's too taut, shorten it if the hoes won't rotate when engaged. That alone resolves a lot of 'losing drive power' reports, since Bowden cables stretch slightly with use. A loose V-belt is the other named cause, and Einhell's own manual routes that one to its customer service centre rather than publishing a tensioning procedure — worth ruling the cable out first since it costs nothing to check, but don't force the gear housing open on a guess if the cable adjustment doesn't fix it."
+parts:
+  - name: "4-stroke engine oil"
+    kind: "consumable"
+    note: "This tiller has a 4-stroke engine, so don't use 2-stroke mix. Check the manual for the grade before buying."
+    search: "4 stroke garden machinery engine oil"
 source_type: "researched"
 sources:
   - "Einhell GC-MT 2236 Original Operating Instructions (Art.-Nr. 34.315.01, I.-Nr. 21023) — Section 9, Troubleshooting guide, 'Drive power falls'"

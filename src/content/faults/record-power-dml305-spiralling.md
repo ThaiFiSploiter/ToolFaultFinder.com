@@ -15,6 +15,13 @@ diagnostic_steps:
   - "If cutting feels heavy as well as leaving a spiral pattern, also check the depth of cut — the same troubleshooting guide separately lists 'excessive depth of cut' as a cause of the machine bogging down, which can accompany a poor finish"
   - "Bearing wear is not what Record Power names as the cause of this specific symptom — if all three checks above come back fine and the spiral persists, that's the point to contact Record Power directly rather than assume and replace bearings on a guess"
 fix_or_verdict: "Free to fix in the great majority of cases: this isn't a mechanical fault so much as three setup checks, and Record Power's own answer to this exact question puts centre alignment first, ahead of tool sharpness and speed. There's no part to buy for any of the three. Genuine headstock bearing wear is possible on an older machine, but it isn't what Record Power's own troubleshooting names for this symptom — work through the alignment, sharpness and speed checks properly before assuming the bearings, and if the spiral persists after all three, that's worth raising with Record Power's support directly rather than opening up the headstock speculatively."
+parts:
+  - name: "Woodturning chisel set"
+    kind: "consumable"
+    search: "woodturning chisel set HSS"
+  - name: "Sanding abrasives for turning"
+    kind: "consumable"
+    search: "woodturning sanding abrasive rolls"
 source_type: "researched"
 sources:
   - "Record Power support page for the Cast Iron 6 Speed Midi Lathe (DML305), recordpower.co.uk/support — Knowledge Base article 'Spiralling on Spindles': 'The most likely cause of spiraling is that your centres are out of alignment. You should also check that your turning tools are sharp and your lathe speed is correct.'"

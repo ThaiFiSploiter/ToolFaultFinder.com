@@ -17,6 +17,11 @@ diagnostic_steps:
   - "Separately, check the cutting height setting — the manual lists too low a height as its own, unrelated cause of this fault, not tied to blade alignment"
   - "Refit the battery and try starting the mower again only once you've worked through the above — the manual's table gives no fifth cause for a solid red LED, so if it persists with no obstruction, no moisture and the blade properly aligned, the sensible next step is to contact GARDENA Service even though that instruction isn't printed against this particular row"
 fix_or_verdict: "Every cause the manual gives for this specific LED state is a free check before it's a repair: temperature, moisture, an obstruction (with a blade-alignment check), and cutting height all cost nothing to rule out and don't need a part. Work through them in that order. The table gives no fifth cause for a solid red LED, so if all four are ruled out and the LED stays lit, a service referral is the sensible move — there's no user-serviceable fix beyond that point for this particular error state, and no part to buy that addresses it."
+parts:
+  - name: "Spare blade set for the PowerMax Duo"
+    kind: "consumable"
+    note: "This mower uses two blades. Check the listing names the PowerMax Duo, not another PowerMax."
+    search: "Gardena PowerMax Duo spare blades"
 source_type: "researched"
 sources:
   - "GARDENA PowerMax Duo 46/36V P4A (Art. 14646) Operator's Manual, doc GAR_14646-56.960.01, Section 6 Troubleshooting — 'Mower does not start or stops. Error LED lights up red' row — and the UK-market plug/disposal notices (BS 1363/A, S.I. 2013 No. 3113, S.I. 2001 No. 1701)"

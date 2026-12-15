@@ -15,6 +15,11 @@ diagnostic_steps:
   - "Check the router's own power switch, fitted to the router tool itself underneath the table, separately from the Workcentre's switch. Triton's table gives this as the second possible cause — 'Router unit's power switch is off' — with the remedy 'Reset router power switch'. This switch is easy to leave off after fitting or changing a router bit, since the manual's own bit-changing procedure has you switch the router off at its own switch first, then only turn it back on once the Workcentre switch is confirmed off"
   - "If mains power is confirmed present and both the Workcentre switchbox and the router's own switch are correctly set to on, and the table still has no function, that's beyond what Triton's own troubleshooting table covers — the only related guidance elsewhere in the manual is that a damaged or worn supply cord should be repaired by 'an authorised Triton service centre', not something the owner is given a procedure for"
 fix_or_verdict: "Work through this in order and it's free almost every time: confirm power's reaching the socket, reset the Workcentre's own switchbox (it drops to OFF on any power interruption by design, which is the detail that catches most owners out), then check the router's own separate switch underneath the table is on. Triton's troubleshooting table only lists those two causes for 'no function when power turned on' — there's no third, more serious cause given, and no part to replace. If all of that checks out and the table is still dead, that points towards a damaged supply cord, which Triton's own manual says should be repaired by an authorised Triton service centre rather than by the owner."
+parts:
+  - name: "Router bit set"
+    kind: "consumable"
+    note: "Match the shank size to the collet on the router you've fitted."
+    search: "router bit set router table"
 source_type: "researched"
 sources:
   - "Triton TWX7RT001 Router Table Module — Operating and Safety Instructions (265709_Z1MANPRO1, 23/11/2016) — Troubleshooting table, 'No function when power turned on'"

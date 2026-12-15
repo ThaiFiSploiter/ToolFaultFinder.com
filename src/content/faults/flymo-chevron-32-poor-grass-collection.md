@@ -14,6 +14,12 @@ diagnostic_steps:
   - "Check the height of cut against how long the grass actually is. Cutting very long or wet grass on a low setting overloads the collection system with more material than the airflow can lift — raise the cutting height a notch and see if collection improves before assuming anything is broken"
   - "If collection is still poor after clearing the intakes and chute and adjusting the cutting height, the manual stops giving user steps at that point and routes the mower to an approved service centre"
 fix_or_verdict: "Everything Flymo's own troubleshooting table offers for this is a clean-and-adjust job, not a parts job — there's nothing here that needs buying. Start with the intakes, chute and deck underside, since a build-up there is the single most common reason a mower that's still cutting fine stops collecting well. If it's still not collecting after that and the cutting height and rollers check out, that's the manual's own point to stop and book it in rather than keep taking it apart."
+parts:
+  - name: "32cm metal blade"
+    kind: "consumable"
+    part_number: "FLY046"
+    note: "Normal wear stock. A new blade won't clear a blocked chute."
+    search: "Flymo FLY046 32cm metal blade"
 source_type: "researched"
 sources:
   - "Flymo Chevron 32 (CN32) Electric Lawnmower Operator's Manual (Art. 9676237-xx, EN section) — Section 6, Troubleshooting: Poor Grass Collection, and Lawnmower Becomes Heavy to Push"

@@ -15,6 +15,14 @@ diagnostic_steps:
   - "If the smoke is coming from the engine itself: check the fuel is mixed correctly for a 35cc two-stroke engine — the manual specifies a 40:1 petrol-to-oil mixture. Old fuel or the wrong ratio is something you can fix yourself by draining it and refilling with a correctly mixed batch"
   - "If the fuel mixture is correct and the engine is still smoking, the manual's other named cause is the carburettor's mixture adjustment itself being wrong — that's not a user adjustment on this saw; the manual routes it to an Authorized Service Center"
 fix_or_verdict: "Which half of the manual applies depends entirely on where the smoke is coming from, so work that out before doing anything else. Bar/chain smoke from low oil is a free fix — top up the tank and confirm the oiler's actually spraying. Engine smoke from bad fuel is also free to put right: drain it and mix a fresh 40:1 batch. Only a genuine carburettor adjustment needs a service centre, and that's worth ruling out the free causes first before booking it in for."
+parts:
+  - name: "Chain and bar oil"
+    kind: "consumable"
+    search: "chainsaw chain and bar oil"
+  - name: "2-stroke oil"
+    kind: "consumable"
+    note: "For the 40:1 mix. Use fresh petrol as well."
+    search: "2 stroke oil chainsaw"
 source_type: "researched"
 sources:
   - "Qualcast 37cm/35cc Petrol Chainsaw PC40 Operation and Maintenance Manual — Maintenance Instructions: Chain Lubrication (p.19) and Troubleshooting Table: Smokes Excessively (p.20)"

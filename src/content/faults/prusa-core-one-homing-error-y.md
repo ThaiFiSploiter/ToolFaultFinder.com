@@ -15,6 +15,14 @@ diagnostic_steps:
   - "On the CORE One/CORE One L, the two motors are mirrored — viewed from the front, the left motor has its belt teeth above the set screws, the right motor has them below — so check the pulley orientation matches the side it's on before assuming it's wrong"
   - "To inspect a pulley: remove the relevant side panel (release the filament sensor first if it's the right side, then free the 11 rivets holding the panel), slightly loosen both belt-tensioner screws by the same amount, undo the four M3x35 screws holding the motor, and lift it slightly to expose the pulley and check the set-screw alignment"
 fix_or_verdict: "Work through it in the order Prusa gives — clearing an obstruction or correcting belt tension costs nothing and fixes most cases. A genuinely slipped pulley means a short teardown (side panel, tensioner, four motor screws) to re-seat it on the shaft's flat, not a part to replace. If the axis is clear, properly tensioned and the pulleys are correctly seated and the error persists, that points at the motor or its driver electronics rather than anything mechanical, which is worth raising with Prusa support rather than guessing further."
+parts:
+  - name: "Print sheet for the CORE One"
+    kind: "consumable"
+    note: "Sheets for the larger CORE One L don't fit the standard CORE One."
+    search: "Prusa CORE One MK4S PEI print sheet"
+  - name: "PLA filament, 1.75mm"
+    kind: "consumable"
+    search: "PLA filament 1.75mm 1kg"
 source_type: "researched"
 sources:
   - "Prusa Knowledge Base — \"Homing error Y #31305 (CORE One) #35305 (CORE One L) #36305 (CORE One INDX) #17305 (XL)\" (error text, diagnostic order, pulley orientation and teardown steps)"

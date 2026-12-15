@@ -15,6 +15,13 @@ diagnostic_steps:
   - "Remove the tailstock and clean both its underside and the lathe bed it slides on — Record Power's third cause is dirty mating surfaces between the tailstock and the bed, which stops the clamp gripping properly even when the lever is tightened"
   - "If the tailstock or tool rest holder won't lock securely at all even once it's clean and the lever's engaged, the clamp itself needs adjusting: remove the item from the bed, find the bolt with a nylon locking nut on its underside, and turn the nut clockwise with a 16mm wrench to increase the clamping action, or anti-clockwise to reduce it, before refitting"
 fix_or_verdict: "Every cause Record Power lists here is a free adjustment, not a repair. Work through force, the locking lever and bed cleanliness first for a tailstock that moves under load; if that's not it, or if the tool rest holder is affected too, the clamp's nylon locking nut is the thing to adjust, and Record Power gives the exact procedure for it. There's no part to buy and nothing here points to a worn or failed component."
+parts:
+  - name: "Woodturning chisel set"
+    kind: "consumable"
+    search: "woodturning chisel set HSS"
+  - name: "Sanding abrasives for turning"
+    kind: "consumable"
+    search: "woodturning sanding abrasive rolls"
 source_type: "researched"
 sources:
   - "Record Power Coronet Envoy / Coronet Regent Original Instruction Manual (Version 3.4, January 2021), Section 15 'Troubleshooting' — 'Tailstock moves when applying pressure' and 'Tailstock or tool rest holder will not lock in place securely'"

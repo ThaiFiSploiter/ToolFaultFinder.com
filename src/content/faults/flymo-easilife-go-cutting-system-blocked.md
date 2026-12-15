@@ -15,6 +15,12 @@ diagnostic_steps:
   - "Measure the grass height in the work area. Flymo's manual gives a hard limit here: the grass must be a maximum of 4cm (1.6in) before the mower is installed, and anything taller than that is itself the fault, not a sign of a broken mower"
   - "If the grass was over that height, cut it conventionally first, then let the EasiLife GO resume on a lawn already within its stated limit rather than expecting it to cut it down in stages"
 fix_or_verdict: "All three causes behind 'Cutting system blocked' are things you clear or avoid, not things you repair. Wrapped grass or debris around the blade disc is a two-minute clear; standing water is solved by addressing drainage or moving the mower's working area, not the mower; grass over the 4cm/1.6in limit needs cutting conventionally first. Nothing here calls for a replacement part, and the manual itself only escalates to 'speak to your Flymo service' if the same message keeps recurring after all three are ruled out."
+parts:
+  - name: "Robotic mower blades"
+    kind: "consumable"
+    part_number: "FLY072"
+    note: "Normal wear stock. Clear the blade disc first, as this message isn't about worn blades."
+    search: "Flymo FLY072 EasiLife robotic mower blades"
 source_type: "researched"
 sources:
   - "Flymo EasiLife GO Operator's Manual (doc 1622-004), Section 6.2 Fault messages — 'Cutting system blocked' row"

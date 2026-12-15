@@ -14,6 +14,11 @@ diagnostic_steps:
   - "Check which way the teeth lean or point along the blade's length: they should point towards the front of the machine, the direction the blade is cutting into. If they point towards the back, the blade is fitted back to front — the manual's second named cause"
   - "This is specifically the 'runs but won't cut' fault, not the saw refusing to turn the blade at all — if the blade doesn't move when the motor runs, that's a separate fault in Record Power's manual (insufficient tension, the blade off the wheels, a broken blade, or a broken drive belt)"
 fix_or_verdict: "This is a fitting error, not a mechanical fault — Record Power's manual gives exactly two causes, both the blade's orientation, with no suggestion of anything wrong with the saw itself. Release the blade tension, re-fit the blade with the teeth pointing down at the table and forward towards the front of the machine, then re-tension and re-track it. Most often seen straight after changing a blade, and it costs nothing to fix once spotted."
+parts:
+  - name: "Bandsaw blades, 111 inch (2820mm)"
+    kind: "consumable"
+    note: "Turn the existing blade the right way round first. It may be perfectly good."
+    search: "bandsaw blade 111 inch Record Power Sabre 350"
 source_type: "researched"
 sources:
   - "Record Power SABRE-350 14\" Bandsaw Original Instruction Manual, Version 3.3 (March 2022) — Section 14, Troubleshooting table: 'Blade will not cut. / 1. Blade is upside down. / 1. Ensure the teeth of the blade point downwards towards the bandsaw table. / 2. Blade is back to front. / 2. Ensure the teeth of the blade point towards the front of the machine.' UK market confirmed via the manual's own Section 15 (230V, BS1363 plug, BS1362 fuse) and Section 4 guarantee terms (Record Power dealers within the United Kingdom of Great Britain and Northern Ireland)."

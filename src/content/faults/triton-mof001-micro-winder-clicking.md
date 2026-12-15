@@ -15,6 +15,11 @@ diagnostic_steps:
   - "If it still clicks with the lever released, Triton's manual names reaching the end of the Micro Winder's adjustment range as the other cause — reset the Micro Winder and set the cut depth using the Depth Stop and Turret Stops instead, which have a longer travel than the fine adjuster"
   - "Don't force the dial past a click — the Micro Winder is a fine adjustment only, intended to fine-tune a depth already roughly set with the Depth Stop, not to carry the router's full plunge range"
 fix_or_verdict: "Not a fault — Triton's manual documents this clicking as the Micro Winder's own protection behaviour in both named situations, and the fix in each case is a lever or a reset, not a repair. Worth knowing before concluding the depth mechanism has failed, since the symptom alone sounds exactly like something has broken."
+parts:
+  - name: "Router bit set"
+    kind: "consumable"
+    note: "Match the shank to the collet you have. Triton's UK sheet lists 8mm and 1/4 inch collets."
+    search: "router bit set 1/4 inch shank"
 source_type: "researched"
 sources:
   - "Triton MOF001 1400W Dual Mode Precision Plunge Router Operating & Safety Instructions (file 330085, tritontools.com, Version date 26.07.23) — Troubleshooting table: 'Micro Winder (11) \"clicks\" or not adjusting. / Plunge Lock Lever (18) engaged. / Release Plunge Lock Lever (18). / Reached end of adjustment range. / Reset Micro Winder (11) and set depth with the Depth Stop (4).' UK/EU market confirmed via the manual's own technical data (Voltage: 220-240V~ 50/60Hz)."

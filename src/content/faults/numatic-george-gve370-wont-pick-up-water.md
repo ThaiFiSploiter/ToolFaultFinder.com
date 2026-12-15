@@ -15,6 +15,11 @@ diagnostic_steps:
   - "Check the water level limiting device (the float valve itself) for fouling or damage — Numatic's own maintenance schedule lists cleaning and checking this part as a daily task specifically because a dirty or stuck float can trigger the cutout before the tank is genuinely full"
   - "Empty the dirty water container following the manual's emptying procedure, then restart — if the valve was tripping on a genuinely full tank, this is the entire fix"
 fix_or_verdict: "This is the float valve working as designed, not a fault — it exists specifically to stop water reaching the motor once the recovery tank is full, and Numatic's manual treats a changed motor pitch as the expected signal that it has done its job. Emptying the tank and checking the float for fouling costs nothing and clears the large majority of these. Only a float valve that's visibly damaged, or one that keeps tripping on an empty tank even after cleaning, points to anything needing more than that."
+parts:
+  - name: "HepaFlo dust bags for the 370-size machines"
+    kind: "consumable"
+    note: "For dry vacuuming only. Take the bag out before any wet pickup."
+    search: "Numatic George GVE370 HepaFlo bags NVM-2BH"
 source_type: "researched"
 sources:
   - "Numatic GVE370/CT370/CT380/CT470 Original Instructions (915147-GVE-CT-European-Instruction-Manual.pdf, cdn.numatic.com) — 'Fault Finding' table, 'Information for Spray/Extraction Vacuum Cleaners' warning section, and the maintenance schedule"

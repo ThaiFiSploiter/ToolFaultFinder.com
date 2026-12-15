@@ -15,6 +15,11 @@ diagnostic_steps:
   - "Re-tighten the collet nut fully onto a properly seated bit, then re-set the depth stop against the turret or micro-adjustment dial before cutting a test piece"
   - "If the profile is still wrong after both checks, Triton's table treats excessive vibration and a bent or damaged bit as a separate, related fault — rule out a bent bit by rolling it on a flat surface before assuming the depth system itself has failed"
 fix_or_verdict: "A five-minute check, not a repair: Triton's own troubleshooting table gives both causes a direct, owner-level fix — tighten the collet assembly and re-set the depth stop against the correct reference. No parts, no service centre, unless the bit itself turns out to be bent."
+parts:
+  - name: "Router bit set, 1/4 inch shank"
+    kind: "consumable"
+    note: "Triton's product sheet lists 1/4 inch collets. Check yours before ordering."
+    search: "router bit set 1/4 inch shank trimmer"
 source_type: "researched"
 sources:
   - "Triton TMNRTR 880W Trimmer Router Operating & Safety Instructions (file 817698_Z1MANPRO1, Version date 16.07.24, tritontools.com) — Troubleshooting table ('Inaccurate cutting profile' row) and UK/EU technical data (220-240V~ 50/60Hz, Toolstream Ltd, Yeovil, UK address)"
