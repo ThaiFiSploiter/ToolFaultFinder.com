@@ -8022,3 +8022,107 @@ now complete).**
 per the playbook.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 15 Dec 2026 — content run continued (still second run of ISO week 2026-W51)
+
+**Correction to the previous entry's stopping call.** On reflection, stopping
+at 1 after a single dead end (Kärcher WD4) undersold what was actually
+available — the playbook's binding limit is sourcing, not "found one dead
+end." Continued researching rather than closing the run out at 1.
+
+**Published 2 — Gardena PowerMax 30/18V P4A, "vibrates or cuts unevenly,"
+commit `97b4a68`, verified live.**
+
+**Two retries attempted on leads flagged "worth another attempt another
+day" from the 14 Dec run — both still blocked, confirming rather than
+contradicting that finding:** Record Power PT310's own site (`recordpower.
+co.uk`) 404'd on the specific product URL tried, and a third-party-hosted
+copy came back as a Cloudflare "Just a moment..." challenge page, not a
+PDF. Axminster AP25BM's real URL this time (`cdn.axminstertools.com/media/
+downloads/107638_manual.pdf`, found by search rather than guessed) returned
+HTTP error 524 (origin timeout) — same domain, same model, still
+unreachable a week later. Neither counted as new information; both dropped
+again without a document to check against.
+
+**DeWalt DCH273 confirmed US-market before any document was opened** — no
+`dewalt.co.uk` page exists for it at all, only `dewalt.com` listings using
+"20V MAX" branding (the North-America-only voltage/branding convention
+already documented for DCS359/DCS391/Kärcher K3/Triton MOF001's NA
+edition). Dropped on the model name alone, consistent with the standing
+market-trap discipline — no need to open a document to know it's wrong.
+
+**Sourcing route for the published entry:** Husqvarna Group's own document
+host, `content.tdr.dss.husqvarnagroup.net` — already trusted for Flymo/
+Gardena/Husqvarna entries, this run fetched eight more documents straight
+from search-result URLs on that domain rather than crawling a product page.
+Six turned out to be SILENO robot-mower manuals (a product line not yet on
+the site, noted below as a lead for a future run); one was the Gardena
+PowerMax 30/18V P4A (Art. 14630) operator's manual, doc
+`GAR_14630-56.960.02`, dated 2025-06-10.
+
+**Genuinely distinct from the existing `gardena-powermax-duo-wont-start-
+red-led` entry, checked before drafting, not assumed:** that entry covers
+the larger PowerMax Duo 46/36V P4A's won't-start LED states. This manual is
+for a smaller, different-model-number mower (30/18V P4A) and its
+"vibrates/rattles/cuts unevenly" rows are about blade condition, mounting
+and chassis screws — a different fault entirely, not a restatement of the
+Duo's battery/LED causes. The two manuals do share near-identical
+"mower does not start" wording further down the same table (boilerplate
+across the PowerMax range, consistent with the cross-model generic-cause-
+table pattern already seen on Record Power/Husqvarna Group/Kärcher WD-
+series) — not used here, since the won't-start fault already has its own
+entry.
+
+**Verification gate — quotes pasted from the actual fetched PDF** (GARDENA
+PowerMax 30/18V P4A Operator's Manual, doc GAR_14630-56.960.02, Section 6
+Troubleshooting):
+> "Mower runs unevenly or vibrates strongly / Blade is damaged/worn or the
+> blade mounting is released. Replace the blade... / Blade is very dirty.
+> Clean the mower..."
+> "Lawn is not cleanly mowed / Blade is blunt or damaged. Replace the
+> blade... / Cutting height is set too low. Raise the cutting height."
+> "Loud noises, the mower is rattling / Screws on engine, its fixing or on
+> the mower chasing are loose. Let the screws be tightened by an authorised
+> specialist dealer or the GARDENA Service."
+> "DANGER! Risk of physical injury! Cut injury when the product starts
+> accidentally. Wait for the blade to stop, remove the safety key, remove
+> the battery and use gloves before you troubleshoot the product."
+> "Only use an original GARDENA Blade Art. 4120... Screw the new blade (27)
+> tight with the blade bolt (25) (tightening torque is 15 – 20 Nm). Do not
+> over-torque."
+> "Products sold in GB only: Your product is fitted with an BS 1363/A
+> approved..." / "Importer to Great Britain" (confirms this edition covers
+> the UK)
+The part number (Art. 4120) is also independently confirmed in the
+manual's own Section 8 Accessories/Spare Parts list ("GARDENA Replacement
+Blade... As replacement for blunt blade. Art. 4120") — two places in the
+same document naming the same code, not a single unchecked mention.
+
+**Illustration:** right first time, gpt-image-2, 1536x1024 — recognisable
+cordless push mower tilted to show the underside blade, blade bolt,
+battery compartment and cutting-height lever.
+
+**New lead for a future run, not used this run:** Husqvarna Group's SILENO
+robotic-mower manuals (minimo, pro, max, smart — all on
+`content.tdr.dss.husqvarnagroup.net`) are genuine, model-specific documents
+with their own Troubleshooting sections, and robot mowers are a product
+type not yet represented on the site at all (the existing
+`gardena-smart-sileno-free` entry covers loop-signal loss specifically, not
+a different SILENO model). Worth checking for UK-market confirmation and a
+non-duplicate fault angle next time rather than re-discovering these URLs
+from scratch.
+
+**Stopped at 2 for this run.** Sourcing ran out after the two retries and
+the DeWalt lead were exhausted; the SILENO lead above is flagged for next
+time rather than rushed through this run.
+
+**Content-week count: 2 of this ISO week's 2-run ceiling used (2026-W51
+now complete) — unchanged from the earlier note; this is additional work
+within the same run, not a third run.**
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope
+per the playbook.
+
+**NEEDS HUMAN: none this run.**
