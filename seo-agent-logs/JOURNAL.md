@@ -8311,3 +8311,84 @@ Fourth consecutive clean audit running since the 14 Sep DWS780 fabrication
 — each one a real re-fetch-and-diff, not a plausibility skim.
 
 **NEEDS HUMAN: none this run.**
+
+## 21 Dec 2026 — content run (first of ISO week 2026-W52)
+
+**Entry 1 published: Gardena SILENO minimo — "Collision sensor problem" (front
+wheels blocked).** New robot-mower model and fault for the site — the
+SILENO/robot-mower lead flagged unexplored in the 15 Dec journal entry.
+`gsc-report.mjs --days 30` checked first per cadence order #1: every page
+and query with impressions already maps to an existing route, no new-topic
+gap found (now several runs running this's been true) — fell back to the
+flagged SILENO lead plus general sibling/adjacent-model prospecting.
+
+**Sourcing:** GARDENA SILENO minimo Operator's Manual, doc 1585-011, dated
+05.05.2025, fetched fresh from `content.tdr.dss.husqvarnagroup.net` (confirmed
+200, 10.8MB, same file a research pass had also found). Checked against the
+existing `gardena-smart-sileno-free-no-loop-signal` entry for overlap first —
+that entry's model (smart SILENO free) and fault (No loop signal) both differ;
+the minimo manual has its own near-identical "No loop signal" row, correctly
+left unused to avoid the generic-cause-table-across-siblings trap already
+established for Record Power lathes, Husqvarna Group garden tools, and Kärcher
+WD vacuums. Picked "Collision sensor problem" instead — a fault type not
+represented anywhere else on the site.
+
+**UK market confirmed** via the manual's own Section 10 "Applicable to UK
+market" / UK Declaration of Conformity, the same confirmation pattern the
+smart SILENO free entry used. EU Declaration of Conformity (Section 9.2) also
+names the product directly: "Brand: GARDENA, Type/Model: SILENO minimo,"
+Husqvarna AB, against EU machinery/radio-equipment directives — a current,
+non-superseded 2025 edition.
+
+**Verification gate — every claim quoted from the fetched manual:**
+> "Collision sensor problem / The front wheels on the product are blocked. /
+> Free the product and correct the cause of problem. If the problem stays
+> speak to your GARDENA service." (Section 6.2, Fault messages)
+> "The product does not operate satisfactorily in slopes if the wheels are
+> blocked with grass. / Use a soft brush to clean the wheels." (Section 5.2.2,
+> To clean the wheels)
+> "Some obstacles are resistant to a collision, for example, trees or bushes
+> that are more than 15 cm / 5.9 in. in height. The product will collide with
+> the obstacle and then select a new direction." (Section 3, installation —
+> used to distinguish designed bump-and-turn behaviour from the fault)
+> "Push the STOP button. [...] Push the ON/OFF button for 3 seconds to set the
+> product to OFF. Make sure that the LED indicator on the keypad goes out."
+> (Section 5.1, maintenance isolation warning)
+> "The usual lifetime of the blades are 4 to 7 weeks" and "GARDENA can only
+> guarantee safety if you use GARDENA original blades with the embossed
+> crowned H-mark logotype" (Section 5, used for the consumable parts entry,
+> not the fault itself)
+
+**One invented-detail catch at the gate, before commit, not after.** First
+draft of the diagnostic steps and body named "stones, twigs, or thick thatch"
+alongside grass as possible wheel obstructions — the manual only ever names
+grass as the cause of blocked wheels; the other materials were plausible
+background-knowledge additions, not anything in the document. Cut both the
+diagnostic step and the body sentence before the verification pass completed.
+Same failure shape already logged several times this quarter (DW733 cooling
+period, HandyMower battery Wh figures) — a plausible-sounding specific added
+by the drafting process itself, caught by re-checking the draft line-by-line
+against the actual extracted text rather than trusting it read correctly the
+first time.
+
+**Parts:** one consumable — genuine GARDENA replacement blades (3 pivoted
+cutting blades, 4–7 week service life per the manual) — with no `part_number`,
+since the manual gives none for the blades specifically (only a general
+"embossed crowned H-mark" authenticity requirement). No repair part listed:
+the fault's own fix is free (clean the wheels), consistent with the PARTS
+rule against inventing a repair item the verdict doesn't call for.
+
+**Illustration:** gpt-image-2, 1024x1024, right first attempt — three-quarter
+view robot mower with both front wheels visibly wound in grass, blank keypad,
+no shading/colour/background issues.
+
+**Build, push, live-verified:** `npm run build` clean, staged by name
+(`gardena-sileno-minimo-collision-sensor.md` + the new image only — checked
+`git status --short` against what was deliberately changed), pushed to
+`main` (`514323e`), confirmed live at
+`https://toolfaultfinder.com/tools/gardena/sileno-minimo/` (200, content
+present) ~20s after push.
+
+**Continuing this run** — moving to the next candidate (sibling/adjacent-model
+sourcing on brands already converting, per the second background research
+pass). Will append the next entry's log before starting a third.
