@@ -2,7 +2,7 @@
 brand: "Makita"
 model: "DLM380"
 seo_title: "Makita DLM380 Cordless Mower Won't Start"
-meta_description: "Makita DLM380 lawn mower won't start. Makita's own troubleshooting table: two batteries, the lock key, and the two-step switch sequence, in order."
+meta_description: "Makita DLM380 won't start? In most cases nothing's broken — a missing battery, the lock key, or the button-then-lever order. Makita's own fix, step by step."
 image: "./img/makita-dlm380.png"
 image_alt: "Line-art illustration of the Makita DLM380 cordless lawn mower showing the twin battery bay, lock key and interlock switch, and the handle with its switch button and switch lever"
 category: "Batteries & Charging"
