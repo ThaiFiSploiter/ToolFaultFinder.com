@@ -8392,3 +8392,58 @@ present) ~20s after push.
 **Continuing this run** — moving to the next candidate (sibling/adjacent-model
 sourcing on brands already converting, per the second background research
 pass). Will append the next entry's log before starting a third.
+
+**Stopped at 1 entry for this run — sourcing exhausted, not the ceiling.** Three
+research passes this run (SILENO lead, broad sibling/adjacent-model
+prospecting, a third targeted pass at previously-untried Einhell/Numatic/
+Triton/DeWalt categories) found two further candidates, both correctly
+dropped as duplicates before drafting:
+
+- **Kärcher VC 6 Cordless** — its "device does not start up"/"battery not
+  charging" table is verbatim-identical to the already-published VC4 entry,
+  confirming the 7 Dec finding rather than adding to it. **Kärcher WD 4** —
+  its "Declining suction performance" table is verbatim-identical to the
+  already-published WD3 entry, confirming the 8 Dec finding. Neither fetched
+  fresh beyond confirming the known duplicate pattern still holds.
+- **Numatic Charles CVC370/WV370** wet & dry vacuum (UK-confirmed via a
+  UKCA Declaration of Conformity and Numatic's Chard, Somerset address, on a
+  genuine manual mirrored by my.cumbria.ac.uk after cdn.numatic.com 404'd on
+  the direct URL) looked promising at first — a model not yet covered, with
+  its own Wet Mode fault-finding text. **Checked against the existing
+  `numatic-george-gve370-wont-pick-up-water` entry before drafting and found
+  the same mechanism**: "has the float valve operated, this will shut off
+  the suction and the pitch of the vacuum motor will change" is the same
+  float-valve/pitch-change/empty-the-container fault GVE370 already covers,
+  just on a sibling Numatic wet-vac design. Dropped as a duplicate rather
+  than padded into a second entry. The Dry Mode content in the same manual
+  was also too generic/boilerplate ("check for blockages, full bag, blocked
+  filter") to stand as a distinct entry on its own.
+- Also ruled out this run with a real fetch attempt: Einhell cordless impact
+  driver/SDS hammer/orbital sander categories (einhell-service.com surfaces
+  only spare-parts pages, no manuals, for these categories), Numatic
+  Henry XL/Hetty XL/Henry PET XL (genuine UK manual, only generic safety
+  boilerplate, no distinct fault table), Triton TWX7OS001/TWX7CK001 (no
+  manual found under either code), Kärcher SC2 Deluxe UK edition (confirmed
+  again — thin safety booklet, no troubleshooting content), Einhell
+  GE-HH18/45LiT hedge trimmer, Triton TWX7PS001 (both genuine manuals, no
+  fault content), Axminster bench mortiser/grinder (cdn.axminstertools.com
+  still 403ing), Record Power PT310 (still unreachable/403), DeWalt SDS
+  rotary hammer (still 403ing on service.dewalt.co.uk).
+
+**Durable finding:** the Kärcher cordless-vacuum and wet/dry-vac template
+duplication (established 7/8 Dec) and the Numatic float-valve wet-vac
+duplication (new this run) are the same underlying lesson applying across a
+third product family — a sibling model within the same product line is now
+more often a duplicate than not once a brand has 2+ entries in a category,
+and should be checked against the specific published entry's fault/cause/fix
+wording before fetching a fresh manual in full, not just assumed distinct
+because the model number differs.
+
+**This run's total: 1 of the 7-entry ceiling.** Sourcing, not effort or the
+ceiling, is what stopped it — three separate research passes this run only
+turned up one genuinely new, non-duplicate, well-sourced fault.
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope per
+the playbook (content runs don't duplicate the weekly sweep).
+
+**NEEDS HUMAN: none this run.**
