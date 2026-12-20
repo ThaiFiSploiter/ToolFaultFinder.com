@@ -8211,3 +8211,103 @@ future run.
 per the playbook.
 
 **NEEDS HUMAN: none this run.**
+
+---
+
+## 21 Dec 2026 — weekly run (twenty-third run)
+
+**Clicks up WoW**, and for the first time in several weeks the growth is
+CTR-led rather than purely impression-volume-led: trailing 7-day windows
+Dec5–11 (45 clk/3124 impr, 1.44% CTR) → Dec12–18 (62 clk/3807 impr, 1.63%
+CTR) — clicks +38%, impressions +22%, CTR itself up almost 0.2 points.
+`bambu-lab/a1-mini` (11 clk/812 impr) and `karcher/k5` (11/522) are now the
+two largest pages, both ahead of `bambu-lab/p1s` (11/639, essentially
+tied). `bambu-lab/a1` itself remains flat (1 clk/527 impr) — unchanged
+anomaly, not investigated further this run.
+
+**Coverage: 132 of 133 Submitted and indexed.** Only `/tools/ryobi/one-18v/`
+not indexed (Crawled – currently not indexed), the same long-standing
+authority-cap page — left per rail 6, unchanged from prior sweeps. All six
+entries published in the two most recent content runs (Record Power
+SABRE-350, Triton MOF001, Flymo EasiStore 380R, Prusa MK3.5S, Gardena
+PowerMax 30/18V P4A, Gardena HandyMower) are indexed and already drawing
+impressions within a week of publish — a good sign for the current
+cadence, not just a published-count number.
+
+**CTR fix shipped: `makita-dlm380-wont-start.md`'s `meta_description`**
+(commit `134e051`, verified live). Found via the 14-day page sweep — this
+page isn't new noise, it's a 90-day-old genuine anomaly: position ~7
+stable the whole period, 495 impressions, only 5 clicks (1.0% CTR), with
+per-day impression volume (3–22/day) high enough that the aggregate
+position is a real signal, not the low-volume noise the 14 Dec tpt125
+correction warned about. Checked the sibling-title-convention trick first
+(14 Dec method) — it didn't apply here, because the title already matches
+every other "Won't Start" entry on the site, so the problem isn't
+off-convention phrasing. Live-searched the actual query instead: the SERP
+for both this page's queries and the next candidate below (Kärcher
+SC3 EasyFix) is dominated by manualslib.com and an AI content-farm
+(hjalp.ai) serving generic manual-table snippets — neither offers a
+verdict on whether the fault is worth fixing, which is this site's actual
+differentiator and was previously buried in the body, not the snippet.
+Rewrote the meta description to lead with "nothing's broken" instead of
+restating the symptom. Effect on clicks is next week's question.
+**New durable lever, worth reusing:** when the sibling-title-convention
+check doesn't apply (title's already right), check what's actually
+outranking or co-ranking via a live search of the real query — generic
+manual-hosting and AI-farm competitors can't carry this site's verdict, so
+leading the snippet with it is a structural advantage worth writing into
+the meta description specifically, not just the body.
+
+**Considered but not touched this run: `karcher/sc-3-easyfix`** (108 impr,
+0 clicks, pos 9.5) — same competitive pattern (manualslib.com/hjalp.ai
+again dominate its queries), but the page has only ~17 days of real data
+since its 1 Dec publish, versus DLM380's 90. Left for a future week once
+it has enough history to tell a genuine CTR problem from a young page
+still settling.
+
+**Indexing movement:** no page that previously had impressions dropped to
+zero this run; nothing new to investigate beyond the coverage count above.
+
+**Weekly entry audit: 3 of 3 clean.** Re-verified against freshly
+re-fetched primary sources (not drafting-time quotes), one from each of
+the two most recent content runs plus the one flagged for extra scrutiny
+at draft time:
+- **Triton MOF001** (14 Dec) — re-fetched `tritontools.com/cdn/shop/
+  files/330085_Z1MANPRO1.pdf` directly; the Micro Winder troubleshooting
+  row ("clicks or not adjusting" / "Plunge Lock Lever engaged" / "Reached
+  end of adjustment range") matches the published entry verbatim, and the
+  manual's own voltage line (220–240V~50/60Hz) confirms the UK/EU edition.
+- **Flymo EasiStore 380R Cordless** (14 Dec) — re-fetched the Husqvarna-
+  hosted 340R/380R battery-mower manual (doc 22341-85.960.01) and
+  confirmed all three LED states verbatim: flashing green/empty battery,
+  solid red/three causes (temperature range, contact moisture, blocked
+  motor), flashing red/"product is defective, contact FLYMO Service" with
+  no home fix given. The cited blade part number (Art. FLY099 for the
+  380R, distinct from FLY087 for the 340R) is exact in the manual's own
+  accessories table.
+- **Gardena HandyMower 22/18V P4A** (15 Dec) — re-fetched the Art. 14620
+  manual and confirmed the working-position band (22°–70°, with 0°–22°
+  transport and 70°–105° parking), the clamping-sleeve cause, and all five
+  causes on the "Error-LED is not illuminated" row verbatim. Specifically
+  re-checked the battery note the 15 Dec gate cut an invented Wh figure
+  from: the three article numbers (14902/14903/14905) are exact, and the
+  entry correctly states no capacity. **One nuance worth recording, not a
+  correction:** the manual's own accessories table names these batteries
+  "PBA 18V/36 P4A", "PBA 18V/45 P4A", "PBA 18V/72 P4A" — the numbers 36,
+  45, 72 the 15 Dec draft had guessed as Wh figures actually do appear in
+  the document, just embedded in the battery's own model name rather than
+  written out as "36 Wh" with a space, which is the exact string the 15
+  Dec gate grepped for and correctly found missing. The cut was still the
+  right call — nothing confirms those numbers in Wh versus some other
+  meaning without checking the GARDENA/Bosch "Power for All" platform's
+  naming convention independently, which wasn't done at the time — but
+  it's a specific instance of a figure being almost-present rather than
+  fully absent, worth a sharper check next time this exact shape comes up
+  (a model name containing digits that look like a spec): check whether
+  the platform's naming convention itself is documented anywhere before
+  concluding a number is unconfirmable.
+
+Fourth consecutive clean audit running since the 14 Sep DWS780 fabrication
+— each one a real re-fetch-and-diff, not a plausibility skim.
+
+**NEEDS HUMAN: none this run.**
