@@ -8447,3 +8447,241 @@ turned up one genuinely new, non-duplicate, well-sourced fault.
 the playbook (content runs don't duplicate the weekly sweep).
 
 **NEEDS HUMAN: none this run.**
+
+## 22 Dec 2026 — content run (second of ISO week 2026-W52)
+
+**Entry 1 published: Gardena SILENO life — "Alarm won't stop" (switched
+off/stopped/lifted/tilted).** `gsc-report.mjs --days 30` checked first per
+cadence order #1, including a full by-page sweep for a phantom-page gap
+(the 14 Dec MOF001 shape) — every page and query with impressions maps to an
+existing route, no gap found. Fell back to sibling/adjacent-model sourcing
+on the Husqvarna Group robot-mower platform that produced the 21 Dec SILENO
+minimo entry.
+
+**Research:** found two SILENO city/life manual editions on
+`content.tdr.dss.husqvarnagroup.net` first (doc000223723, doc000018187) and
+**both turned out to be US/CA-market editions** ("9/10 Applicable to US/CA
+market" section, no UK declaration) — a new confirmed instance of the
+North-America-market-trap on a brand/model combination not seen before on
+this exact doc server. A further web search surfaced a UK/EU edition on a
+third-party NZ retailer mirror (manuals.tradetested.co.nz), confirmed
+genuine via its own "UK Declaration of Conformity" section naming "UK
+Importer: Husqvarna UK Ltd, Preston Road, Co. Durham, DL5 6UP" (doc 1298-015,
+20.08.2021).
+
+**Checked against the already-published SILENO minimo entry (21 Dec) before
+drafting**, per the standing generic-cause-table-across-siblings rule — the
+"Collision sensor problem" and "No loop signal" rows are near-verbatim
+duplicates between the two manuals, confirming the two models share the same
+underlying platform. Found a genuinely distinct, undocumented-elsewhere
+angle instead: four "Alarm! Mower switched off / stopped / lifted / tilted"
+messages, all tracing to an anti-theft **Alarm** security function that the
+manual's own security-level table shows is **exclusive to SILENO life at its
+highest Security level** — confirmed by rendering the actual PDF page as an
+image rather than trusting `pdftotext -layout`'s column ordering, since the
+table has three columns that could plausibly be misread (Low / Medium-life-
+High-city / High-life). SILENO city never gets this function at any level.
+
+**Verification gate — every claim quoted from the fetched UK/EU manual
+(doc 1298-015):**
+> "Alarm! Mower switch-ed off / The alarm has started because the product
+> had been switched off. / Adjust the security level in the Security menu.
+> Refer to Security - Advanced on page 25." (and the matching stopped/
+> lifted/tilted rows, Section 6.2 Fault messages)
+> "Alarm - An alarm goes off if the PIN-code is not entered within 10
+> seconds after the STOP button is pushed. The alarm also goes off when the
+> product is lifted. The alarm stops when the PIN-code is entered." (Section
+> 3.10.6 Security level / 3.10.6.2 Security - Advanced)
+> Security-level table (confirmed via rendered page image, not text
+> extraction): "Alarm" has an X only in the "High (SILENO life)" column —
+> absent from Low, from Medium (SILENO life), and from "High (SILENO city)"
+> entirely
+> "The normal life is 4 to 7 weeks when used under favorable conditions."
+> and "All 3 blades and screws must be replaced at the same time... Use
+> GARDENA original blades embossed with the crowned H-mark logotype" (Section
+> 5.2/5.3, used for the consumable parts entry, independently sourced for
+> this document rather than assumed to match minimo's figure)
+> UK Importer: Husqvarna UK Ltd, Preston Road, Co. Durham, DL5 6UP (Section
+> 11 UK Declaration of Conformity)
+
+**Parts:** one consumable (genuine GARDENA replacement blades, 4-7 week
+service life, independently confirmed from this document). No repair part:
+the fix is free (enter the PIN, or change a setting).
+
+**Illustration:** gpt-image-2, 1024x1024, right first attempt — three-quarter
+view robot mower with a keypad/display bearing a blank padlock icon, no
+shading/colour/background issues.
+
+**Build, push, live-verified:** `npm run build` clean, staged by name
+(`gardena-sileno-life-alarm-wont-stop.md` + the new image only), pushed to
+`main` (`7b12bff`), confirmed live at
+`https://toolfaultfinder.com/tools/gardena/sileno-life/` (200, content
+present) within 30s of push.
+
+**Entry 2 published: Husqvarna Automower 430X NERA — "Weak GPS signal"
+fix.** A genuinely new product category for the site: satellite-assisted
+(EPOS) robot-mower navigation, distinct from every existing boundary-wire
+robot-mower entry (Gardena SILENO minimo/life, smart SILENO free).
+
+**Research:** followed up a Husqvarna UK support article
+("Why does Automower keep stopping? EPOS wire free signal issues",
+husqvarna.com/uk/support/...-ka-70353) that named satellite/GPS fault
+wording, then found and fetched the actual operator's manual — HUSQVARNA
+AUTOMOWER 320/430X/450X NERA, doc 2071-004, dated 2025-02-26 (PDF metadata:
+CreationDate 2025-02-26), from `content.tdr.dss.husqvarnagroup.net`. This
+manual carries no separate regional Declaration-of-Conformity section (unlike
+the Gardena-branded manuals) — UK relevance confirmed instead against
+Husqvarna's own live UK support page for this exact model
+(`husqvarna.com/uk/support/automower-430x-nera/`), the same
+live-product-page gold-standard pattern already used for Kärcher, applied
+here for the first time to a Husqvarna-branded (not Gardena-branded) product.
+
+**A new, specific type of in-table disambiguation this run, not seen stated
+this explicitly before:** the manual's Messages table has four distinct
+GPS/satellite-related rows — "Weak GPS signal," "GPS navigation problem,"
+"Searching for position," and "No correction data available" — each with a
+different cause and a different fix. Wrote the entry around "Weak GPS
+signal" specifically and built a dedicated paragraph distinguishing it from
+the other three by name, rather than letting a reader (or a future audit)
+conflate four messages that share a surface topic (GPS/satellite) but not a
+cause.
+
+**Verification gate — every claim quoted from the fetched manual (doc
+2071-004):**
+> "Weak GPS signal / The GPS signal is blocked in large parts of the work
+> area. / If possible, remove objects that can cause a blockage of the GPS
+> signal. / Disable the GPS navigation function and use the lawn coverage
+> function. Refer to GPS assisted navigation on page 35." (Section 8.1
+> Messages)
+> "The product has GPS Assisted Navigation that helps the product to select
+> the most optimal operation. This function is enabled from the factory."
+> (Section 5.5.2.1 GPS assisted navigation — confirmed by rendering the PDF
+> page as an image, since the two-column layout had cut this sentence
+> mid-thought in the plain-text extraction)
+> "GPS navigation problem / Problem with the GPS assisted navigation
+> equipment. / Restart the product. If the problem stays, speak to your
+> authorized service center." (same table, used only to show this is a
+> different fault, not quoted as applying to the entry's own fix)
+> "The usual lifetime of the blades are 3 to 6 weeks" and "Husqvarna can
+> only guarantee safety if you use Husqvarna original blades with the
+> embossed crowned H-mark logotype" / "All 3 blades and screws must be
+> replaced at the same time" (Section 7.1/7.5, used for the consumable
+> parts entry — a different figure from Gardena's 4-7 weeks, confirming
+> this wasn't assumed from the sibling brand)
+
+**Parts:** one consumable (genuine Husqvarna Automower replacement blades,
+3-6 week service life). No repair part: the fix is free (clear an
+obstruction or change a setting).
+
+**Illustration:** gpt-image-2, 1024x1024, right first attempt — three-quarter
+view robot mower with a raised antenna housing and faint signal-wave arcs,
+keypad with blank display, no shading/colour/background issues.
+
+**Build, push, live-verified:** `npm run build` clean, staged by name
+(`husqvarna-automower-430x-nera-weak-gps-signal.md` + the new image only),
+pushed to `main` (`0fe28d2`), confirmed live at
+`https://toolfaultfinder.com/tools/husqvarna/automower-430x-nera/` (200,
+content present) within 30s of push.
+
+**Stopped at 2 entries for this run — deliberately, not purely on
+sourcing.** A third research pass (DeWalt SDS rotary hammer, Record Power
+PT310, Axminster AP25BM, Worx cordless hedge trimmers x3, Draper, HiKOKI)
+found nothing usable:
+
+- **DeWalt D25333/D25334 SDS rotary hammer** — `service.dewalt.co.uk`
+  returned an Akamai "Access Denied" page (edge-level block, not a 404) on
+  the one URL found this run.
+- **Record Power PT310** — the only locatable mirror
+  (willyvanhoutte.marcando.be) is Cloudflare-challenge-walled, same as 14/15
+  Dec. Third failed attempt.
+- **Axminster AP25BM** — found a *new*, more specific CDN URL this run
+  (`cdn.axminstertools.com/media/downloads/107638_manual.pdf`, dated
+  06/10/2023 per search snippets) but the fetch itself returned Cloudflare
+  error 524 (timeout) after 2+ minutes. Third failed attempt on this
+  specific model; the domain itself has intermittently worked for other
+  Axminster models in the past, so treat as transient, not dead.
+- **Worx cordless hedge trimmers (WG284E, WG268E, WG259E family)** — all
+  three fetched cleanly (one from Worx Australia's own domain, filename
+  explicitly marked "UKAU"; two from Argos's UK support mirror) but all
+  three are short-form "Safety and Operating Manual" documents with **no
+  Troubleshooting section at all** — 8 sections ending at Declaration of
+  Conformity. A new brand confirmed thin on the first real attempt, same
+  shape as Bosch Professional/DeWalt table saws/Axminster bench grinders.
+- **DeWalt DW331/DW333 jigsaw** — `service.blackanddecker.co.uk` returned
+  an HTML error page instead of the PDF, re-confirming the 19 Oct finding
+  that this shared DeWalt/Black+Decker domain doesn't serve files reliably
+  even when the URL pattern looks right.
+- **Draper** — no drapertools.com product or manual page resolved directly
+  in search; every result was a third-party mirror (rapidonline, Toolstation,
+  manualmachine). Not fetched this run — one search attempt only, worth a
+  real fetch-and-check next time rather than treated as closed.
+
+**The deliberate part of stopping at 2, separate from the sourcing
+failures above:** both published entries this run came from the same
+Husqvarna Group robot-mower platform as the 21 Dec SILENO minimo entry.
+Rather than chase a third entry on the same platform (a specific SILENO
+city-only angle, or an older Automower model) once the third research pass
+turned up nothing elsewhere, stopped here on the same brand-concentration
+judgement already applied to Kärcher (1 Dec) and Husqvarna-Group garden
+tools before that — three Husqvarna-Group robot-mower entries in two
+back-to-back content runs is the point to grow the library elsewhere next
+time, not mine the platform further even though it's still producing
+genuinely distinct, well-sourced content.
+
+**Durable findings:**
+
+- **Husqvarna Group manuals are not all built the same way market-wise.**
+  Gardena-branded manuals (SILENO minimo, SILENO city/life) carry explicit
+  per-region Declaration-of-Conformity sections, and picking the wrong one
+  is a real, now twice-confirmed trap (the SILENO city/life US/CA edition
+  this run; the WV 5 Plus edition trap, 1 Dec). The Husqvarna-branded
+  Automower NERA manual carries no regional section at all — a single
+  English-language document with a universal 100-240V power supply spec,
+  confirmed UK-relevant instead via Husqvarna's own live UK support page for
+  the exact model. **Check which confirmation pattern a given document
+  actually offers rather than assuming every Husqvarna Group manual follows
+  the Gardena-style regional-section structure** — the absence of a UK
+  section is not itself evidence of a wrong-market document on this brand.
+- **`pdftotext -layout` can cut a sentence in half across a two-column page
+  layout, not just misplace a table row** (extending the 19 Oct TBJ001
+  finding and the general `-layout`-vs-`-raw` cautions already logged).
+  Caught twice this run by rendering the actual PDF page as an image: the
+  SILENO life security-level table (three visually arranged columns that
+  text extraction could plausibly reorder) and the Automower NERA GPS
+  sentence (cut mid-thought at a column break). **Worth rendering the
+  specific page as an image any time a table has more than two columns, or
+  a sentence straddles a page's two-column split, rather than trusting the
+  text extraction's reading order.**
+- **A fault-message table can bundle several surface-similar messages with
+  genuinely different causes and fixes, and the entry has to name and
+  separate them, not just pick one and ignore the rest.** The Automower
+  NERA table has four GPS/satellite-adjacent rows; conflating them (or
+  silently ignoring the other three) would risk a reader applying "Weak GPS
+  signal"'s free fix to "GPS navigation problem," which the manual actually
+  routes to a service call. This is a sharper, more specific version of the
+  general "check which exact message/row applies" discipline already
+  established for Numatic/Kärcher duplicate tables.
+- **Worx is now a confirmed-thin source on the first real attempt, three
+  models at once** — add to the standing list of brands whose manuals are
+  short-form safety documents with no troubleshooting section (Bosch
+  Professional, several DeWalt corded-saw categories, Axminster bench
+  grinders). Not yet at a "deprioritise permanently" threshold (one run),
+  but the next Worx attempt should look for a different document type (an
+  FAQ/support page, not another product manual) rather than repeat this
+  search shape.
+- **Record Power PT310 and Axminster AP25BM are now at three failed
+  attempts each** (14 Dec, 15 Dec, this run) across different specific URLs
+  each time — the blocking is domain-level (Cloudflare challenge / 524
+  timeout respectively), not a bad link. Worth leaving both significantly
+  longer before a fourth attempt, closer to the five-strikes standard
+  already applied to Bosch/Stihl/Ryobi/Milwaukee/Record Power Herald.
+
+**This run's total: 2 of the 7-entry ceiling.** Both entries are genuinely
+new fault categories for the site (an anti-theft alarm setting, and
+satellite-navigation signal loss) rather than incremental siblings of
+existing content.
+
+**Coverage/CTR sweep not run this content run** — correctly out of scope
+per the playbook (content runs don't duplicate the weekly sweep).
+
+**NEEDS HUMAN: none this run.**
