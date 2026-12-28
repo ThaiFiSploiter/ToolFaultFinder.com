@@ -8985,3 +8985,62 @@ live** at `https://toolfaultfinder.com/tools/record-power/maxi-1/` (200
 OK on the 2nd poll, title and both key phrases present).
 
 Continuing to the next entry.
+
+**Entry 3 of up to 7: Flymo EasiLife 500 (part of the EasiLife
+200/350/500 family) — "Empty battery" fault message (published, live,
+verified).** Research path: a websearch for Flymo EasiLife
+troubleshooting content first returned a URL whose search snippet
+suggested "EasiLife 200, 350 and 500 operator's manual," but the first
+fetch of that exact URL (`content.tdr.dss.husqvarnagroup.net/
+pub000091694/doc000225219`) turned out, by its own title page, to be the
+**EasiLife GO** manual — the model already covering "Cutting system
+blocked" on the site (published earlier in the week). **Another instance
+of the search-snippet-names-wrong-model trap (29 Sep, recurring this run
+on the Record Power MAXI-1 entry above too)** — caught by reading the
+fetched document's own cover page, not the snippet, before drafting.
+Went back and fetched a second URL from the same search
+(`pub000082257/doc000215359`), which this time read "Flymo EasiLife"
+(no suffix) on its cover and confirmed, in its own UK Declaration of
+Conformity, "Type/Model: Flymo EasiLife 200, EasiLife 350, EasiLife
+500" — a genuinely distinct model family from EasiLife GO, with its own
+free route (`/tools/flymo/easilife-500/`).
+
+**Checked the EasiLife 200/350/500 manual's full Section 6.2 table
+against every fault already published on the site before picking a row** —
+its "Cutting system blocked," "Trapped," "Outside working area,"
+"Wheel motor blocked/overloaded" and "Collision sensor problem" rows are
+all verbatim-identical to either the already-published Flymo EasiLife GO
+entry or the Gardena SILENO minimo entry (same Husqvarna Group shared
+template, now confirmed a third time this month). Picked "Empty
+battery" instead — not used by any existing entry, with four genuinely
+distinct causes (guide-wire position, battery end-of-life, charging-
+station antenna, corroded contacts) and its own cross-referenced
+indicator-lamp table (Section 6.4) and user-level battery-replacement
+procedure (Section 5.5.1).
+
+**Verification gate:** all four causes and remedies quoted/checked
+against the fetched PDF verbatim ("The product cannot find the charging
+station," "The battery is at the end of its life cycle," "The antenna
+of the charging station is defective," "...defective because of
+corrosion"); Section 6.4's "Red flashing light — Interference in the
+antenna of the charging station" cross-check confirmed; Section 5.5's
+"If the operating time of the product is shorter than usual between
+charges, this means that the battery is at the end of its life cycle"
+confirmed as the tell the entry uses to distinguish battery wear from
+the other three causes. **No battery part number was cited** — the
+manual lists three different battery voltage variants (18V/18.25V/18.5V)
+across six article numbers with no clear per-model mapping in the
+extracted text, so rather than guess which belongs to "500" specifically
+(the exact HandyMower/GARDENA-Wh-figure failure shape flagged 21 Dec),
+the parts entry says to match the battery already fitted instead of
+naming a code.
+
+**Illustration:** first attempt, 1536×1024, correct subject (dome-shaped
+mower body with keypad/display, separate charging station with
+indicator lamp and guide wire, all in frame) — no regeneration needed.
+
+**Build passed, staged by name, committed `ae1d616`, pushed, verified
+live** at `https://toolfaultfinder.com/tools/flymo/easilife-500/` (200
+OK on the 2nd poll, title and both key phrases present).
+
+Continuing to the next entry.
