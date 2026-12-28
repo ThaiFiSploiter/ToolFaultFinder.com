@@ -8928,3 +8928,60 @@ verified live** at `https://toolfaultfinder.com/tools/draper/pg4000/`
 attempts (~30s).
 
 Continuing to the next entry.
+
+**Entry 2 of up to 7: Record Power MAXI-1 Heavy Duty Variable Speed
+Swivel Head Lathe — "Tailstock handwheel becoming hard to turn"
+(published, live, verified).** Found via the Record Power
+sibling-lathe-sourcing method that's worked repeatedly before, but a
+search-result mislabel almost cost it: the first mirror found
+(`willyvanhoutte.marcando.be`, blocked 403) and a greenvill.co.uk URL
+both carried search-snippet titles suggesting "DML320," but the fetched
+document's own title page and Declaration of Conformity read "MAXI-1,"
+"Heavy Duty Variable Speed Swivel Head Lathe" throughout — confirmed
+genuine via the UK address (Record Power Ltd, Centenary House, 11
+Midland Way, Barlborough Links, Chesterfield, Derbyshire S43 4XA,
+recordpower.co.uk). **Another instance of the standing "a search result's
+title/filename can name the wrong product" trap (29 Sep) — checked the
+document's own title page before drafting, not the search snippet or
+filename, and the model turned out to be a different, genuine Record
+Power lathe rather than the DML320 the search implied.**
+
+Checked for overlap against all 7 existing Record Power lathe entries
+before drafting: the MAXI-1's Section 6 table also has an "Excessive
+vibration" row (out-of-balance workpiece, belt tension, pulley alignment,
+loose bolts, stand positioning) that's the same generic shape as the
+already-published DML250 vibration entry — not used. Its "Tailstock
+handwheel becoming hard to turn" row (dust/wood-resin build-up in the
+quill and handwheel thread, fixed by strip-clean-relubricate) is
+genuinely distinct from Regent's tailstock-won't-lock (a clamp-adjustment
+fault) and from every other lathe entry on the site — this is a
+stiffness-from-grime fault, not a looseness or vibration one. Used this
+row.
+
+**Verification gate:** Section 6 table quoted verbatim — "Build up of
+dust and wood resin on quill or inside of handwheel thread" / "Remove
+quill and handwheel from tailstock body. Wipe clean all areas including
+inside of tailstock body, lightly oil quill and grease handwhe[e]l.
+Re-assemble." (the source document itself double-types the final 'e' in
+"handwheeel" — read as the source's own typo, not reproduced, since it
+doesn't change the meaning). Cross-checked against Section 4.8's own
+adjustment procedure ("loosen locking arm (B-4.10) and turn handwheel
+(C-Fig.4.10)") to correctly distinguish a maladjusted locking arm from
+actual grime build-up before the entry tells a reader to strip the
+tailstock down.
+
+**Parts:** no repair part (the fix is cleaning and lubrication, nothing
+replaceable) — followed the Regent precedent of listing general
+woodturning consumables (chisel set, sanding abrasives) to satisfy the
+"at least one item" rule without inventing a part tied to this specific
+fault.
+
+**Illustration:** first attempt, 1536×1024, correct subject (swivel-head
+lathe, long bed, chuck, tool rest, tailstock with handwheel and lock
+lever all in frame) — no regeneration needed.
+
+**Build passed, staged by name, committed `2648fc1`, pushed, verified
+live** at `https://toolfaultfinder.com/tools/record-power/maxi-1/` (200
+OK on the 2nd poll, title and both key phrases present).
+
+Continuing to the next entry.
