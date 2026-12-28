@@ -8820,3 +8820,111 @@ each one a real re-fetch-and-diff against the live document, not a
 plausibility skim.
 
 **NEEDS HUMAN: none this run.**
+
+## 2026-12-28 — Content run, first of ISO week 2026-W53
+
+**Entry 1 of up to 7: Draper PG4000 petrol inverter generator — "Engine
+does not start" (published, live, verified).** A genuinely new tool
+category for the site (no generator entries existed). `gsc-report.mjs
+--days 30` checked first per cadence order #1 — no new-topic gap found
+(every query/page with impressions already maps to an existing entry,
+now the pattern for many runs running); also diffed the full by-page URL
+list against every entry's actual brand+model route, no phantom page
+found this time (unlike the 14 Dec MOF001 case). Fell back to brand
+prospecting (cadence order #4).
+
+**Research path, several dead ends before this one sourced cleanly:**
+
+- Nilfisk: the UK shop's own FAQ (`shop.nilfisk.com/en-en/pages/faq`,
+  confirmed genuine — GBP pricing, UK courier/returns terms) has a real
+  "PRESSURE WASHERS" troubleshooting table ("Machine does not start or
+  stops during use": frozen pump, blown fuse, damaged cable, thermal
+  sensor, blocked nozzle; "Fluctuating pressure/no pressure": dirty
+  valves, worn pump seals, air in inlet, blocked filter/nozzle, kinked
+  hose). **Dropped on content-overlap grounds, not sourcing** — both rows
+  are close enough in shape to the already-published Kärcher K7
+  (won't-start/thermal-overload-trip) and K5 (runs-but-no-pressure:
+  sieve/nozzle/air/bypass-valve) entries that a Nilfisk version would
+  read as a re-skin rather than new content, per the standing
+  cross-brand-overlap caution (29 Sep, reconfirmed many times since).
+  Worth remembering for later: this FAQ is real and official if a more
+  distinctive Nilfisk-specific fault (not the generic pressure-washer
+  shape) turns up.
+- Parkside (Lidl): confirmed `lidl-service.com` genuinely hosts troubleshooting
+  content (IAN-number-keyed), but every specific product checked (PWSA
+  20-Li angle grinder, PHD 150 A1 pressure washer, PHLGA 20-Li heat gun)
+  either duplicated an already-saturated site category (grinder,
+  pressure washer) or had only the generic uncharged-battery/no-power
+  line already oversubscribed site-wide. Worth a future attempt on a
+  Parkside tool *type* the site doesn't already have heavily covered.
+- Draper itself: the PPW650 petrol pressure washer and several 230V
+  washers (03095/03096, 83414) have real troubleshooting tables on
+  third-party mirrors (rapidonline, manualmachine) but were not pursued
+  for the same pressure-washer-saturation reason as Nilfisk.
+- Einhell GC-CT 18 Li grass trimmer: German-only manual (`Anl_GC_CT_18_
+  Li_D.indb`, no English operating instructions, only the multi-language
+  Declaration of Conformity) — same German-only pattern already flagged
+  for Einhell's corded saw range (2 Nov), now confirmed on a trimmer too.
+  Einhell GE-CT 36/30 Li E-Solo trimmer: genuine English-language manual
+  resolved cleanly via the einhell-service.com product-page pattern, but
+  its only "11. Faults" content is the single generic "equipment does
+  not work → check battery charged" line plus the standard charger-LED
+  table already published for Makita DC18RC — dropped as the
+  "cordless-protection-system-eating-itself" pattern (19 Oct), not a
+  sourcing failure.
+- Axminster AWVSL1000/AT1028WL wood lathes: no troubleshooting section
+  found in the available table-of-contents snippets; not pursued further
+  this run.
+
+**What sourced cleanly: Draper's own official PG4000 generator manual**
+(Stock No. 98683, Part No. PG4000, document ID `92-5213m_v1`, first
+published Jan 2021, revised Dec 2022) — fetched directly via a mirror
+(`static.rapidonline.com/pdf/92-5213m_v1.pdf`) and confirmed genuine by
+its own title page and UK address: "Draper Tools Limited, Hursley Road,
+Chandler's Ford, Eastleigh, Hampshire, SO53 1YF, UK," website
+`drapertools.com`, Product Help Line `+44 (0) 23 8049 4344`. UK-market
+spec confirmed independently: 2× 230V/50Hz AC output sockets.
+
+**Verification gate — every claim quoted against the fetched PDF before
+publish:**
+
+- Section 11.7 Troubleshooting table, verbatim: "Engine does not start —
+  Oil shortage cut-out has not responded — Check oil level, top up
+  engine oil" / "Spark plug fouled — Clean or replace spark plug" / "No
+  fuel — Refuel / check the fuel cock." Matches the entry's
+  `likely_cause` and `diagnostic_steps` exactly.
+- Section 10.7: "OIL ALERT indicator (Red) will light up when the oil
+  level is low." — matches the entry's reference to the panel lamp.
+  Section 11.4: spark plug gap "should be between 0.6 and 0.7 mm" —
+  matches. Section 11.5: oil type "SAE 15W-40" (from the Section 4.2
+  spec table; the maintenance section's own prose independently says
+  "Only use motor oil (15W-40 SAE 40)," a probable translation
+  inconsistency in Draper's own document, not something invented by this
+  entry — the spec table's "SAE 15W-40" is what's cited).
+- The entry also names the generator's *other*, unrelated fault
+  ("too little or no voltage": defective controller/capacitor, overload
+  cut-off, dirty air filter) only to distinguish it from the won't-start
+  fault being written about, correctly stating it (not the won't-start
+  fault) is the one Draper routes to a dealer — checked against the same
+  table row, not invented.
+
+**Parts:** spark plug (0.6-0.7mm gap, `repair`, noted as only worth
+fitting new if confirmed fouled — matches the manual's own "clean first"
+instruction) and SAE 15W-40 engine oil (`consumable`). No part number
+invented — none given in the source.
+
+**Illustration:** generated first attempt, `openai-image` (gpt-image-2),
+1536×1024. Came out correctly as a boxy portable inverter generator with
+the recoil pull-start, oil dipstick/filler cap and control-panel sockets
+all in frame — no regeneration needed.
+
+**Build passed, staged by name
+(`src/content/faults/draper-pg4000-wont-start.md` +
+`src/content/faults/img/draper-pg4000.png` only — confirmed via `git
+status --short` that `.content-week` and the 7 untracked files in
+`src/images/` were left alone), committed `fbe0caa`, pushed to `main`,
+verified live** at `https://toolfaultfinder.com/tools/draper/pg4000/`
+(200 OK, correct title, troubleshooting content present) within 2 polling
+attempts (~30s).
+
+Continuing to the next entry.
