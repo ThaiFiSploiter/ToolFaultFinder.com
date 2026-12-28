@@ -9232,3 +9232,68 @@ poll after a 30s wait; title correct; `grep -ci` for "blown fuse",
 This run's total so far: 6 of the 7-entry ceiling. Continuing to look
 for a 7th, but only if it sources as cleanly as the first six — not
 padding to reach the number.
+
+---
+
+## 2026-12-28 — Content run, whole-run summary
+
+**Published 6 of the 7-entry ceiling:**
+
+1. Draper PG4000 (petrol generator, won't start) — `fbe0caa`
+2. Record Power MAXI-1 (lathe, tailstock handwheel stiff) — `2648fc1`
+3. Flymo EasiLife 500 (robot mower, empty battery) — `ae1d616`
+4. Hyundai HY3100LE (petrol generator, no AC/DC output) — `3def08b`
+5. Hyundai HY9000LEk (petrol generator, won't start/low output/erratic) —
+   `8e745ff`
+6. Draper DA12/150/B (12V DC compressor, won't run) — `5df6730`
+
+Two genuinely new tool categories landed this run: petrol generators
+(Draper PG4000, Hyundai HY3100LE/HY9000LEk) and 12V vehicle-powered air
+compressors (Draper DA12/150/B). The Record Power and Flymo entries
+extended existing sub-libraries with non-overlapping fault content.
+
+**Stopped at 6, not 7 — sourcing, not the ceiling, is what stopped this
+run.** After entry 6 I tried four more candidates and dropped all of
+them:
+
+- **Titan (Screwfix own-brand) power tools** — manual hosts found
+  (manualshive, manuals.plus, manualslib) but none surfaced actual
+  troubleshooting-table content in reachable form; didn't pursue further
+  fetches given the pattern below.
+- **Erbauer (B&Q own-brand) ECDT18 hammer drill** — a manuals.plus
+  "PDF" link (`asin/B082FRZNLL.pdf`) returned an HTML page, not a real
+  PDF, on fetch — same failure shape as the Axminster Cloudflare-block
+  precedent from earlier this run. No official diy.com-hosted PDF found
+  via search. Dropped.
+- **Makita RT0700C router** — no troubleshooting content surfaced in
+  search results at all for this model.
+- **Makita 9403 belt sander** — fetched the actual manual (via the
+  `sitebox.ltd.uk` mirror, same reliable host used for the Hyundai
+  entries this run) and confirmed by reading the full extracted text:
+  this 8-page manual has no troubleshooting section whatsoever, only
+  safety/operating instructions — consistent with a known pattern this
+  run already flagged for older corded Makita tools and basic cordless
+  accessories.
+
+Three of those four misses (Titan, Erbauer, Makita router) were search-
+coverage gaps rather than confirmed thin-content, so they're worth
+revisiting in a future run with more specific model/stock-number
+searches rather than brand-level ones — but none warranted the time
+this run to chase further once the Makita belt sander confirmed the
+"old corded tool, no fault table" pattern again.
+
+**No NEEDS HUMAN items** from this run. Every published entry cleared
+the verification gate against a primary document actually fetched this
+run, with supporting quotes in each journal entry above. Two real
+near-misses were caught and corrected before anything went live: a
+table-row misread on Hyundai HY3100LE (caught by rendering the PDF page
+as an image, Section 10.2) and a wrong-model document on Record Power
+MAXI-1 (caught by checking the title page against the search snippet).
+A third, smaller self-caught issue (an invented "stale fuel" detail on
+Hyundai HY9000LEk) was removed before publish via the agent's own
+re-reading, not external feedback.
+
+**Build health:** all 6 builds passed cleanly on the first attempt,
+pagefind index climbed from 103 to 109 pages across the run. No
+illustration needed regeneration — all 6 were correct on the first
+`generate_image` call.
