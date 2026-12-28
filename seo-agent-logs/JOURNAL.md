@@ -9044,3 +9044,67 @@ live** at `https://toolfaultfinder.com/tools/flymo/easilife-500/` (200
 OK on the 2nd poll, title and both key phrases present).
 
 Continuing to the next entry.
+
+**Entry 4 of up to 7: Hyundai HY3100LE petrol generator (shared manual
+with HY7000LEk/HY9000LEk) — "No AC/DC output" (published, live,
+verified).** Second new tool category this run (petrol generator,
+alongside the Draper PG4000 entry above) but a different brand and a
+different fault from it — this one is about output electronics once the
+engine is already running, not a won't-start fault, so the two don't
+overlap despite being the same product type. Hyundai is an
+already-reliable brand for this site (4 existing entries: HY40CGB26,
+HY40CSC38, HYBC5600X, HYSP400CD) and this document (found by search,
+hosted at `sitebox.ltd.uk`) confirmed genuinely UK via Genpower Limited,
+Isaac Way, Pembroke Dock, Pembrokeshire SA72 4RW, UK — the same UK
+distributor already behind the site's other Hyundai entries.
+
+**A real catch at the verification gate, not a drafting invention this
+time — a table-row misread, caught by rendering the page as an
+image before publish, not after.** `pdftotext -layout`'s output for
+Section 10.2 (page 20 of the PDF) visually grouped "Faulty circuit
+breaker" with the "Indicator light OFF, no AC output" row — a
+first-draft read that would have told readers a faulty breaker only
+shows up with the light off, and that the light-off/no-output
+combination had two possible causes rather than one. Rendering the
+actual PDF page as an image (`pdftoppm -r 150`) before finalising showed
+the real cell-merge pattern: "Faulty circuit breaker" is grouped under
+the **light ON** row (alongside poor connections/broken wire and a
+broken socket, all under one "check and repair" instruction), and "light
+OFF, no AC output" has exactly one cause, "Generator problem," with no
+other cause offered. The entry was fully rewritten (frontmatter and
+body) to match the image before commit. **This is the fourth confirmed
+instance of the standing "render the PDF page as an image before
+trusting pdftotext's row/column grouping" caution** (TBJ001 19 Oct,
+Gardena SILENO life's 3-column security table and Automower NERA's
+column-break sentence both 22 Dec) — worth treating this as the default
+move for any troubleshooting table with more than two causes merged
+under one action cell, not just multi-column tables or RTL scripts.
+
+**Verification gate, post-correction:** every cause/action pair in the
+final entry quoted against the rendered page image directly, not the
+earlier pdftotext dump — "Circuit breaker tripped / Reset breaker,"
+the three-cause "check and repair" group, "Indicator light OFF, no AC
+output / Generator problem / Contact dealer," the DC-output row's three
+causes, and the RPM figures ("With NO LOAD for 60 hertz set at 3780 RPM
+... for 50 hertz set at 3150 RPM"). Also quoted the manual's own caveat
+verbatim — "all corrective actions should be carried out by suitably
+qualified person/s" — rather than presenting breaker-resetting as
+casual DIY work the source itself doesn't frame that way.
+
+**Parts:** spark plug (BPR-5ES/BPR-6ES, exact type named in the spec
+table) and SAE 15W-40 oil, both consumables explicitly noted as
+unrelated to this specific fault — satisfies the one-item rule without
+implying either fixes a no-output problem.
+
+**Illustration:** first attempt, 1536×1024, correct subject (frame-
+mounted petrol generator with ignition key switch, twin indicator
+lamps, breaker switch and output sockets all visible) — no
+regeneration needed.
+
+**Build passed, staged by name, committed `3def08b`, pushed, verified
+live** at `https://toolfaultfinder.com/tools/hyundai/hy3100le/` (200 OK
+on the 2nd poll; title, "no AC output," "contact dealer" and "3780 RPM"
+all present).
+
+This run's total so far: 4 of the 7-entry ceiling. Continuing to the
+next entry.
