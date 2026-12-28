@@ -8685,3 +8685,138 @@ existing content.
 per the playbook (content runs don't duplicate the weekly sweep).
 
 **NEEDS HUMAN: none this run.**
+
+## 2026-12-28 — Weekly run (twenty-fourth run)
+
+**Clicks down WoW, impressions up sharply — diagnosed as a seasonal query-mix
+shift, not a site defect.** Trailing 7-day windows: Dec12-18 (62 clk/3807
+impr, 1.63% CTR) → Dec19-25 (53 clk/5375 impr, 0.99% CTR) — clicks -15%,
+impressions +41%, CTR collapsed by over a third.
+
+**Diagnosis.** Pulled page-level data for both weeks and diffed every URL
+rather than trusting the aggregate. The impression surge is broad-based
+across already-established top pages — `bambu-lab/a1` (+249 impr),
+`karcher/k4` (+226), `karcher/sc-3-easyfix` (+156), `dewalt/dcn660` (+143),
+`bambu-lab/p1s` (+122), the Kärcher hub (+80), `dws780` (+67), `a1-mini`
+(+59), `k5` (+49), the Makita hub (+42), `dc18rc` (+38), `dcf887` (+36),
+`vc-7` (+36), `dlm380` (+33), `k7` (+32) — not concentrated on any single
+new or broken page. Several of those pages' average position softened by
+0.5–2 places in the same window (k4 7.3→7.9, p1s 7.9→8.3, Makita hub
+7.6→9.4, dlm380 6.6→7.6, k7 6.1→7.5) while clicks on most of them stayed
+flat or fell slightly. A broad multi-page impression surge landing at a
+mildly worse average position, during the week running up to Christmas
+(19–24 Dec), reads as a genuine seasonal shift in who's searching and what
+for — gift-related and pre-holiday tool queries pulling in extra
+impressions at a worse average position — not a technical fault, since
+nothing points at one page, one title, or one indexing problem. Daily CTR
+within the window bears this out: it declines steadily from Dec19 (1.43%)
+to a trough on Dec23-24 (0.57-0.61%) and partially recovers by Dec25-26
+(1.37%, 0.88%) — a shape consistent with a holiday dip rather than an
+ongoing regression. **No fix shipped for this on the strength of a
+diagnosis that doesn't point at anything fixable — forcing a title change
+onto a page that isn't actually broken would be chasing the wrong cause.**
+Watching next week whether CTR continues recovering as the post-Christmas
+query mix normalises.
+
+**CTR quick-win hunt: one genuine new finding, no action taken on it (it
+isn't fixable by copy), two pages explicitly left alone.**
+
+- **`bambu-lab/a1` (the phantom-printing "printer is busy with another
+  job" entry) is a second confirmed authority-cap page, joining
+  `ryobi/one-18v`.** 90-day data: 6 clicks / 3090 impressions = 0.19% CTR
+  at a good position (7.6) — the worst CTR on the site by a wide margin on
+  real volume. Checked the actual queries driving it: every one of them
+  (`the printer is busy with another print job` 59 impr pos 7.5,
+  `printer is busy with another job bambu` 13 impr pos 8.2, four more
+  phrasings of the same string, all 0 clicks) is an exact match for the
+  page's own title and `meta_description` — this isn't a mismatch problem,
+  and the title/meta were already rewritten for this exact reason back in
+  Aug 2026 (see baseline section) with the effect measured at 0.3% CTR
+  then, barely different from the 0.19% seen now four months later. Live-
+  searched the query: the SERP is dominated by the official Bambu Lab
+  forum thread (the same thread this entry cites as its own source, now at
+  three separate forum pages in the results) plus HP/Formlabs forum noise
+  — an exact-error-string searcher goes straight to the manufacturer's own
+  forum almost every time, the same structural ceiling already established
+  for `ryobi/one-18v`. **Do not attempt another title/meta rewrite on this
+  page** — the one lever that works for other exact-error-string pages
+  (being the literal-string match) is already in place and the remaining
+  gap is who the searcher trusts, which copy can't change. Leave it live;
+  it's not costing anything, it's just capped.
+- **`karcher/wd-3` (0.24% CTR, 1 clk/419 impr, pos 6.6) is too young to
+  judge** — published 8 Dec, so at most ~20 days of data, the same
+  insufficient-data situation already applied to `karcher/sc-3-easyfix` on
+  21 Dec. Title and meta already read as specific and matched to the
+  entry's actual queries (`karcher vacuum cleaner loss of suction`,
+  `karcher wd3 disassembly`). Left alone; revisit once it has a comparable
+  age to the pages that were fixed.
+- **`makita-dlm380`'s 21 Dec meta_description fix: very early, weak
+  positive signal, not yet a result.** Daily data: 0 clicks across the 15
+  days before the fix (≈190 impressions) vs 1 click in the 5 days since
+  (71 impressions). One click is not a trend. Continue watching, no new
+  action this run.
+- No other page cleared the bar for a genuine anomaly — the remaining
+  90-day CTR candidates (`k7`, `x1-carbon`, `hvr200`, `dcf887`, `k3`, `k2`,
+  and the brand hub pages) sit in the 0.95–1.49% range, in line with the
+  site's own recent weekly CTR band (0.99–1.63%) rather than standing out
+  from it. Not forcing a fix on pages performing at the site average.
+
+**Indexing check.** `gsc-coverage.mjs`: 131/136 "Submitted and indexed", 1
+confirmed "Crawled – currently not indexed" (the standing `ryobi/one-18v`
+authority-cap page, left per rail 6, unchanged for weeks), 4 came back as
+transient "ERROR: Internal error encountered" from the URL Inspection API
+(`/faults/pumps-pressure/`, `dewalt/dw733`, `einhell/` hub,
+`hyundai/hy40csc38`) — re-inspected all four individually and every one
+is actually "Submitted and indexed." Effective coverage is 135/136, no
+change from last week's state. All entries from the two most recent
+content runs (21/22 Dec: SILENO minimo, SILENO life, Automower NERA) are
+indexed.
+
+**Weekly entry audit: 3 of 3 clean.** Audited every entry published since
+last week's run — `gardena-sileno-minimo-collision-sensor`,
+`gardena-sileno-life-alarm-wont-stop`, `husqvarna-automower-430x-nera-weak-gps-signal`
+— by re-fetching each cited manual fresh (not drafting-time quotes) and
+checking every claim word for word.
+
+- SILENO minimo (doc 1585-011, 05.05.2025, confirmed by the document's own
+  running header): "Collision sensor problem / The front wheels on the
+  product are blocked. / Free the product and correct the cause of
+  problem." matches exactly; "The product does not operate satisfactorily
+  in slopes if the wheels are blocked with grass" matches exactly;
+  obstacles ">15cm...resistant to a collision...collide...select a new
+  direction" matches exactly; blade life "4 to 7 weeks" matches exactly.
+  Clean.
+- SILENO life (doc 1298-015, 20.08.2021) — **first fetch attempt pulled
+  the wrong revision** (1298-022, 22.09.2023, from a mis-paired
+  pub/doc-ID guess off a search result list) before finding the correct
+  1298-015 PDF via a third-party mirror (manuals.tradetested.co.nz),
+  confirmed as the right document by its own running header and the UK
+  Declaration of Conformity (Husqvarna UK Ltd, Preston Road, Co. Durham).
+  Every claim checked against the correct revision: the four "Alarm!"
+  message rows match exactly; "An alarm goes off if the PIN-code is not
+  entered within 10 seconds after the STOP button is pushed. The alarm
+  also goes off when the product is lifted. The alarm stops when the
+  PIN-code is entered." matches verbatim; the three-level Security table
+  (Alarm only at SILENO life's High; SILENO city's own maximum sits in the
+  Medium column with PIN-code + Time lock but no Alarm) matches exactly;
+  blade life "4 to 7 weeks", "All 3 blades and screws must be replaced at
+  the same time", and the crowned H-mark line all match exactly. Clean —
+  this was my own fetch mistake during the audit, not an error in the
+  published entry, which had the citation right all along.
+- Automower NERA (doc 2071-004, confirmed by running header) — "Weak GPS
+  signal / The GPS signal is blocked in large parts of the work area. / If
+  possible, remove objects..." matches exactly; "GPS navigation problem"
+  and "Searching for position" rows (the latter hyphenated across the PDF
+  line break as "posi-/tion", initially missed by a literal-string grep
+  and found on a second pass) both match the entry's description of them
+  as distinct faults with different fixes; "GPS Assisted Navigation...
+  helps the product to select the most optimal operation. This function
+  is enabled from the factory." matches verbatim; blade life "3 to 6
+  weeks" matches exactly (correctly distinct from Gardena's 4-7 weeks).
+  Clean.
+
+Fifth consecutive clean weekly audit since the 14 Sep DWS780 fabrication —
+each one a real re-fetch-and-diff against the live document, not a
+plausibility skim.
+
+**NEEDS HUMAN: none this run.**
