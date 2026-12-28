@@ -9172,3 +9172,63 @@ compression," "magneto," "cylinder head" — present).
 
 This run's total so far: 5 of the 7-entry ceiling. Continuing to the
 next entry.
+
+---
+
+## 2026-12-28 — Content run, entry 6: Draper DA12/150/B (12V compressor won't run)
+
+**Source:** Draper DC Air Compressor (Stock No. 99074, Part No.
+DA12/150/B) User Manual, document 91-8075m, first published Dec 2019,
+fetched from `static.rapidonline.com/pdf/91-8075m.pdf`. Confirmed
+genuine via its own title page and UK address (Draper Tools Limited,
+Hursley Road, Chandler's Ford, Eastleigh, Hampshire SO53 1YF). This is
+a 12V DC vehicle-battery-powered tyre inflator/compressor, not a mains
+unit — a genuinely new product type for the site, distinct from the
+PG4000 petrol generator (entry 1) despite both being Draper.
+
+**No existing Draper entry collision**: checked `src/content/faults/`
+first — only `draper-pg4000-wont-start.md` exists for this brand, a
+different model and a different power source entirely.
+
+**Table verified by rendering the page as an image before drafting**
+(applying the standing lesson from this run's Hyundai HY3100LE
+near-miss): rendered page 14 at 150dpi and read it with the Read tool.
+The rendered image matched the `pdftotext -layout` extraction exactly —
+a clean 4-row, 3-column table with no merged or misgrouped cells, so no
+correction was needed this time, but the check was done regardless.
+
+**Fault picked**: "Compressor will not run" — the table's first and
+most commonly-searched row — with three quoted causes: "No power, or
+power switch in OFF position" → "Make sure compressor switch is ON";
+"Blown fuse" → "Disconnect compressor from power source, replace fuse.
+(Refer to Specifications section for correct fuse amperage)"; "Motor
+overheats" → "Let compressor cool off for about 30 minutes to allow
+thermal overload switch to reset." Cross-checked the Specification
+section (30 Amp fuse, "Auto. Reset Thermal Protection: Yes") and the
+crocodile-clip connection procedure in Section 8.2 (red to positive,
+black to negative, engine must be running) to explain why a loose or
+reversed clamp produces the same symptom as a blown fuse.
+
+**Did not invent a fuse-holder location or part number** — the manual
+only gives the amperage (30A), not a specific fuse type or holder
+position, and the parts entry for it says so explicitly rather than
+guessing.
+
+**Category**: "Pumps & Pressure" (existing category, first DC/vehicle-
+powered tool filed under it).
+
+**Illustration**: 1536×1024, first attempt correct — compressor body
+with handle, switch, pressure gauge dial, air line coupling, coiled
+hose to a tyre gun, and coiled crocodile-clip leads with +/- markings
+on the clamps (functional polarity symbols, not text/logos) — no
+regeneration needed.
+
+**Build passed** (109 pages indexed, up from 108), staged by name only,
+committed `5df6730`, pushed, verified live at
+`https://toolfaultfinder.com/tools/draper/da12-150-b/` (200 OK on first
+poll after a 30s wait; title correct; `grep -ci` for "blown fuse",
+"thermal overload", "crocodile" → 8 matches).
+
+This run's total so far: 6 of the 7-entry ceiling. Continuing to look
+for a 7th, but only if it sources as cleanly as the first six — not
+padding to reach the number.
