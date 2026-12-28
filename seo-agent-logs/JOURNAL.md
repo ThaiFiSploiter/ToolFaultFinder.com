@@ -9108,3 +9108,67 @@ all present).
 
 This run's total so far: 4 of the 7-entry ceiling. Continuing to the
 next entry.
+
+**Entry 5 of up to 7: Hyundai HY9000LEk (same shared manual as
+HY3100LE) — "Engine will not start / low output / runs erratically"
+(published, live, verified).** A second entry from the same source
+document as entry 4, using a different model number from the same
+manual's own three-model Declaration of Conformity (HY3100LE/
+HY7000LEk/HY9000LEk) and a genuinely different section of it (10.1
+Engine Troubleshooting, not yet used, vs 10.2 Generator Troubleshooting
+used for the HY3100LE entry) — the Record Power Envoy/Regent and
+Einhell GC-PM precedent for "one shared manual, multiple real model
+routes, different unused rows" applied directly.
+
+**Rendered page 19 as an image before drafting this time, not after** —
+having just caught a row-misread on page 20 for the previous entry, the
+same document's adjacent troubleshooting page got the same treatment
+from the start rather than trusting `pdftotext -layout` again. The
+rendered table is a single large diagnostic tree covering three symptoms
+("Engine will not start / Or Low engine output / Or Engine runs
+erratically") under one condition, branching compression → fuel → spark,
+plus three standalone causes (incorrect fuel, overloading, overheating).
+Every cause/action pair used in the entry was read directly from the
+image, including two cells that `pdftotext`'s raw extraction would have
+been easy to misplace (the recoil-pull-speed cause appearing twice, once
+under fuel and once under spark, and the nested sub-table under "Correct
+spark"/"No or poor spark").
+
+**Checked for content overlap against the Draper PG4000 entry (entry 1,
+same tool category) before drafting**: Draper's table has an oil-
+shortage-cutout cause this document doesn't mention at all, and this
+document has compression checks (cylinder head bolt, gasket), a
+magneto, a carburettor-adjustment branch and overload/overheat causes
+that Draper's simpler 2-row table doesn't have. Read as genuinely
+distinct manufacturer content, not a re-skin, despite both being
+"petrol generator won't start" at the headline level.
+
+**Verification gate:** every cause/action pair quoted against the
+rendered page-19 image (not the earlier pdftotext dump) — the full
+compression/fuel/spark tree, the two standalone dealer-only causes
+(faulty magneto, improperly adjusted carburettor), and the three
+standalone causes (incorrect fuel, overloading, overheating). Caught my
+own near-miss while drafting: an early phrasing added "poor or **stale**
+fuel" for the "No Fuel - Poor fuel" row — "stale" doesn't appear in the
+source at all, it was my own inference about why fuel might be "poor."
+Cut before finalising, left as "poor-quality fuel" only.
+
+**Parts:** spark plug (BPR-5ES/BPR-6ES, repair, noted as only needed if
+cleaning doesn't resolve it) and a cylinder head gasket (repair, noted
+as only relevant once compression is confirmed low and the cheaper
+checks are done), plus SAE 15W-40 oil as a general consumable. No
+invented part number beyond the one the manual itself gives for the
+plug type.
+
+**Illustration:** first attempt, 1536×1024, a visually distinct, larger
+two-wheel trolley-frame design from the HY3100LE entry's image, with the
+engine's cooling fins, spark plug cap and recoil cord in frame — no
+regeneration needed.
+
+**Build passed, staged by name, committed `8e745ff`, pushed, verified
+live** at `https://toolfaultfinder.com/tools/hyundai/hy9000lek/` (200 OK
+on the 2nd poll; title and all three key terms — "insufficient
+compression," "magneto," "cylinder head" — present).
+
+This run's total so far: 5 of the 7-entry ceiling. Continuing to the
+next entry.
