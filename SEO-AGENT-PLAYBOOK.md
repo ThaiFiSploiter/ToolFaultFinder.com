@@ -443,6 +443,19 @@ Then, for each entry in turn:
 7. **Add `parts:` with at least one relevant item, on every entry** (see PARTS), then
    **illustrate** per the ILLUSTRATION section; look at the image before wiring it in.
 8. Confirm the entry has a `parts:` list, then `npm run build`. Fix or revert on failure — never push a broken build (rail 1).
+   **A passing build does not guarantee your new page exists.** URLs are
+   derived from `slugify(brand)`/`slugify(model)` alone — two fault files
+   sharing one brand+model collide on the same route, and Astro silently
+   builds whichever one the collection resolves last rather than erroring.
+   This bit a run on 29 Dec 2026: a second, genuinely different fault was
+   drafted against a model already used earlier in the same run, and the
+   build exited 0 with the first entry quietly dropped from the site.
+   **Check the "Indexed N pages" line in the `npm run build` output rose
+   by exactly one (or reuse count) versus the previous entry's build
+   before staging** — a flat or short count means a route collision, fix
+   it by moving the new entry to a genuinely different model (confirm via
+   its own live product/support page that your source still applies)
+   rather than proceeding.
 9. Stage by name (rail 10), commit with a message saying what the entry claims and which
    document backs it, and push to `main`.
 10. **Verify live** (rail 2): poll the new URL until it returns 200 with the content on it.
