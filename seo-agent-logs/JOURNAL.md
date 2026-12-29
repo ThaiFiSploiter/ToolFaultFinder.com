@@ -9297,3 +9297,108 @@ re-reading, not external feedback.
 pagefind index climbed from 103 to 109 pages across the run. No
 illustration needed regeneration — all 6 were correct on the first
 `generate_image` call.
+
+---
+
+## 2026-12-29 — Content run (second of ISO week 2026-W53), entry 1: Erbauer ECD12-Li-2 (won't reach full power)
+
+**Pre-run checks:** read playbook, memory, and the tail of this journal.
+`seo-agent-logs/.content-week` held an uncommitted working-tree value
+(`2026-53 1`) against a stale committed value (`2026-51 2`) — the same
+stale-stamp gap documented in memory from 27 Oct 2026. Confirmed both
+Dec 28 and Dec 29 2026 fall in ISO week 2026-53 (`date +%G-%V`), so the
+working-tree value was correct; committed it alongside this entry
+rather than leaving it to go stale again.
+
+**GSC check (`gsc-report.mjs --days 30`):** no new-topic gap — every
+query and page with impressions maps to an existing route, consistent
+with many runs running. Also ran the 14 Dec-style phantom-page check
+(diff every GSC `/tools/` page URL against every entry's own
+brand+model-derived route, accounting for accented-character
+slugification): no phantom pages found this time, MOF001 (14 Dec) was
+evidently a one-off.
+
+**Source:** Erbauer ECD12-Li-2 12V Combi Drill Original Instructions
+(`MNL_ECD12-Li-2_GB_V1_210623`), fetched from
+`media.diy.com/is/content/Kingfisher/5059340010762_mnl_ENpdf` — B&Q's
+own Kingfisher-brand CDN, not a third-party mirror. Confirmed genuine
+and UK-market via the filename's own `_GB_` marker and the document's
+UK guarantee/recycling text. **First Erbauer entry on the site** — the
+brand had zero prior coverage. This closes out the "Erbauer" lead
+flagged on 28 Dec ("a UK official Erbauer manual PDF remains genuinely
+untried... worth a dedicated attempt... against media.diy.com directly
+rather than the aggregator sites that failed").
+
+**No existing Erbauer route to collide with** — checked
+`src/content/faults/` first, no Erbauer files exist.
+
+**Fault picked:** "Product does not reach full power" (troubleshooting
+table row 2), not the more obvious "Product does not start" (row 1) —
+row 1's causes are the generic battery/switch/forward-reverse-position
+shape already oversubscribed on this site (the 19 Oct "cordless
+protection system eating itself" finding). Row 2 has a genuinely
+specific third cause the table itself names: an incorrect torque
+pre-setting ring setting, which only makes sense once cross-referenced
+against the manual's own Operation section 06.
+
+**Verification gate — quotes checked against the fetched PDF text:**
+- Table row 2, verbatim: "2.1. Battery pack capacity too low →
+  2.1. Charge battery pack" / "2.2. Air vents are blocked → 2.2. Clean
+  the air vents" / "2.3. Incorrect torque ring setting → 2.3. Choose
+  higher torque ring setting."
+- Operation section 06: "In screw driving mode, the torque can be
+  adjusted by rotating the torque adjustment ring... Higher number means
+  higher torque... 1-5 for driving small screws, 6-10 for driving
+  screws into soft material, 11-15 for soft and hard material, 16-20
+  for hard wood."
+- Maintenance section: "Ensure that the air vents are always
+  unobstructed and clear. Clean them if necessary with a soft brush.
+  Blocked air vents may lead to overheating and damage the product."
+- General troubleshooting-table warning: "All further inspection,
+  maintenance and repair work must be performed by an authorised
+  service centre or a similarly qualified specialist if you cannot
+  solve the problem yourself!"
+
+**Two overreach claims caught and cut during drafting, before this
+quote-check even started** (the draft asserted them, then a second,
+specific check for "does the document literally say this" failed
+both):
+1. First draft said the torque ring "only does anything in
+   screw-driving mode" and "does nothing" in drilling/impact-drilling
+   modes — the manual only ever describes the ring's effect *in*
+   screw-driving mode; it never states what happens in the other two
+   modes. Rewrote every instance to describe only what's said
+   (adjustment happens in screw-driving mode) without asserting the
+   negative case for the other two modes.
+2. First draft placed the air vents "next to the main handle" — the
+   part index lists "Air vents" and "Main handle" as separate numbered
+   items with no stated spatial relationship between them. Cut the
+   invented location detail, kept the maintenance-section wording
+   instead ("clear with a soft brush").
+3. First draft routed the unresolved case to "a specialist electrician"
+   — that exact phrase is in the manual, but only inside row 1's causes
+   1.4/1.5 ("Check by a specialist electrician"), not the general
+   warning that actually governs every row — corrected to the general
+   warning's own wording ("authorised service centre or a similarly
+   qualified specialist").
+
+**Parts:** two consumables only (HSS drill bit set, mixed screwdriver
+bit set) — no repair part, since the verdict is three free checks
+(charge, clean, dial setting), not a replacement. Per the parts rule,
+no repair part was invented to force a different heading.
+
+**Illustration:** 1024×1024, correct on the first `generate_image`
+call — keyless chuck, numbered torque ring (blank tick marks, no
+legible digits), function selection ring, top-mounted gear selector,
+pistol grip and battery pack all in frame; clean white background, no
+shading/glow/stippling fault.
+
+**Build passed** (110 pages indexed, up from 109), staged by name
+(`erbauer-ecd12-li-2-wont-reach-full-power.md`, its image, and
+`.content-week`), committed `1e8fe67`, pushed, verified live at
+`https://toolfaultfinder.com/tools/erbauer/ecd12-li-2/` (200 OK on
+first poll after a 60s wait; title correct; 10 matches for "torque
+ring"/"full power"/"air vent" combined).
+
+This run's total so far: 1 of the 7-entry ceiling. Continuing to the
+next entry.
