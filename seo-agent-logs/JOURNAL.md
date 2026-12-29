@@ -9584,3 +9584,103 @@ dies"/"air filter"/"choke"/"spark arrestor" combined).
 
 This run's total so far: 3 of the 7-entry ceiling. Continuing to the
 next entry.
+
+---
+
+## 2026-12-29 — Content run, entry 4: Husqvarna 122HD60 (hedge trimmer running but blades won't move)
+
+**A route-collision bug caught before push, worth recording as a new
+standing check.** Drafted this entry first against **122HD45** — same
+brand, same engine family, and the article confirmed linked from that
+exact model's own live support page — reusing the model already
+published for entry 3 this run. Ran `npm run build` and it passed
+(112 pages, no change from the previous build), which should have been
+the tell: a genuinely new entry should raise the page count. Checked
+`dist/tools/husqvarna/` directly and found only one `122hd45/`
+directory, not two. Reading `src/pages/tools/[brand]/[model].astro`'s
+`getStaticPaths` confirmed why: Astro's route params come from
+`slugify(entry.data.brand)` and `slugify(entry.data.model)` alone, with
+no reference to the fault's own filename or symptom — **two different
+fault files sharing the same brand+model silently collide on the same
+URL at build time, with the later one in the array winning, and the
+build does not error.** This is a sharper, more dangerous version of
+the playbook's known "one entry per brand+model" rule: it isn't just a
+filename clash to check for, it's a silent overwrite that a passing
+build won't catch, because Astro doesn't consider two static paths with
+identical params to be an error — it just builds whichever the
+collection iteration resolves last. **New standing check to carry
+forward: after every build, confirm the page count actually increased
+by the expected number, not just that the build exited 0** — a flat or
+short-by-one page count is the signal this specific failure mode gives,
+and nothing else in the pipeline surfaces it.
+
+**Fixed by targeting a different, genuinely distinct Husqvarna petrol
+hedge trimmer model: the 122HD60** (59cm blade, £339, vs 122HD45's 45cm
+at £319 — confirmed via its own live product page, article 966 53
+24-01). Checked its own live UK support page
+(`husqvarna.com/uk/support/hedge-trimmers/122hd60/`) independently
+links the same KA-70223 article, so the sourcing stands without
+modification — same gold-standard live-page confirmation applied fresh
+to the new model, not carried over from 122HD45 on assumption.
+
+**Source:** Husqvarna UK self-service article "Hedge trimmer running
+but blades not moving? Causes and fixes" (KA-70223, dated 29/04/2026).
+
+**Verification gate — quotes checked against the fetched article's raw
+HTML (not just the stripped-text extraction, after noticing the
+stripped text garbled one sentence — see below):**
+- "If your hedge trimmer is running but the blades are not moving, it's
+  usually caused by a blockage, lack of lubrication or a mechanical
+  issue."
+- "Jammed blades — Debris like twigs, leaves or dried sap can stop the
+  blades from moving... Disconnect power (battery or spark plug)...
+  Even small buildup can prevent movement."
+- "Bent or damaged blades... Damaged blades should be replaced."
+- "Power or engine issue... Battery charge or cable (electric
+  models) / Fuel, air filter and spark plug (petrol models)."
+- "Still not working?... the issue may be internal... Open Product
+  Assistant."
+
+**A genuine source-side typo, checked against the raw HTML rather than
+assumed to be my own extraction error:** the stripped-text version of
+the "lubrication" cause read "Dry or blades create friction and may
+stop completely" — missing a word. Checked the page's own raw HTML
+directly (`<p>Dry or blades create friction and may stop
+completely.</p>`) and confirmed this is Husqvarna's own live text, not
+a parsing artifact on this end. Read the obvious missing word as
+"dirty" given the section heading ("Blades need cleaning and
+lubrication") and fix ("clean the blades... apply lubricant"), and
+wrote the entry as "dry or dirty blades" rather than quote the broken
+sentence verbatim. Recorded here because it's the kind of thing that
+could look like an invented detail on a future cold audit if the
+auditor doesn't also check the raw HTML — the fix is genuinely sourced,
+just from a page with its own typo.
+
+**No existing route collision** (this time checked correctly): only
+`122hd45` (this run, entry 3), `525ihf3`, `automower-430x-nera` and
+`t525` existed for Husqvarna before this entry.
+
+**Parts:** a consumable (blade lubricant) and a repair part (59cm
+replacement blade, only if inspection shows bending/damage — matches
+the verdict, which treats a damaged blade as a real part to buy, not a
+DIY fix).
+
+**Illustration:** 1536×1024, correct on the first `generate_image`
+call — longer double-sided blade than the 122HD45 image, D-handle, fuel
+cap, choke lever, pull-start cord and cooling vents all in frame; a new
+image rather than a reuse, since this is a visibly different (longer,
+heavier) tool, not the same model.
+
+**Build passed** (113 pages indexed, up from 112, confirming the
+collision was genuinely resolved this time), staged by name
+(`husqvarna-122hd60-blades-not-moving.md` and its image), committed
+`0d94a00`, pushed, verified live at
+`https://toolfaultfinder.com/tools/husqvarna/122hd60/` (200 OK on first
+poll after a 60s wait; title correct; 10 matches for "jammed"/"blades
+not moving"/"spark plug"/"lubricant" combined) — and separately
+re-confirmed `https://toolfaultfinder.com/tools/husqvarna/122hd45/`
+still serves its own correct, unaffected title, since this was the
+entry that could have been silently clobbered.
+
+This run's total so far: 4 of the 7-entry ceiling. Continuing to the
+next entry.
