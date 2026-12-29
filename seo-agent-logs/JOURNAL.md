@@ -9684,3 +9684,95 @@ entry that could have been silently clobbered.
 
 This run's total so far: 4 of the 7-entry ceiling. Continuing to the
 next entry.
+
+---
+
+## 2026-12-29 — Content run (second of ISO week 2026-W53), whole-run summary
+
+**Published 4 of the 7-entry ceiling:**
+
+1. Erbauer ECD12-Li-2 (combi drill won't reach full power) — `1e8fe67`
+2. Draper BCD30A (12/24V battery charger stops mid-charge) — `a85c1be`
+3. Husqvarna 122HD45 (petrol hedge trimmer starts then dies) — `af48ab7`
+4. Husqvarna 122HD60 (hedge trimmer running but blades won't move) — `0d94a00`
+
+Two genuinely new brands landed on the site this run — **Erbauer**
+(B&Q own-brand, zero prior coverage) and a new content source for
+**Husqvarna** (first-party UK self-service articles, not manuals,
+joining the existing manual-based Husqvarna Group sourcing). Draper
+extended its existing coverage into a third, genuinely distinct product
+type (mains lead-acid charger, after petrol generators and a 12V DC
+compressor).
+
+**Stopped at 4, not 7 — sourcing, not the ceiling.** After entry 4,
+three more research passes (Titan via Screwfix/manualshive/manuals.plus,
+Makita cordless blower/hedge trimmer, Numatic Henry Xtra HVX200, a
+second Erbauer impact driver) all failed to clear the bar:
+
+- **Titan (Screwfix own-brand)**: a real troubleshooting section exists
+  for the TTI880RSP (manualshive.com, page 36) but every fetch attempt
+  this run failed — manuals.plus 403'd, manualshive served an
+  active bot-check wall (Anubis challenge page, not the article), and
+  screwfix.com itself 403'd outright. First real attempt at this brand;
+  not yet at a close-the-lead threshold, but every route tried this run
+  is now a confirmed dead end for this session.
+- **Makita cordless blower (DUB series) / hedge trimmer (DUH series)**:
+  no NZ-hosted manual with troubleshooting content surfaced for either
+  category this run; a related DUB184 troubleshooting table was found
+  but is a different model and not usable as-is.
+- **Numatic Henry Xtra (HVX200)**: the only genuine fault content found
+  (a University of Kent-hosted multi-model Numatic manual covering
+  HVR/HVN/NVR/HET/HVX/HMR) is verbatim-identical thermal-protection and
+  blockage-procedure wording to the already-published
+  `numatic-hvr200-thermal-cutout` entry — another confirmed instance of
+  the generic-cause-table-across-siblings trap, correctly dropped before
+  drafting. A product-information PDF found on a retailer CDN
+  (averncleaningsupplies.com) turned out to be pure marketing copy, no
+  troubleshooting content at all.
+- **Erbauer EID12-Li-2 (12V impact driver)**: found via search that a
+  real manual exists (`MNL_Erbauer_GB_EID12-Li-2_12V Impact
+  driver_V12.indd`, confirmed GB edition) but every guessed
+  media.diy.com filename suffix for the full document 404'd — only a
+  declaration-of-conformity fragment was reachable, not the
+  troubleshooting pages. The gold-standard ECD12 URL pattern
+  (`<EAN>_mnl_ENpdf`) did not transfer to this EAN; worth a proper
+  re-search (not a guess) for the correct filename next time rather than
+  repeating the guess.
+
+**A genuine process bug was caught and fixed this run, independent of
+any individual entry's sourcing** — see entry 4's detailed note above.
+Worth repeating the gist here since it changes a standing procedure:
+**two different fault entries sharing the same brand+model silently
+collide on the same URL at build time** (Astro's `getStaticPaths`
+params come from `slugify(brand)`/`slugify(model)` alone, not the
+fault's filename, and a duplicate-params build does not error — it just
+builds whichever entry the collection iteration resolves last). The
+existing playbook check ("look for an existing file with the same
+brand+model") already prevents this for *genuinely* duplicate
+brand+model pairs, but this run's near-miss was choosing the *same*
+brand+model deliberately for two *different*, non-duplicate fault
+angles, not realising the schema can't support more than one fault per
+model. **New standing check: confirm the pagefind page count increases
+by exactly the number of new entries after every build in a run,** not
+just that the build exits 0 — this is the only signal this specific
+failure mode gives.
+
+**Build health:** all 4 final builds passed cleanly (one earlier build
+silently failed to add a page, which is what surfaced the bug above).
+Pagefind index climbed from 109 to 113 pages across the run (repo
+baseline at run start, 28 Dec: 109). Three illustrations generated,
+correct on the first attempt each time; one entry (122HD45's second
+fault) correctly reused no image, since it needed a genuinely new one
+for a genuinely different model rather than a reuse.
+
+**No NEEDS HUMAN items** from this run. Every published entry cleared
+the verification gate against a primary document or live official page
+actually fetched this run, with supporting quotes in each journal entry
+above. Three invented/imprecise details were caught and corrected
+before publish, none of them after: an overreached claim about the
+Erbauer torque ring's effect outside screw-driving mode, an invented
+air-vent location on the same entry, a fabricated document-ID citation
+on the Draper charger entry (pattern-matched from an unrelated earlier
+search result), and an imprecise "no DIY fix for the carburettor"
+claim on the Husqvarna 122HD45 entry that the source actually
+contradicted in part.
