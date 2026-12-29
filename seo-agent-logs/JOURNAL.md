@@ -9402,3 +9402,185 @@ ring"/"full power"/"air vent" combined).
 
 This run's total so far: 1 of the 7-entry ceiling. Continuing to the
 next entry.
+
+---
+
+## 2026-12-29 — Content run, entry 2: Draper BCD30A (12/24V charger stops mid-charge)
+
+**Source:** Draper 12/24V Battery Charger (Stock No. 52965/52985/
+53000/53007, Part No. BCD18A/BCD30A/BCD40A/BCD50A) User Manual, first
+published August 2020, fetched from Toolstation's manual mirror
+(`cdn.aws.toolstation.com/items/manual/manual-draper-batter-charger-28558.pdf`).
+Confirmed genuine via its own title page and UK address (Draper Tools
+Limited, Hursley Road, Chandler's Ford, Eastleigh, Hampshire SO53 1YF)
+and 230V/50Hz spec table across all four variants. A mains-powered
+lead-acid (Pb) vehicle/leisure battery charger — genuinely new product
+type for the site, distinct from the existing Li-ion cordless-tool
+charger (Makita DC18RC) and the 12V DC vehicle-battery-powered air
+compressor (Draper DA12/150/B, 28 Dec).
+
+**No existing route collision**: checked `src/content/faults/` first —
+only `draper-pg4000-wont-start.md` and `draper-da12-150-b-wont-run.md`
+exist for Draper, neither this product.
+
+**Model picked**: BCD30A (Stock No. 52985) — the specific variant shown
+in the manual's own identification diagram ("Stock No.52985 shown"),
+used as the representative model from the shared four-variant document,
+the same "one shared manual, pick one real model" pattern already
+established for Record Power Envoy/Regent and Einhell GC-PM.
+
+**A real invented-detail catch, mid-draft, before the formal gate
+quote-check even started:** the first draft cited "document 91-9902m"
+as the source's own document number — that string was never actually
+in the fetched PDF at all. It was carried over by pattern-matching from
+an unrelated rapidonline.com search-result title seen earlier in this
+run's research (a different, uninspected PDF with a similar-looking ID
+from the same search batch). Caught by grepping the actual extracted
+text for "91-" and "document" and finding nothing. Corrected the
+citation to name only what was actually fetched and verified: the
+Toolstation mirror URL, confirmed genuine via the title page itself,
+with no fabricated document ID. **Same failure class as the 29 Dec
+Erbauer entry's two catches earlier this run and the standing list in
+memory (DW733 cooling period, HandyMower Wh figures, SILENO wheel
+obstructions) — a plausible-looking specific invented by the drafting
+process, this time a citation detail rather than a diagnostic claim.**
+
+**Verification gate — quotes checked against the fetched PDF text:**
+- Troubleshooting table row 2, verbatim: "No power light whilst
+  switched on (during use) → Overheating caused time delay fuse to
+  activate → Switch off and allow time for the charger to cool. The
+  fuse will re-set itself."
+- Safety section 5.2, verbatim: "Do not cover the charger. Allow air to
+  the charger as it will overheat. The charger is equipped with a
+  time-lag fuse inside. Over-heating will trip the fuse to prevent
+  damage and will not reset until sufficiently cooled." (one continuous
+  warning bullet — confirms the ventilation-grille/overheating link
+  used in the diagnostic steps, not two separately-sourced facts
+  joined together)
+- Section 8.4 step v, verbatim: "Disconnect the mains supply before
+  following Section 8.3 in the reverse order" — supports the
+  disconnect-sequence instruction in diagnostic step 1.
+- Section 5.2, verbatim: "Do not tamper with this product. Repairs and
+  maintenance must be carried out by an authorized service agent."
+- Confirmed no cooling-time figure is given anywhere in the document —
+  deliberately left the diagnostic steps without a specific duration
+  rather than inventing one (the 28 Dec DA12/150/B entry had a real
+  "30 minutes" figure from its own document; this one doesn't, so this
+  entry doesn't borrow it).
+- Confirmed no fuse amperage rating is given anywhere for the
+  charger's own input/output fuses (only the plug's BS1362 rating is
+  mentioned, which is a third, separate fuse) — the parts note says so
+  explicitly rather than guessing a value.
+
+**A parts-rule near-miss caught and corrected before commit**: first
+draft listed a "Replacement lead-acid vehicle/leisure battery" as a
+`kind: replacement` part — but this entry's own verdict is that the
+fault is a free, self-resetting thermal trip, not a condemnation of
+either the charger or the battery. Per the playbook's parts rule,
+`replacement` is only for a verdict that concludes the tool itself is
+uneconomic to repair or unsafe to keep using — using it here would have
+been exactly the "replacement part on a page whose verdict is simply
+that the fault is fixable" violation the rule names directly. Replaced
+with a `consumable` (spare glass fuses) and an explicit note that the
+fuse relevant to *this* fault resets itself and isn't bought — the
+consumable is for the charger's *other* two listed faults, which the
+manual does fix by fuse replacement.
+
+**Illustration:** 1024×1024, correct on the first `generate_image`
+call — carry handle, ventilation grille slots, ammeter dial, 12V/24V
+selector, power-boost switch, coiled red/black crocodile-clip leads
+with blank +/- outline marks, UK mains plug; clean white background, no
+shading/glow/stippling fault.
+
+**Build passed** (111 pages indexed, up from 110), staged by name
+(`draper-bcd30a-charger-stops-while-charging.md`, its image, and this
+journal file), committed `a85c1be`, pushed, verified live at
+`https://toolfaultfinder.com/tools/draper/bcd30a/` (200 OK on first
+poll after a 60s wait; title correct; 16 matches for
+"time-lag"/"overheating"/"ventilation"/"fuse" combined).
+
+This run's total so far: 2 of the 7-entry ceiling. Continuing to the
+next entry.
+
+---
+
+## 2026-12-29 — Content run, entry 3: Husqvarna 122HD45 (petrol hedge trimmer starts then dies)
+
+**Source:** Husqvarna's own UK self-service support article "Hedge
+trimmer starts then dies? Causes and quick fixes" (KA-70199, dated
+29/04/2026), fetched directly from
+`husqvarna.com/uk/support/husqvarna-self-service/hedge-trimmer-starts-then-dies-causes-and-quick-fixes-ka-70199/`
+— server-rendered in the raw HTML, no JS wall (unlike Creality's wiki,
+20 Oct finding). A genuinely new Husqvarna-brand content source
+(first-party support article, not a manual), joining the existing
+Husqvarna Group reachable-sources list.
+
+**Model-specificity check, applying the standing "generic KB article is
+a source trap" caution:** the article itself names no model, only
+"petrol-powered hedge trimmer" generally. Rather than picking an
+arbitrary model, fetched the live UK support page for a specific,
+currently-sold model (122HD45, husqvarna.com/uk/products/hedge-trimmers/122hd45/966532301,
+£319 inc. VAT, confirmed 2-stroke via its own "2-Stroke Oil & Fuel"
+accessories listing) and confirmed this exact article is linked
+directly from that model's own live support page
+(`husqvarna.com/uk/support/hedge-trimmers/122hd45/`) — the same
+live-product-page gold-standard check already used for Kärcher and the
+Automower NERA, applied here to a support article rather than a manual.
+
+**No existing route collision**: checked `src/content/faults/` — three
+Husqvarna-brand entries exist (525iHF3, Automower 430X NERA, T525), none
+this model or this fault. Checked content overlap specifically against
+T525's "won't start at all" entry (same brand, same Motor & Drive
+category): different symptom (starts-then-dies vs never-starts) and
+materially different cause sets (T525: starter pawls, fuel/chain-oil
+mixup, spark plug gap, flooded engine from choke overuse; 122HD45: fuel
+age, air filter, fuel-flow components, spark arrestor, choke left on
+after start, air leaks) — read as genuinely distinct, not a reskin.
+
+**Verification gate — quotes checked against the fetched article text:**
+- "If your hedge trimmer starts but stops after a few seconds, the
+  engine is usually not getting the correct balance of fuel, air or
+  ignition."
+- "Old or incorrect fuel — Most common cause — Fuel older than 30 days
+  can cause poor performance and stalling... Empty the fuel tank /
+  Refill with fresh, recommended fuel mix / Restart the product."
+- "Dirty air filter — A clogged air filter restricts airflow and can
+  cause the engine to stop shortly after starting."
+- "Incorrect choke use — If the choke remains on after startup, the
+  engine may stall."
+- "Fuel flow issues... Blocked fuel filter / Cracked or clogged fuel
+  lines / Dirty carburettor... Clean the carburettor if necessary."
+- "Faulty or worn spark plug", "Blocked spark arrestor (in the
+  muffler)", "Air leaks or loose components."
+- "Still not working?... Carburettor malfunction / Ignition system
+  issues / Internal engine damage. Contact your local authorised
+  Husqvarna dealer for support."
+
+**One imprecision caught and fixed during the gate, not after**: a
+first-draft sentence in `fix_or_verdict` said the carburettor was "the
+one thing this guide doesn't give a DIY fix for," which would have
+contradicted the article's own "Clean the carburettor if necessary"
+step under Fuel flow issues. The article actually draws a finer
+distinction the draft had flattened: a *dirty* carburettor has a DIY
+fix (clean it); a *carburettor malfunction* (named only in the
+dealer-only "Still not working?" section) does not. Reworded to
+preserve that distinction rather than overstate it.
+
+**Parts:** three consumables (2-stroke fuel mix, air filter element,
+spark plug) — all named causes in the article itself, no repair part
+invented, since the fix is free checks and cleaning, not a replacement.
+
+**Illustration:** 1536×1024 (wide tool), correct on the first
+`generate_image` call — double-sided blade, D-handle, fuel cap, choke
+lever, pull-start cord and cooling vents all in frame; clean white
+background, no shading/glow/stippling fault.
+
+**Build passed** (112 pages indexed, up from 111), staged by name
+(`husqvarna-122hd45-starts-then-dies.md` and its image), committed
+`af48ab7`, pushed, verified live at
+`https://toolfaultfinder.com/tools/husqvarna/122hd45/` (200 OK on first
+poll after a 60s wait; title correct; 10 matches for "starts then
+dies"/"air filter"/"choke"/"spark arrestor" combined).
+
+This run's total so far: 3 of the 7-entry ceiling. Continuing to the
+next entry.
