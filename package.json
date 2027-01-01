@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "pagefind --site dist",
+    "postbuild": "node add-image-sitemap.mjs && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {
