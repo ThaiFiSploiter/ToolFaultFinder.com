@@ -2,7 +2,7 @@
 brand: "DeWalt"
 model: "DWS774"
 seo_title: "DeWalt DWS774 Not Cutting Square — Calibration Fix"
-meta_description: "DeWalt DWS774 mitre saw leaves a gap on 90° cuts and frames that won't close. How to square the fence, set the bevel stops and re-zero the pointers."
+meta_description: "DeWalt DWS774 mitre saw leaves a gap on 90° cuts and frames that won't close. How to square the fence and bevel to the blade, and prove it with the flip test."
 image: "./img/dewalt-dws774.png"
 image_alt: "Line-art illustration of the DeWalt DWS774 sliding mitre saw with its fence, mitre scale, and slide rails"
 category: "Blades & Alignment"
@@ -14,7 +14,7 @@ diagnostic_steps:
   - "With the saw locked at 0° mitre, hold an engineer's square between the blade body (between teeth, not on them) and the fence — any light gap means the fence needs adjusting"
   - "Check the 0° bevel the same way, square held vertically between blade body and table"
   - "After adjusting, make a test cut in wide scrap, flip one half over, and butt the cut ends together — any error shows doubled, which catches deviations a square misses"
-fix_or_verdict: "Calibration, not repair: square the fence to the blade using its adjustment bolts, set the bevel stops, and re-zero the pointers per the manual. Free, and worth re-checking whenever the saw travels in a van."
+fix_or_verdict: "Calibration, not repair: square the fence to the blade and reset the bevel stops using the standard mitre-saw square-and-flip method. DeWalt's own manual confirms the saw can need readjustment after shipping or handling, but doesn't walk through the adjustment points step by step, so work from the fence/bevel-stop screws on your own saw rather than a numbered manual procedure. Free, and worth re-checking whenever the saw travels in a van."
 parts:
   - name: "216mm mitre saw blade"
     kind: "consumable"
@@ -25,10 +25,10 @@ parts:
     search: "DeWalt mitre saw dust bag"
 source_type: "researched"
 sources:
-  - "DeWalt DWS774 instruction manual (fence and bevel adjustment procedure)"
-  - "Standard mitre saw calibration guides (square-and-flip test method)"
-  - "User reports of alignment drift after transport on trade forums"
+  - "DeWalt DWS773/DWS774 original instructions manual (UK/Ireland edition, 230V, EN 61029): Adjustments and Replacements, and Cleaning and Maintenance sections"
+  - "Standard mitre saw calibration technique (square-and-flip test method), not specific to this manufacturer"
 date_published: 2026-06-26
+date_modified: 2027-01-01
 ---
 
 ## The symptom pattern
@@ -63,11 +63,16 @@ square held on them lies. Fence square to blade at 0° mitre; table square to
 blade at 0° bevel; both checked with a decent engineer's square and a strong
 light behind the gap.
 
-Adjust using the fence bolts and bevel stop screws exactly as the manual
-sequence describes, then verify with the flip test: one cut through wide
-scrap, flip one piece, butt the ends. Because the flip doubles any error,
-a joint that closes perfectly is proof the saw is genuinely square — it's a
-more sensitive test than any square you own.
+DeWalt's own manual confirms the premise — it states the saw "was accurately
+adjusted at the factory" but "due to shipping and handling or any other
+reason a readjustment can be required" — though it doesn't walk through
+where the fence and bevel-stop screws sit or how far to turn them; that part
+is standard mitre-saw adjustment, not a DeWalt-specific sequence, so work
+from your own saw's fence-lock and bevel-stop screws directly. Then verify
+with the flip test: one cut through wide scrap, flip one piece, butt the
+ends. Because the flip doubles any error, a joint that closes perfectly is
+proof the saw is genuinely square — it's a more sensitive test than any
+square you own.
 
 ## Verdict
 
