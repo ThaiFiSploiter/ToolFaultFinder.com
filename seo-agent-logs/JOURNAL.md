@@ -9776,3 +9776,165 @@ on the Draper charger entry (pattern-matched from an unrelated earlier
 search result), and an imprecise "no DIY fix for the carburettor"
 claim on the Husqvarna 122HD45 entry that the source actually
 contradicted in part.
+
+## 1 Jan 2027 — twenty-fifth run, monthly deep-dive
+
+**Month-over-month: clicks up a fifth straight month, growth decelerating in
+proportional terms but still real.** `gsc-report.mjs --days 60` (2026-11-02 to
+2026-12-30) split into calendar months from the by-day table (no native MoM
+flag):
+
+- **November (2-30, 29 of 30 days — 1 Nov missing from this 60-day window):**
+  127 clicks / 7,834 impressions, CTR 1.62%, daily average 4.38 clicks/day.
+- **December (1-30, 30 of 31 days — GSC lags ~2-3 days):** 229 clicks /
+  18,210 impressions, CTR 1.26%, daily average 7.63 clicks/day.
+- **Daily-rate growth: clicks +74%, impressions +125%.** CTR diluted again
+  (1.62%→1.26%), the same impression-volume-led shape as the last three
+  months' growth, not CTR-led. This is the fifth straight month of MoM click
+  growth (Aug→Sep, Sep→Oct +60%, Oct→Nov ~2.4x, Nov→Dec +74%) — the
+  proportional jump is smaller than November's, which is expected as the
+  base grows, not a warning sign on its own.
+
+**Coverage: 141/147 (95.9%), essentially unchanged in rate from 122/123
+(99.2%) a month ago** (`seo-agent-logs/coverage/2027-01-01.csv` vs
+`2026-12-07.csv`, the most recent tracked snapshot — no coverage sweep had
+been saved since 7 Dec despite a 28 Dec weekly run reporting one; the number
+itself, 131/136 then 135/136 corrected, wasn't written to the coverage/
+directory that run). Diffed every URL between the two snapshots: **zero
+regressions** — every page indexed on 7 Dec is still indexed today. All 6
+non-indexed URLs are either the standing `ryobi/one-18v` (closed, leave live,
+per the 1 Dec decision — not re-litigated) or December's newest batch
+(28-29 Dec entries, 3-4 days old, too fresh to judge). Index allowance
+continues to show no sign of being a live constraint.
+
+**Phantom-page and route-collision sweep: both clean.** Derived every
+entry's actual route from its own `brand`/`model` frontmatter (113 entries,
+113 unique routes, zero collisions) and diffed against every `/tools/`
+URL with impressions in the 60-day GSC pull (101 URLs) — full match, no
+orphaned GSC impressions pointing at a non-existent route. Worth doing this
+every run at near-zero cost; it's what caught the real MOF001 gap on 14 Dec.
+
+**Legacy sourcing-debt: fixed the two next items in the established
+priority queue, both confirmed as more than "vague sourcing."**
+
+1. **`dewalt-dcf887-bit-retention`** (11 clicks / 778 impr over 60 days, a
+   genuine converter, top of the queue after tpt125/bosch-pst-700-e). Fetched
+   DeWalt's real DCF887 manual (Toolstation-hosted UK/Ireland edition,
+   EC Declaration of Conformity, DeWalt UK office listed in the back-page
+   distributor table) and grepped the full text: **no troubleshooting
+   section anywhere, and no mention of bit retention, chuck wear, or a
+   replaceable nose assembly.** The live entry's sourcing — "parts diagram",
+   "forum reports", "general references" — traced to nothing, and its
+   verdict claimed "the parts diagram identifies the nose assembly" and
+   "replacement is a bench job," which is not something DeWalt's manual
+   supports. A follow-up search for an official parts diagram found none —
+   only third-party parts retailers (PartSelect, Fix.com, Sears) with
+   **mutually conflicting part numbers for the same component across the
+   tool's production "Type" variants** (sleeve N415593 vs N612522; hog ring
+   N053863 vs N424032). Rewrote the verdict to route a genuinely worn chuck
+   to a DeWalt-authorised service centre instead of implying a confirmed DIY
+   swap, and dropped the repair-part listing accordingly (kept the two
+   genuine consumables: impact-rated bits, impact sockets), per the PARTS
+   section's rule for a service-centre-routed-but-still-worth-repairing
+   tool. Commit `1a0d6ac`, verified live.
+2. **`dewalt-dws774-out-of-square`** (7 clicks / 150 impr, 4.7% CTR — a real
+   converter, next in queue). Fetched the genuine DeWalt DWS773/DWS774 UK/EU
+   manual (Hornbach-hosted mirror, 230V, EN 61029, confirmed via the full
+   English section) and found its "Adjustments and Replacements" section
+   states only that the saw "was accurately adjusted at the factory" but
+   "due to shipping and handling or any other reason a readjustment can be
+   required" — followed by blade-clearance and kerf-plate checks, **not a
+   fence-bolt or bevel-stop-screw procedure.** No "Fig." references, no
+   numbered adjustment steps anywhere in the English section. The live
+   entry's sourcing cited "DeWalt DWS774 instruction manual (fence and bevel
+   adjustment procedure)" as if that procedure existed in the document it
+   doesn't. Reworded the verdict and body to attribute the square-and-flip
+   calibration method to standard mitre-saw technique rather than a
+   DeWalt-specific sequence, and dropped the meta_description's "re-zero the
+   pointers" claim since neither the entry nor the manual ever covered a
+   pointer-adjustment procedure. Commit `fcf2d6b`, verified live.
+
+Both are the same failure shape as the 1 Dec `triton-tpt125` fabrication and
+the 1 Oct Bambu/Kärcher model-mismatches: a `sources:` line naming content a
+real document doesn't actually contain. Neither invented a measurement or
+procedure from nothing the way tpt125 did — both entries' diagnostic *logic*
+(test/clean before condemning a part; square-and-flip calibration) was sound,
+generic, and safe — but both overclaimed that the specific steps came from
+the manufacturer's own manual when they didn't. Worth naming this as its own
+sub-category of the sourcing-debt problem: not every legacy entry is a
+full fabrication, but several assert a manual says more than it does.
+
+**Remaining legacy sourcing-debt, same triage order, next monthly run's
+default target first:** `record-power-bs250-blade-drift` (18 impr/60d),
+`einhell-te-cd-18-li-wont-turn-on`, `stihl-ms250-wont-start` (43 impr/60d),
+`bosch-gws7-115-brush-failure` (already partly re-sourced 1 Oct, 37 impr/60d,
+1 click), `creality-ender-3-layer-shifts`, `axminster-planer-winding-failure`
+(AW106PT2 route; checked this run, confirmed still vague-sourced — but at
+2 impressions and 0 clicks in 60 days it is by far the lowest-traffic item on
+the list, so left for whenever the queue reaches it rather than jumped ahead
+on being the thinnest entry on the site at 329 words).
+
+**New finding worth flagging for next run, not acted on this one:**
+`einhell/te-cd-18-li` — historically one of the site's best converters
+(7.1% CTR as of 1 Sep 2026) — had **zero impressions in the last 60 days**
+and its GSC `lastCrawl` is frozen at 2026-10-01, three months stale, despite
+still showing "Submitted and indexed". This is a sharper signal than the
+vague-sourcing flag it already carried: a page that used to convert well has
+gone quiet and hasn't been recrawled in three months. Recommend moving it
+to the top of next month's debt-triage queue (ahead of `record-power-bs250`)
+rather than its current position — this wasn't done this run because it
+surfaced only while writing up the debt list, after the two fixes above were
+already committed.
+
+**Structural improvement shipped: Google Images sitemap entries.** Every
+fault entry has carried a custom line-art illustration since 14 Sep, already
+exposed via `og:image`/JSON-LD `image` (1 Nov), but never discoverable
+through the sitemap that's Google's primary crawl signal for Image Search
+specifically. New `add-image-sitemap.mjs` runs as a postbuild step: it reads
+each built page's own rendered `og:image` tag (rather than re-deriving
+Astro's content-hashed asset filename, which is an implementation detail of
+the image pipeline) and injects a standard `<image:image>` element per URL.
+The `image` XML namespace was already present in `@astrojs/sitemap`'s output,
+unused until now. Verified: 113 of 113 entries got an image element, the
+sitemap still parses as valid XML, and the live sitemap at
+`toolfaultfinder.com/sitemap-0.xml` carries them post-deploy. **FAQPage
+JSON-LD was considered and rejected before writing any code**: a web search
+confirmed Google ended FAQ rich-results display entirely on 7 May 2026 (the
+markup itself isn't deprecated, but it no longer produces any visible SERP
+effect for any site), so it would have been pure dead-weight engineering —
+worth recording the rejection and why, not just the thing that shipped.
+Commit `94607a8`.
+
+**December as a body of work: 24 new entries published (89→113 on the
+site), cadence producing both URLs and clicks again, no red flags.** Counted
+precisely via `git log --diff-filter=A` on `src/content/faults/*.md` for the
+month, cross-checked against the 1 Dec journal's "87 entries live site-wide"
+(87+24≈113 once 2 same-day entries from the evening of 1 Dec are folded in —
+consistent). Of the 24: 19 are already "Submitted and indexed" as of today's
+sweep, the remaining 5 are all from the 28-29 Dec runs and too fresh (3-4
+days old) to judge — no entry published this month has stalled. Ran a
+word-count pass across the whole library while here: December's entries sit
+comfortably inside the established 550-715-word norm, with no new thin
+entries added this month — the thinnest entries on the site (Axminster
+AW106PT2 at 329 words, Milwaukee 2606-20 and Triton TJS001 at 342) all
+predate December and most are already on the sourcing-debt list above.
+**Cadence verdict: producing both URLs and clicks, fifth month running** —
+the thing to watch if this ever stops being true is indexed-rate or CTR
+dropping while published-count keeps climbing, and neither happened this
+month.
+
+**Amazon Associates 180-day clock: flagging early, no action possible from
+here.** If approval was 14 Sep 2026 (as recorded when the affiliate links
+went live), the 3-qualifying-sales-in-180-days deadline is around **13 Mar
+2027 — about 10 weeks away.** Clicks have grown substantially since the
+links went live (roughly 5-10/week then, ~50+/week now), which improves the
+odds, but this session has no visibility into the Associates dashboard
+itself (clicks to Amazon aren't visible from GSC). Recommend Nick check the
+dashboard for qualifying-sale status with enough runway left to act if it's
+at risk. Not logged as NEEDS HUMAN (no decision is blocked on it this run),
+but flagging now rather than waiting until the deadline is closer.
+
+**No other NEEDS HUMAN items.** Both re-sourcing fixes and the structural
+improvement were ordinary within-authority work (rail 3/5 sourcing
+corrections, a standard sitemap extension) — nothing here needed Nick's
+judgement ahead of publishing, consistent with every run since 14 Sep.
